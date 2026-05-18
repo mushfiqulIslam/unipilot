@@ -1,0 +1,259 @@
+# Learning Futures Hackathon - Fullstack Environment
+
+A ready-to-use serverless TypeScript stack for the Learning Futures Hackathon (May 21-22, 2026). Deploy in minutes, focus on building.
+
+## Architecture
+
+```
+┌─────────────┐     ┌──────────────┐     ┌─────────────┐
+│  CloudFront │────▶│  S3 (React)  │     │  DynamoDB   │
+│  (CDN)      │     └──────────────┘     └─────────────┘
+│             │                                 ▲
+│  /api/*     │────▶┌──────────────┐            │
+│             │     │ API Gateway  │────▶┌──────┴──────┐
+└─────────────┘     └──────────────┘     │   Lambda    │
+                                         │  (Node 20)  │
+                                         └──────┬──────┘
+                                                │
+                                         ┌──────▼──────┐
+                                         │  S3 (Data)  │
+                                         └─────────────┘
+```
+
+- **Frontend**: React + Vite served from S3 via CloudFront
+- **Backend**: Lambda function (Node.js 20) behind API Gateway HTTP API
+- **Database**: DynamoDB (single-table design, pay-per-request)
+- **Storage**: S3 buckets for hackathon dataset and uploads
+- **Routing**: CloudFront routes `/api/*` to API Gateway, everything else to the frontend
+
+## Prerequisites
+
+1. **AWS CLI** configured with sandbox credentials (see below)
+2. **Node.js 20+** and npm
+
+> **New to AWS or Node?** See our [Local Environment Setup Guide](./SETUP.md) for step-by-step installation instructions.
+
+### Setting up AWS CLI with Innovation Sandbox credentials
+
+Each team gets their own AWS Innovation Sandbox account. To configure the CLI:
+
+1. Log in to the AWS Innovation Sandbox portal provided by the organizers
+2. Click your sandbox account and select **"Command line or programmatic access"**
+
+![Find AWS credentials step 1](./docs/images/aws_credentials_1.png)
+
+3. Copy the credentials (Option 1: environment variables) and paste them into your terminal:
+
+![Find AWS credentials step 2](./docs/images/aws_credentials_2.png)
+
+```bash
+export AWS_ACCESS_KEY_ID="<your-access-key>"
+export AWS_SECRET_ACCESS_KEY="<your-secret-key>"
+export AWS_SESSION_TOKEN="<your-session-token>"
+export AWS_REGION="eu-north-1"
+```
+
+> **Note:** Sandbox credentials expire periodically. If you get `ExpiredToken` errors, go back to the portal and copy fresh credentials.
+
+Alternatively, you can use a named profile in `~/.aws/credentials`:
+
+```ini
+[hackathon]
+aws_access_key_id = <your-access-key>
+aws_secret_access_key = <your-secret-key>
+aws_session_token = <your-session-token>
+region = eu-north-1
+```
+
+Then export `AWS_PROFILE=hackathon` before running the deploy scripts.
+
+### Verify prerequisites
+
+```bash
+aws sts get-caller-identity   # Should show your sandbox account ID
+node --version                 # Needs Node.js >= 20
+```
+
+## Quick Start (One Command!)
+
+```bash
+# Deploy everything - infrastructure, frontend, backend, AND dataset
+./scripts/deploy.sh your-team-name
+
+# That's it! Your app is live at the CloudFront URL printed at the end.
+# The frontend is served, the API works, and the dataset is already in S3.
+```
+
+**What happens automatically:**
+1. Backend Lambda is built and deployed
+2. Frontend React app is built and uploaded to S3
+3. Dataset files from `/data` are uploaded to the data bucket
+4. CloudFront, API Gateway, DynamoDB are all provisioned
+5. Everything is wired together and functional immediately
+
+## Project Structure
+
+```
+├── cloudformation/
+│   └── template.yaml       # SAM/CloudFormation infrastructure
+├── backend/
+│   ├── src/
+│   │   ├── index.ts        # Lambda handler entry point
+│   │   ├── router.ts       # Simple path-based router
+│   │   ├── clients.ts      # AWS SDK clients (DynamoDB, S3)
+│   │   └── routes/
+│   │       ├── health.ts   # GET /api/health
+│   │       ├── items.ts    # CRUD /api/items (example)
+│   │       └── data.ts     # GET /api/data (dataset access)
+│   ├── package.json
+│   └── tsconfig.json
+├── frontend/
+│   ├── src/
+│   │   ├── main.tsx        # React entry point
+│   │   ├── App.tsx         # Router setup
+│   │   ├── api.ts          # API client helper
+│   │   └── pages/
+│   │       ├── Home.tsx    # Health check dashboard
+│   │       ├── Data.tsx    # Dataset browser
+│   │       └── Items.tsx   # Technical Reference (CRUD example)
+│   ├── package.json
+│   └── vite.config.ts
+├── data/                    # ⬅️ PUT YOUR DATASET HERE
+│   └── sample-dataset.json # Auto-uploaded to S3 on deploy
+├── deployment/
+│   └── src/index.ts        # Custom resource (S3 deployer)
+├── scripts/
+│   ├── deploy.sh           # Full deploy (infra + code + data)
+│   ├── deploy-frontend.sh  # Frontend only (fast)
+│   ├── deploy-backend.sh   # Backend only
+│   └── destroy.sh          # Tear down everything
+└── README.md
+```
+
+## Development Workflow
+
+To test your changes, deploy them to the AWS Innovation Sandbox:
+
+### Deploy Changes
+
+```bash
+# Full deploy (infrastructure + frontend + backend)
+./scripts/deploy.sh your-team-name
+
+# Quick frontend-only deploy (~30 seconds)
+./scripts/deploy-frontend.sh your-team-name
+
+# Quick backend-only deploy (~60 seconds)
+./scripts/deploy-backend.sh your-team-name
+```
+
+## Working with the Hackathon Dataset
+
+**Auto-deployed**: Any JSON files you place in the `/data` directory are automatically uploaded to the S3 data bucket when you run `./scripts/deploy.sh`.
+
+```bash
+# Just place your files in /data and deploy:
+cp your-dataset.json data/
+./scripts/deploy.sh your-team-name
+# Done! The file is now accessible via the API.
+```
+
+You can also manually upload additional files:
+
+```bash
+# Upload a single file
+aws s3 cp dataset.json s3://your-team-name-data-ACCOUNT_ID/
+
+# Upload a directory
+aws s3 sync ./data/ s3://your-team-name-data-ACCOUNT_ID/
+```
+
+Access data from the API:
+- `GET /api/data` — List all files in the data bucket
+- `GET /api/data/{filename}` — Get file contents (JSON parsed)
+
+Access data from backend code:
+```typescript
+import { s3Client, DATA_BUCKET } from '../clients';
+import { GetObjectCommand } from '@aws-sdk/client-s3';
+
+const result = await s3Client.send(
+  new GetObjectCommand({ Bucket: DATA_BUCKET, Key: 'my-file.json' })
+);
+const data = JSON.parse(await result.Body!.transformToString());
+```
+
+## Adding New API Routes
+
+1. Create a new file in `backend/src/routes/`:
+
+```typescript
+// backend/src/routes/my-feature.ts
+import { APIGatewayProxyEventV2, APIGatewayProxyResultV2 } from 'aws-lambda';
+
+export const myFeatureRoute = async (
+  event: APIGatewayProxyEventV2
+): Promise<APIGatewayProxyResultV2> => {
+  return {
+    statusCode: 200,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message: 'Hello from my feature!' }),
+  };
+};
+```
+
+2. Register it in `backend/src/router.ts`:
+
+```typescript
+import { myFeatureRoute } from './routes/my-feature';
+
+// Add to the routes array:
+{ method: 'GET', path: /^\/api\/my-feature$/, handler: myFeatureRoute },
+```
+
+3. Deploy: `./scripts/deploy-backend.sh your-team-name`
+
+## DynamoDB Usage
+
+The table uses a single-table design with `PK` (partition key) and `SK` (sort key), plus a GSI (`GSI1PK`, `GSI1SK`).
+
+```typescript
+import { PutCommand, QueryCommand } from '@aws-sdk/lib-dynamodb';
+import { docClient, TABLE_NAME } from '../clients';
+
+// Write
+await docClient.send(new PutCommand({
+  TableName: TABLE_NAME,
+  Item: { PK: 'USER#123', SK: 'PROFILE', name: 'Matti', email: 'matti@example.com' }
+}));
+
+// Query
+const result = await docClient.send(new QueryCommand({
+  TableName: TABLE_NAME,
+  KeyConditionExpression: 'PK = :pk',
+  ExpressionAttributeValues: { ':pk': 'USER#123' }
+}));
+```
+
+## Environment Variables (Available in Lambda)
+
+| Variable | Description |
+|----------|-------------|
+| `TABLE_NAME` | DynamoDB table name |
+| `DATA_BUCKET` | S3 bucket with hackathon dataset |
+| `TEAM_NAME` | Your team name |
+| `STAGE` | Deployment stage (dev/prod) |
+
+## Cleanup
+
+```bash
+./scripts/destroy.sh your-team-name
+```
+
+## Tips
+
+- **Focus on your innovation** — The infra is done, build something unique!
+- **Use the Technical Reference page** — See how CRUD operations work, then build your own models.
+- **Frontend deploys are fast** — Use `deploy-frontend.sh` for quick iteration
+- **Check CloudWatch Logs** if the API returns 500 errors
+- **The data bucket** is pre-configured — just upload your dataset and access it via the API

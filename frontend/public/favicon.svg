@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <circle cx="50" cy="50" r="48" fill="#1a1a1a"/>
+  <!-- Graduation cap base -->
+  <path d="M20 45 L50 30 L80 45 L50 60 Z" fill="#3498db"/>
+  <path d="M30 50 V65 C30 65 50 75 70 65 V50" fill="none" stroke="#3498db" stroke-width="5" stroke-linecap="round"/>
+  <!-- Lightning tassel -->
+  <path d="M80 45 L75 60 L82 60 L75 85" fill="none" stroke="#f1c40f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

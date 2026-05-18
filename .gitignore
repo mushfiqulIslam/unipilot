@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+dist/
+
+# Build artifacts
+.aws-sam/
+.build/
+packaged.yaml
+
+# Environment
+.env
+.env.local
+
+# IDE
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# SAM
+samconfig.toml

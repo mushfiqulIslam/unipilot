@@ -15,7 +15,7 @@ export function DataPage() {
 
   useEffect(() => {
     apiFetch<{ files: DataFile[] }>('/data')
-      .then((res) => setFiles(res.files))
+      .then((res) => setFiles(res.files.filter((f) => f.key.toLowerCase().endsWith('.json'))))
       .catch((e) => setError(e.message));
   }, []);
 

@@ -251,8 +251,9 @@ Resources:
       ServiceToken: !GetAtt DeployerFunction.Arn
       TargetBucket: !Ref FrontendBucket
       SourceDir: frontend
-      # Change this value to force redeployment
-      DeploymentId: !Sub '${TeamName}-frontend-${AWS::StackName}'
+      # FrontendDeploymentId is updated to a fresh timestamp on each deploy,
+      # which forces this custom resource to re-run and re-upload the frontend.
+      DeploymentId: !Ref FrontendDeploymentId
 
   DeployDataset:
     Type: Custom::S3Deploy

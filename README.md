@@ -8,10 +8,10 @@ Built at the **Learning Futures Hackathon — May 21–22, 2026 @ Aalto Universi
 
 ## What It Does
 
-UniPilot gives students one intelligent workspace for their academic life:
+UniPilot sits on top of Opin.fi / HEDS data and gives students one intelligent workspace for their academic life:
 
 - **Dashboard** — all your courses and deadlines auto-loaded from Opin.fi, no manual setup
-- **Assignment Planner** — paste an assignment description, get a full task breakdown and timeline
+- **Assignment Planner** — teachers pre-load assignments into the system; UniPilot breaks them down into a step-by-step action plan with timeline
 - **Email Assistant** — draft professional emails to professors in seconds
 
 ---
@@ -103,7 +103,7 @@ Ollama runs at: `http://localhost:11434`
 | GET | `/api/courses` | Enrolled courses + realizations |
 | GET | `/api/assignments` | All assignments |
 | GET | `/api/deadlines` | Assignments sorted by due date |
-| POST | `/api/assignment/plan` | AI task breakdown for an assignment |
+| POST | `/api/assignment/plan` | AI task breakdown for a teacher-loaded assignment |
 | POST | `/api/email/draft` | AI-drafted email to a professor |
 
 ---
@@ -122,5 +122,4 @@ See [`mock-data/README.md`](mock-data/README.md) for the full schema reference.
 
 ## Team
 
-**Team UniPilot** — Learning Futures Hackathon 2026  
-Contact: digivisio@csc.fi
+**Team Pilot**

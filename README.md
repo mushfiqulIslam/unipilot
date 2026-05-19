@@ -78,6 +78,49 @@ aws sts get-caller-identity   # Should show your sandbox account ID
 node --version                 # Needs Node.js >= 20
 ```
 
+## AI Coding Assistant (Optional but Recommended)
+
+We recommend [**Kiro**](https://kiro.dev) — AWS's agentic IDE — for vibe-coding this project. It's a standalone editor (VS Code / Code OSS fork) with built-in Claude-powered agents that understand your codebase.
+
+### Install Kiro
+
+```bash
+./scripts/install-kiro.sh
+```
+
+This uses Homebrew on macOS (`brew install --cask kiro`) and opens [kiro.dev/downloads](https://kiro.dev/downloads) on other platforms. Re-run the script after install to verify.
+
+### Create your AWS Builder ID (free)
+
+Kiro signs in with an **AWS Builder ID** — a free personal identity, **separate from your Innovation Sandbox account**. You need this once, not per hackathon.
+
+1. Launch Kiro: `open -a Kiro` (or from Applications).
+2. On the welcome screen, choose **Sign in with AWS Builder ID**.
+3. A browser tab opens at `https://view.awsapps.com/start`.
+4. Click **Create AWS Builder ID**, enter an email + name, verify the code sent to your inbox, and set a password.
+5. Back in Kiro, confirm the device code shown in the browser matches the one in the IDE and click **Allow**.
+
+That's it — Kiro's AI is now active. No credit card, no sandbox impact, account is yours to keep after the hackathon.
+
+### Open the project in Kiro
+
+```bash
+open -a Kiro /Users/yourname/path/to/hackathon2026
+```
+
+Or `File → Open Folder` inside Kiro.
+
+### How the two identities work together
+
+- **AWS Builder ID** → powers Kiro's AI (chat, agents, code generation).
+- **Sandbox `AWS_*` env vars** → still used when Kiro's terminal runs `./scripts/deploy.sh` or any `aws …` command. Export them in the shell you launch Kiro from, exactly like for any other deploy.
+
+> ⚠️ A Kiro agent that runs `aws …` uses whatever sandbox credentials are in your shell. Treat agent loops with the same caution as running CLI commands yourself.
+
+### Don't want Kiro?
+
+Any editor works. Other Claude-powered options include Claude Code (CLI), Cursor, and Continue.dev — none are required to complete the hackathon.
+
 ## Quick Start (One Command!)
 
 ```bash

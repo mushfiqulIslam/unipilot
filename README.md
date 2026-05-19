@@ -37,12 +37,13 @@ A ready-to-use serverless TypeScript stack for the Learning Futures Hackathon (M
 
 Each team gets their own AWS Innovation Sandbox account. To configure the CLI:
 
-1. Log in to the AWS Innovation Sandbox portal provided by the organizers
-2. Click your sandbox account and select **"Command line or programmatic access"**
+1. Acquire a lease for your team's account from the AWS Innovation Sandbox portal at https://learningfutures.opindev.fi/
+2. Use "Login to account" button to access the AWS Management Console for your sandbox account.
+3. Click "Access keys" to find the temporary AWS credentials for your account.
 
 ![Find AWS credentials step 1](./docs/images/aws_credentials_1.png)
 
-3. Copy the credentials (Option 1: environment variables) and paste them into your terminal:
+4. Copy the credentials (Option 1: Set AWS environment variables) and paste them into your terminal:
 
 ![Find AWS credentials step 2](./docs/images/aws_credentials_2.png)
 
@@ -50,10 +51,13 @@ Each team gets their own AWS Innovation Sandbox account. To configure the CLI:
 export AWS_ACCESS_KEY_ID="<your-access-key>"
 export AWS_SECRET_ACCESS_KEY="<your-secret-key>"
 export AWS_SESSION_TOKEN="<your-session-token>"
-export AWS_REGION="eu-north-1"
 ```
 
-> **Note:** Sandbox credentials expire periodically. If you get `ExpiredToken` errors, go back to the portal and copy fresh credentials.
+5. Set AWS region:
+
+```bash
+export AWS_REGION="eu-north-1"
+```
 
 Alternatively, you can use a named profile in `~/.aws/credentials`:
 
@@ -141,7 +145,15 @@ To test your changes, deploy them to the AWS Innovation Sandbox:
 ```bash
 # Full deploy (infrastructure + frontend + backend)
 ./scripts/deploy.sh your-team-name
+```
 
+Use the full deploy above when you want to deploy everything.
+
+### Optional: Deploy Only What Changed
+
+These are for faster iteration when you changed only one part. You do not need to run these after a full deploy.
+
+```bash
 # Quick frontend-only deploy (~30 seconds)
 ./scripts/deploy-frontend.sh your-team-name
 
@@ -253,10 +265,14 @@ const result = await docClient.send(new QueryCommand({
 ./scripts/destroy.sh your-team-name
 ```
 
+## Common Troubleshooting
+
+- **`ExpiredToken` when running AWS commands**: Sandbox credentials expire periodically. Go back to https://learningfutures.opindev.fi/, open your lease, and copy fresh temporary credentials.
+- **API returns 500 errors**: Check Lambda logs in CloudWatch to find the failing request and stack trace.
+
 ## Tips
 
 - **Focus on your innovation** — The infra is done, build something unique!
 - **Use the Technical Reference page** — See how CRUD operations work, then build your own models.
 - **Frontend deploys are fast** — Use `deploy-frontend.sh` for quick iteration
-- **Check CloudWatch Logs** if the API returns 500 errors
 - **The data bucket** is pre-configured with HEDS JSON data — use it directly via the API

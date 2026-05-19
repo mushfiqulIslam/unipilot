@@ -1,0 +1,193 @@
+{
+  "assessmentItems": [
+    {
+      "identifier": "asgn-cs101-01",
+      "courseUnitIdentifier": "cu-cs101",
+      "courseUnitRealizationIdentifier": "cur-cs101-2025-spring",
+      "name": {
+        "en": "Weekly Exercise Set 1 — Variables and Control Flow",
+        "fi": "Viikkoharjoitus 1 — Muuttujat ja kontrollirakenteet"
+      },
+      "type": "exercise",
+      "description": {
+        "en": "Complete 10 programming exercises covering variables, data types, if-else statements, and loops. Submit your Python scripts via MyCourses. Each exercise is worth 1 point. Minimum passing score is 6/10."
+      },
+      "dueDate": "2025-05-23T23:59:00Z",
+      "releaseDate": "2025-05-13T08:00:00Z",
+      "credits": null,
+      "weight": 0.1,
+      "status": "pending",
+      "submissionFormat": "python-files",
+      "submissionUrl": "https://mycourses.aalto.fi/course/view.php?id=cs101-2025#asgn01",
+      "priority": "high"
+    },
+    {
+      "identifier": "asgn-cs101-02",
+      "courseUnitIdentifier": "cu-cs101",
+      "courseUnitRealizationIdentifier": "cur-cs101-2025-spring",
+      "name": {
+        "en": "Programming Project — Simple CLI Application",
+        "fi": "Ohjelmointiprojekti — Yksinkertainen CLI-sovellus"
+      },
+      "type": "project",
+      "description": {
+        "en": "Build a command-line application of your choice using Python. The application must include: user input handling, at least one function, file read/write, and error handling. Submit a zip file with source code and a 1-page report describing your application."
+      },
+      "dueDate": "2025-06-06T23:59:00Z",
+      "releaseDate": "2025-05-06T08:00:00Z",
+      "credits": null,
+      "weight": 0.3,
+      "status": "pending",
+      "submissionFormat": "zip + pdf",
+      "submissionUrl": "https://mycourses.aalto.fi/course/view.php?id=cs101-2025#asgn02",
+      "priority": "high"
+    },
+    {
+      "identifier": "asgn-cs101-exam",
+      "courseUnitIdentifier": "cu-cs101",
+      "courseUnitRealizationIdentifier": "cur-cs101-2025-spring",
+      "name": {
+        "en": "Final Exam",
+        "fi": "Loppukoe"
+      },
+      "type": "exam",
+      "description": {
+        "en": "Written exam covering all course topics. Open book — you may bring printed notes. 3 hours. Location: A-101."
+      },
+      "dueDate": "2025-05-28T10:00:00Z",
+      "releaseDate": null,
+      "credits": 5,
+      "weight": 0.6,
+      "status": "pending",
+      "submissionFormat": "in-person",
+      "submissionUrl": null,
+      "priority": "critical"
+    },
+    {
+      "identifier": "asgn-cs201-01",
+      "courseUnitIdentifier": "cu-cs201",
+      "courseUnitRealizationIdentifier": "cur-cs201-2025-spring",
+      "name": {
+        "en": "Assignment 1 — Object-Oriented Design",
+        "fi": "Tehtävä 1 — Olio-ohjelmoinnin suunnittelu"
+      },
+      "type": "assignment",
+      "description": {
+        "en": "Design and implement a class hierarchy for a library management system. Must include inheritance, encapsulation, and polymorphism. Write unit tests for all public methods. Submit Java source files and a UML class diagram."
+      },
+      "dueDate": "2025-05-25T23:59:00Z",
+      "releaseDate": "2025-05-11T08:00:00Z",
+      "credits": null,
+      "weight": 0.25,
+      "status": "pending",
+      "submissionFormat": "java-files + pdf",
+      "submissionUrl": "https://mycourses.aalto.fi/course/view.php?id=cs201-2025#asgn01",
+      "priority": "high"
+    },
+    {
+      "identifier": "asgn-cs201-02",
+      "courseUnitIdentifier": "cu-cs201",
+      "courseUnitRealizationIdentifier": "cur-cs201-2025-spring",
+      "name": {
+        "en": "Assignment 2 — Algorithm Implementation",
+        "fi": "Tehtävä 2 — Algoritmin toteutus"
+      },
+      "type": "assignment",
+      "description": {
+        "en": "Implement Dijkstra's shortest path algorithm and BFS/DFS graph traversal in Java. Analyze time complexity. Include test cases with at least 3 different graph inputs."
+      },
+      "dueDate": "2025-06-01T23:59:00Z",
+      "releaseDate": "2025-05-18T08:00:00Z",
+      "credits": null,
+      "weight": 0.25,
+      "status": "pending",
+      "submissionFormat": "java-files",
+      "submissionUrl": "https://mycourses.aalto.fi/course/view.php?id=cs201-2025#asgn02",
+      "priority": "medium"
+    },
+    {
+      "identifier": "asgn-math101-midterm",
+      "courseUnitIdentifier": "cu-math101",
+      "courseUnitRealizationIdentifier": "cur-math101-2025-spring",
+      "name": {
+        "en": "Midterm Exam",
+        "fi": "Välikoe"
+      },
+      "type": "exam",
+      "description": {
+        "en": "Covers limits, derivatives (chain rule, product rule, quotient rule) and basic integrals. 2 hours. No calculator allowed. Formula sheet provided."
+      },
+      "dueDate": "2025-05-22T12:00:00Z",
+      "releaseDate": null,
+      "credits": null,
+      "weight": 0.4,
+      "status": "pending",
+      "submissionFormat": "in-person",
+      "submissionUrl": null,
+      "priority": "critical"
+    },
+    {
+      "identifier": "asgn-math101-hw3",
+      "courseUnitIdentifier": "cu-math101",
+      "courseUnitRealizationIdentifier": "cur-math101-2025-spring",
+      "name": {
+        "en": "Homework Set 3 — Integration Techniques",
+        "fi": "Kotitehtäväsarja 3 — Integrointitekniikat"
+      },
+      "type": "homework",
+      "description": {
+        "en": "20 problems on substitution method, integration by parts, and partial fractions. Show all working steps. Handwritten submissions accepted."
+      },
+      "dueDate": "2025-05-21T12:00:00Z",
+      "releaseDate": "2025-05-14T08:00:00Z",
+      "credits": null,
+      "weight": 0.15,
+      "status": "pending",
+      "submissionFormat": "pdf or handwritten",
+      "submissionUrl": "https://mycourses.aalto.fi/course/view.php?id=math101-2025#hw3",
+      "priority": "high"
+    },
+    {
+      "identifier": "asgn-cs150-01",
+      "courseUnitIdentifier": "cu-cs150",
+      "courseUnitRealizationIdentifier": "cur-cs150-2025-spring",
+      "name": {
+        "en": "Lab Assignment 1 — Sorting Algorithms",
+        "fi": "Laboratoriotyö 1 — Järjestämisalgoritmit"
+      },
+      "type": "lab",
+      "description": {
+        "en": "Implement and benchmark 5 sorting algorithms: Bubble Sort, Insertion Sort, Merge Sort, Quick Sort, and Heap Sort. Plot time complexity graphs for inputs of size 100, 1000, 10000, and 100000. Write a 2-page analysis report comparing results."
+      },
+      "dueDate": "2025-05-30T23:59:00Z",
+      "releaseDate": "2025-05-16T08:00:00Z",
+      "credits": null,
+      "weight": 0.3,
+      "status": "pending",
+      "submissionFormat": "code + pdf report",
+      "submissionUrl": "https://mycourses.aalto.fi/course/view.php?id=cs150-2025#lab01",
+      "priority": "medium"
+    },
+    {
+      "identifier": "asgn-eng101-essay",
+      "courseUnitIdentifier": "cu-eng101",
+      "courseUnitRealizationIdentifier": "cur-eng101-2025-spring",
+      "name": {
+        "en": "Academic Essay — Technology and Society",
+        "fi": "Akateeminen essee — Teknologia ja yhteiskunta"
+      },
+      "type": "essay",
+      "description": {
+        "en": "Write a 1500-word academic essay arguing for or against a position on the impact of AI in higher education. Must include: thesis statement, 3 supporting arguments with evidence, counter-argument, and conclusion. Use APA 7th edition referencing. Minimum 5 academic sources."
+      },
+      "dueDate": "2025-05-26T23:59:00Z",
+      "releaseDate": "2025-04-28T08:00:00Z",
+      "credits": null,
+      "weight": 0.5,
+      "status": "in-progress",
+      "submissionFormat": "pdf",
+      "submissionUrl": "https://mycourses.aalto.fi/course/view.php?id=eng101-2025#essay",
+      "priority": "high"
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "formalStudyOption": {
+    "identifier": "dp-cs-bsc",
+    "code": "SCI3027",
+    "name": {
+      "fi": "Tietotekniikan kandidaattiohjelma",
+      "en": "Bachelor's Programme in Computer Science",
+      "sv": "Kandidatprogrammet i datateknik"
+    },
+    "type": "bachelor",
+    "targetCredits": 180,
+    "durationYears": 3,
+    "organisation": {
+      "identifier": "org-aalto",
+      "name": { "fi": "Aalto-yliopisto", "en": "Aalto University" },
+      "code": "10076"
+    },
+    "languagesOfInstruction": ["fi", "en"],
+    "fieldOfStudy": "computer-science",
+    "description": {
+      "en": "The Bachelor's Programme in Computer Science provides a strong foundation in programming, algorithms, mathematics, and software engineering."
+    },
+    "creditStructure": {
+      "mandatory": 120,
+      "elective": 45,
+      "thesis": 10,
+      "languageStudies": 5
+    },
+    "studyModules": [
+      {
+        "identifier": "mod-cs-core",
+        "name": { "en": "Core CS Studies" },
+        "credits": 60,
+        "mandatory": true,
+        "courseUnitIdentifiers": ["cu-cs101", "cu-cs201", "cu-cs150"]
+      },
+      {
+        "identifier": "mod-math-core",
+        "name": { "en": "Mathematics" },
+        "credits": 30,
+        "mandatory": true,
+        "courseUnitIdentifiers": ["cu-math101"]
+      },
+      {
+        "identifier": "mod-lang",
+        "name": { "en": "Language Studies" },
+        "credits": 5,
+        "mandatory": true,
+        "courseUnitIdentifiers": ["cu-eng101"]
+      }
+    ],
+    "completionRequirements": {
+      "minimumCredits": 180,
+      "mandatoryCredits": 120,
+      "minimumGPA": 1.0,
+      "thesisRequired": true,
+      "languageRequirement": "english-B2"
+    }
+  },
+
+  "studentProgress": {
+    "studentIdentifier": "stu-20240001",
+    "completedCourses": [
+      {
+        "courseUnitIdentifier": "cu-cs050",
+        "code": "CS-A1100",
+        "name": { "en": "Introduction to Programming" },
+        "credits": 5,
+        "grade": 4,
+        "completionDate": "2024-12-20",
+        "status": "completed"
+      },
+      {
+        "courseUnitIdentifier": "cu-math050",
+        "code": "MS-A0001",
+        "name": { "en": "Mathematics Foundations" },
+        "credits": 5,
+        "grade": 3,
+        "completionDate": "2024-12-15",
+        "status": "completed"
+      },
+      {
+        "courseUnitIdentifier": "cu-phys101",
+        "code": "PHYS-A1130",
+        "name": { "en": "Physics 1" },
+        "credits": 5,
+        "grade": 2,
+        "completionDate": "2024-12-18",
+        "status": "completed"
+      },
+      {
+        "courseUnitIdentifier": "cu-comm101",
+        "code": "LC-0010",
+        "name": { "en": "Finnish Communication" },
+        "credits": 2,
+        "grade": 5,
+        "completionDate": "2024-11-30",
+        "status": "completed"
+      },
+      {
+        "courseUnitIdentifier": "cu-math051",
+        "code": "MS-A0002",
+        "name": { "en": "Linear Algebra" },
+        "credits": 5,
+        "grade": 3,
+        "completionDate": "2025-01-10",
+        "status": "completed"
+      }
+    ],
+    "inProgressCourses": [
+      "cur-cs101-2025-spring",
+      "cur-cs201-2025-spring",
+      "cur-math101-2025-spring",
+      "cur-cs150-2025-spring",
+      "cur-eng101-2025-spring"
+    ],
+    "summary": {
+      "creditsCompleted": 47,
+      "creditsInProgress": 23,
+      "creditsRemaining": 133,
+      "gpa": 3.2,
+      "expectedGraduationYear": 2027
+    }
+  }
+}

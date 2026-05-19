@@ -1,0 +1,48 @@
+{
+  "student": {
+    "identifier": "stu-20240001",
+    "studentNumber": "123456",
+    "firstName": "Aino",
+    "lastName": "Mäkinen",
+    "email": "aino.makinen@aalto.fi",
+    "phone": "+358 40 123 4567",
+    "dateOfBirth": "2003-04-12",
+    "nationality": "FI",
+    "language": "fi",
+    "enrollmentYear": 2024,
+    "university": {
+      "identifier": "org-aalto",
+      "name": {
+        "fi": "Aalto-yliopisto",
+        "en": "Aalto University",
+        "sv": "Aalto-universitetet"
+      },
+      "code": "10076"
+    },
+    "degreeProgram": {
+      "identifier": "dp-cs-bsc",
+      "name": {
+        "fi": "Tietotekniikan kandidaattiohjelma",
+        "en": "Bachelor's Programme in Computer Science",
+        "sv": "Kandidatprogrammet i datateknik"
+      },
+      "code": "SCI3027",
+      "level": "bachelor",
+      "durationYears": 3,
+      "targetCredits": 180
+    },
+    "credits": {
+      "completed": 47,
+      "inProgress": 25,
+      "target": 180,
+      "completionPercentage": 26.1
+    },
+    "enrolledCourseIds": [
+      "cur-cs101-2025-spring",
+      "cur-cs201-2025-spring",
+      "cur-math101-2025-spring",
+      "cur-cs150-2025-spring",
+      "cur-eng101-2025-spring"
+    ]
+  }
+}

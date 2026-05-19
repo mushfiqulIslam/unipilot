@@ -1,0 +1,277 @@
+{
+  "courseUnits": [
+    {
+      "identifier": "cu-cs101",
+      "code": "CS-A1110",
+      "name": {
+        "fi": "Ohjelmointi 1",
+        "en": "Programming 1",
+        "sv": "Programmering 1"
+      },
+      "credits": { "min": 5, "max": 5 },
+      "studyLevel": "basic",
+      "fieldOfStudy": "computer-science",
+      "languagesOfInstruction": ["fi", "en"],
+      "organisation": {
+        "identifier": "org-aalto",
+        "name": { "fi": "Aalto-yliopisto", "en": "Aalto University" }
+      },
+      "description": {
+        "en": "Introduction to programming concepts using Python. Covers variables, control flow, functions, and basic data structures."
+      }
+    },
+    {
+      "identifier": "cu-cs201",
+      "code": "CS-A1120",
+      "name": {
+        "fi": "Ohjelmointi 2",
+        "en": "Programming 2",
+        "sv": "Programmering 2"
+      },
+      "credits": { "min": 5, "max": 5 },
+      "studyLevel": "basic",
+      "fieldOfStudy": "computer-science",
+      "languagesOfInstruction": ["fi", "en"],
+      "organisation": {
+        "identifier": "org-aalto",
+        "name": { "fi": "Aalto-yliopisto", "en": "Aalto University" }
+      },
+      "description": {
+        "en": "Advanced programming with Python and Java. Object-oriented programming, data structures, and algorithms."
+      }
+    },
+    {
+      "identifier": "cu-math101",
+      "code": "MS-A0101",
+      "name": {
+        "fi": "Differentiaali- ja integraalilaskenta 1",
+        "en": "Differential and Integral Calculus 1",
+        "sv": "Differential- och integralkalkyl 1"
+      },
+      "credits": { "min": 5, "max": 5 },
+      "studyLevel": "basic",
+      "fieldOfStudy": "mathematics",
+      "languagesOfInstruction": ["fi", "en"],
+      "organisation": {
+        "identifier": "org-aalto",
+        "name": { "fi": "Aalto-yliopisto", "en": "Aalto University" }
+      },
+      "description": {
+        "en": "Limits, derivatives, and integrals of single-variable functions. Applications in engineering and science."
+      }
+    },
+    {
+      "identifier": "cu-cs150",
+      "code": "CS-A1140",
+      "name": {
+        "fi": "Tietorakenteet ja algoritmit",
+        "en": "Data Structures and Algorithms",
+        "sv": "Datastrukturer och algoritmer"
+      },
+      "credits": { "min": 5, "max": 5 },
+      "studyLevel": "intermediate",
+      "fieldOfStudy": "computer-science",
+      "languagesOfInstruction": ["en"],
+      "organisation": {
+        "identifier": "org-aalto",
+        "name": { "fi": "Aalto-yliopisto", "en": "Aalto University" }
+      },
+      "description": {
+        "en": "Fundamental data structures (lists, stacks, queues, trees, graphs) and algorithms. Time and space complexity analysis."
+      }
+    },
+    {
+      "identifier": "cu-eng101",
+      "code": "LC-1111",
+      "name": {
+        "fi": "Akateeminen englanti",
+        "en": "Academic English",
+        "sv": "Akademisk engelska"
+      },
+      "credits": { "min": 3, "max": 3 },
+      "studyLevel": "basic",
+      "fieldOfStudy": "language-studies",
+      "languagesOfInstruction": ["en"],
+      "organisation": {
+        "identifier": "org-aalto",
+        "name": { "fi": "Aalto-yliopisto", "en": "Aalto University" }
+      },
+      "description": {
+        "en": "Academic writing, reading, and oral communication skills in English for university studies."
+      }
+    }
+  ],
+
+  "courseUnitRealizations": [
+    {
+      "identifier": "cur-cs101-2025-spring",
+      "courseUnitIdentifier": "cu-cs101",
+      "name": {
+        "fi": "Ohjelmointi 1, kevät 2025",
+        "en": "Programming 1, Spring 2025"
+      },
+      "activityPeriod": {
+        "startDate": "2025-01-13",
+        "endDate": "2025-05-31"
+      },
+      "teachingPeriod": "III-IV",
+      "location": {
+        "building": "Computer Science Building",
+        "room": "A-101",
+        "address": "Konemiehentie 2, Espoo"
+      },
+      "responsibleTeachers": [
+        {
+          "identifier": "tch-001",
+          "name": "Prof. Jukka Nurminen",
+          "email": "jukka.nurminen@aalto.fi",
+          "role": "responsible-teacher"
+        }
+      ],
+      "schedule": {
+        "lectures": "Monday 10:15–12:00, Wednesday 10:15–12:00",
+        "exercises": "Thursday 14:15–16:00"
+      },
+      "enrollmentCount": 234,
+      "maxEnrollment": 300,
+      "status": "active",
+      "moodleUrl": "https://mycourses.aalto.fi/course/view.php?id=cs101-2025"
+    },
+    {
+      "identifier": "cur-cs201-2025-spring",
+      "courseUnitIdentifier": "cu-cs201",
+      "name": {
+        "fi": "Ohjelmointi 2, kevät 2025",
+        "en": "Programming 2, Spring 2025"
+      },
+      "activityPeriod": {
+        "startDate": "2025-01-13",
+        "endDate": "2025-05-31"
+      },
+      "teachingPeriod": "III-IV",
+      "location": {
+        "building": "Computer Science Building",
+        "room": "B-202",
+        "address": "Konemiehentie 2, Espoo"
+      },
+      "responsibleTeachers": [
+        {
+          "identifier": "tch-002",
+          "name": "Dr. Liisa Marttinen",
+          "email": "liisa.marttinen@aalto.fi",
+          "role": "responsible-teacher"
+        }
+      ],
+      "schedule": {
+        "lectures": "Tuesday 12:15–14:00, Friday 10:15–12:00",
+        "exercises": "Wednesday 14:15–16:00"
+      },
+      "enrollmentCount": 187,
+      "maxEnrollment": 250,
+      "status": "active",
+      "moodleUrl": "https://mycourses.aalto.fi/course/view.php?id=cs201-2025"
+    },
+    {
+      "identifier": "cur-math101-2025-spring",
+      "courseUnitIdentifier": "cu-math101",
+      "name": {
+        "fi": "Differentiaali- ja integraalilaskenta 1, kevät 2025",
+        "en": "Differential and Integral Calculus 1, Spring 2025"
+      },
+      "activityPeriod": {
+        "startDate": "2025-01-13",
+        "endDate": "2025-05-31"
+      },
+      "teachingPeriod": "III-IV",
+      "location": {
+        "building": "Mathematics and Systems Analysis",
+        "room": "M1",
+        "address": "Otakaari 1, Espoo"
+      },
+      "responsibleTeachers": [
+        {
+          "identifier": "tch-003",
+          "name": "Prof. Antti Kupiainen",
+          "email": "antti.kupiainen@aalto.fi",
+          "role": "responsible-teacher"
+        }
+      ],
+      "schedule": {
+        "lectures": "Monday 08:15–10:00, Thursday 08:15–10:00",
+        "exercises": "Friday 12:15–14:00"
+      },
+      "enrollmentCount": 312,
+      "maxEnrollment": 400,
+      "status": "active",
+      "moodleUrl": "https://mycourses.aalto.fi/course/view.php?id=math101-2025"
+    },
+    {
+      "identifier": "cur-cs150-2025-spring",
+      "courseUnitIdentifier": "cu-cs150",
+      "name": {
+        "fi": "Tietorakenteet ja algoritmit, kevät 2025",
+        "en": "Data Structures and Algorithms, Spring 2025"
+      },
+      "activityPeriod": {
+        "startDate": "2025-02-24",
+        "endDate": "2025-05-31"
+      },
+      "teachingPeriod": "IV",
+      "location": {
+        "building": "Computer Science Building",
+        "room": "A-201",
+        "address": "Konemiehentie 2, Espoo"
+      },
+      "responsibleTeachers": [
+        {
+          "identifier": "tch-004",
+          "name": "Dr. Pekka Orponen",
+          "email": "pekka.orponen@aalto.fi",
+          "role": "responsible-teacher"
+        }
+      ],
+      "schedule": {
+        "lectures": "Tuesday 14:15–16:00, Thursday 14:15–16:00",
+        "exercises": "Monday 14:15–16:00"
+      },
+      "enrollmentCount": 156,
+      "maxEnrollment": 200,
+      "status": "active",
+      "moodleUrl": "https://mycourses.aalto.fi/course/view.php?id=cs150-2025"
+    },
+    {
+      "identifier": "cur-eng101-2025-spring",
+      "courseUnitIdentifier": "cu-eng101",
+      "name": {
+        "fi": "Akateeminen englanti, kevät 2025",
+        "en": "Academic English, Spring 2025"
+      },
+      "activityPeriod": {
+        "startDate": "2025-01-13",
+        "endDate": "2025-04-30"
+      },
+      "teachingPeriod": "III",
+      "location": {
+        "building": "Learning Centre",
+        "room": "LC-201",
+        "address": "Otaniementie 9, Espoo"
+      },
+      "responsibleTeachers": [
+        {
+          "identifier": "tch-005",
+          "name": "Ms. Sarah Thompson",
+          "email": "sarah.thompson@aalto.fi",
+          "role": "responsible-teacher"
+        }
+      ],
+      "schedule": {
+        "lectures": "Wednesday 10:15–12:00",
+        "exercises": null
+      },
+      "enrollmentCount": 28,
+      "maxEnrollment": 30,
+      "status": "active",
+      "moodleUrl": "https://mycourses.aalto.fi/course/view.php?id=eng101-2025"
+    }
+  ]
+}

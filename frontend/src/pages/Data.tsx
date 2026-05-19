@@ -20,6 +20,11 @@ export function DataPage() {
   }, []);
 
   const viewFile = async (key: string) => {
+    if (selected === key) {
+      setSelected(null);
+      setContent(null);
+      return;
+    }
     setSelected(key);
     setContent(null);
     try {
@@ -47,22 +52,30 @@ export function DataPage() {
 
       {files.map((f) => (
         <div className="card" key={f.key}>
-          <strong>{f.key}</strong>
-          <span style={{ marginLeft: '1rem', opacity: 0.6 }}>
-            {(f.size / 1024).toFixed(1)} KB
-          </span>
-          <button style={{ marginLeft: '1rem' }} onClick={() => viewFile(f.key)}>
-            View
-          </button>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <div>
+              <strong>{f.key}</strong>
+              <span style={{ marginLeft: '1rem', opacity: 0.6 }}>
+                {(f.size / 1024).toFixed(1)} KB
+              </span>
+            </div>
+            <button onClick={() => viewFile(f.key)}>
+              {selected === f.key ? 'Close' : 'View'}
+            </button>
+          </div>
+          {selected === f.key && (
+            <div style={{ marginTop: '1rem', borderTop: '1px solid #eee', paddingTop: '1rem' }}>
+              {content ? (
+                <pre style={{ maxHeight: '400px', overflow: 'auto', fontSize: '0.85rem' }}>
+                  {content}
+                </pre>
+              ) : (
+                <p>Loading...</p>
+              )}
+            </div>
+          )}
         </div>
       ))}
-
-      {selected && content && (
-        <div className="card">
-          <h2>{selected}</h2>
-          <pre>{content}</pre>
-        </div>
-      )}
     </>
   );
 }

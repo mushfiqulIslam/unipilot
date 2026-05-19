@@ -1,0 +1,61 @@
+{
+  "masterCreatedAt": "2024-01-15T08:00:00Z",
+  "masterModifiedAt": "2024-06-01T10:00:00Z",
+  "identifier": "hed://09999.opin.fi/StudyRight/SR-001-04",
+  "organizationLearnerIdentifier": "hed://09999.opin.fi/OrganizationLearner/OL-001-04",
+  "grantingOrganization": "urn:code:oppilaitosnumero:09999",
+  "type": "urn:code:studyright-type:1",
+  "statusPhases": [
+    {
+      "masterCreatedAt": "2024-01-15T08:00:00Z",
+      "masterModifiedAt": "2024-06-01T10:00:00Z",
+      "status": "urn:code:studyright-state:1",
+      "phaseValidityRange": {
+        "start": "2020-09-01T00:00:00Z",
+        "endExclusive": "2024-07-04T21:00:00Z"
+      }
+    }
+  ],
+  "programmeLinks": [
+    {
+      "degreeProgrammeIdentifier": "hed://09999.opin.fi/DegreeProgramme/DP-001-04",
+      "status": "active",
+      "specialisationLinks": [
+        {
+          "specialisationIdentifier": "hed://09999.opin.fi/Specialisation/SP-001-04",
+          "status": "active"
+        },
+        {
+          "specialisationIdentifier": "hed://09999.opin.fi/Specialisation/SP-001-05",
+          "status": "active"
+        }
+      ],
+      "qualificationTargetTitles": [],
+      "validityPeriod": {
+        "start": "2020-09-01T00:00:00Z"
+      }
+    }
+  ],
+  "periods": [
+    {
+      "educationMunicipalities": [
+        {
+          "value": "urn:code:kunta:804",
+          "validityPeriod": {
+            "start": "2020-09-01T00:00:00Z"
+          }
+        }
+      ],
+      "classifications": []
+    }
+  ],
+  "academicYearFees": [],
+  "relation": [],
+  "studyRightValidityPeriod": {
+    "start": "2020-09-01T00:00:00Z",
+    "endExclusive": "2025-07-31T21:00:00Z"
+  },
+  "studyModules": [],
+  "providedBy": [],
+  "primaryPhases": []
+}

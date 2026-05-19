@@ -1,0 +1,94 @@
+{
+  "masterCreatedAt": "2024-01-15T08:00:00Z",
+  "masterModifiedAt": "2024-06-01T10:00:00Z",
+  "identifier": "hed://09999.opin.fi/CourseUnit/CU-001-12",
+  "externalIdentifier": "CU-EXT-12",
+  "educationalInstitutionCode": "urn:code:oppilaitosnumero:09999",
+  "name": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "text": "Tietorakenteet 12"
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "text": "Data Structures 12"
+      }
+    ]
+  },
+  "state": "urn:code:curriculum-state:active",
+  "creditRange": {
+    "min": 6.0,
+    "max": 6.0
+  },
+  "studyFields": [
+    {
+      "value": "urn:code:okmohjauksenala:6"
+    }
+  ],
+  "languagesOfLearning": [
+    {
+      "value": "urn:code:kieli:FI"
+    },
+    {
+      "value": "urn:code:kieli:EN"
+    }
+  ],
+  "keywords": [],
+  "contactDetails": [
+    {
+      "role": "urn:code:person-role:responsible-teacher",
+      "contactName": {
+        "lastName": "Koskinen",
+        "firstNames": [
+          "Onni"
+        ]
+      },
+      "externalIdentifier": "person-pool-12"
+    },
+    {
+      "role": "urn:code:person-role:responsible-teacher",
+      "contactName": {
+        "lastName": "Jarvinen",
+        "firstNames": [
+          "Veera"
+        ]
+      },
+      "externalIdentifier": "person-pool-13"
+    }
+  ],
+  "validityPeriod": {
+    "start": "2024-01-01T00:00:00Z"
+  },
+  "completionOptions": [
+    {
+      "masterCreatedAt": "2024-01-15T08:00:00Z",
+      "masterModifiedAt": "2024-06-01T10:00:00Z",
+      "identifier": "hed://09999.opin.fi/CompletionOption/CO-001-12",
+      "externalIdentifier": "CO-EXT-12",
+      "assessmentItemContextDefinitions": [
+        {
+          "assessmentItemIdentifier": "hed://09999.opin.fi/AssessmentItem/AI-001-12",
+          "mandatory": true
+        },
+        {
+          "assessmentItemIdentifier": "hed://09999.opin.fi/AssessmentItem/AI-001-13",
+          "mandatory": false
+        }
+      ],
+      "evaluationCriteria": {
+        "translations": [
+          {
+            "language": "urn:code:kieli:FI",
+            "text": "Aktiivinen osallistuminen ja toteutus 12."
+          },
+          {
+            "language": "urn:code:kieli:EN",
+            "text": "Active participation and deliverable 12."
+          }
+        ]
+      }
+    }
+  ],
+  "code": "CU-TOPIC-02-12"
+}

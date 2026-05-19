@@ -1,0 +1,24 @@
+{
+  "masterCreatedAt": "2024-01-15T08:00:00Z",
+  "masterModifiedAt": "2024-06-01T10:00:00Z",
+  "identifier": "hed://09999.opin.fi/Person/P-001-08",
+  "personName": {
+    "lastName": "Heikkinen",
+    "firstNames": [
+      "Noah",
+      "Maria"
+    ],
+    "preferredGivenName": "Noah"
+  },
+  "finnishNationalId": "080195-908K",
+  "verifiedNationalLearnerOID": "1.2.246.562.98.20281155008",
+  "nationalLearnerOIDs": [
+    "1.2.246.562.98.20281155008"
+  ],
+  "relatedIdentities": [
+    "hed://09999.opin.fi/OrganizationLearner/OL-001-08"
+  ],
+  "alsoKnownAs": [
+    "n.heikkinen@example.fi"
+  ]
+}

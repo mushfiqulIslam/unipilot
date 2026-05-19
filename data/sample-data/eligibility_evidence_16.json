@@ -1,0 +1,49 @@
+{
+  "masterCreatedAt": "2024-01-15T08:00:00Z",
+  "masterModifiedAt": "2024-06-01T10:00:00Z",
+  "identifier": "hed://09999.opin.fi/EligibilityEvidence/EE-001-16",
+  "organizationLearnerIdentifier": "hed://09999.opin.fi/OrganizationLearner/OL-001-16",
+  "awardingBodyEducationalInstitutionCode": "urn:code:oppilaitosnumero:09999",
+  "assertionDate": "2024-06-16T00:00:00Z",
+  "qualificationCode": "urn:code:virta:patevyys:1",
+  "qualificationCodeSource": "urn:code-source:virta:patevyys",
+  "qualificationLabel": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "text": "Opettajan kelpoisuus"
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "text": "Teacher Qualification"
+      }
+    ]
+  },
+  "status": "valid",
+  "description": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "markup": "Opiskelija täyttää opettajan kelpoisuusehdot."
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "markup": "The student meets the teacher qualification requirements."
+      }
+    ]
+  },
+  "completedCredits": [
+    {
+      "completedCreditIdentifier": "hed://09999.opin.fi/CompletedCredit/CC-001-16",
+      "roleDescription": {
+        "translations": [
+          {
+            "language": "urn:code:kieli:FI",
+            "text": "Ohjelmoinnin perusteet 16"
+          }
+        ]
+      }
+    }
+  ],
+  "skills": []
+}

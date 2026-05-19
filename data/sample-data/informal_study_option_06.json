@@ -1,0 +1,63 @@
+{
+  "masterCreatedAt": "2024-01-15T08:00:00Z",
+  "masterModifiedAt": "2024-06-01T10:00:00Z",
+  "identifier": "hed://09999.opin.fi/InformalStudyOption/ISO-001-06",
+  "externalIdentifier": "ISO-EXT-06",
+  "educationalInstitutionCode": "urn:code:oppilaitosnumero:09999",
+  "name": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "text": "Avoin oppimateriaali: Ohjelmointi 06"
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "text": "Open Learning Material: Programming 06"
+      }
+    ]
+  },
+  "state": "urn:code:study-option-state:active",
+  "description": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "markup": "Vapaasti saatavilla oleva oppimateriaali ohjelmoinnin perusteetsta (06)."
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "markup": "Freely available learning material on introduction to programming (06)."
+      }
+    ]
+  },
+  "ingress": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "text": "Ohjelmoinnin perusteet verkossa (06)."
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "text": "Introduction to Programming online (06)."
+      }
+    ]
+  },
+  "studyFields": [
+    {
+      "value": "urn:code:okmohjauksenala:4"
+    }
+  ],
+  "themes": [],
+  "contactDetails": [
+    {
+      "role": "urn:code:person-role:responsible-teacher",
+      "contactName": {
+        "lastName": "Hamalainen",
+        "firstNames": [
+          "Leo"
+        ]
+      },
+      "externalIdentifier": "person-pool-06"
+    }
+  ],
+  "url": "https://www.esimerkki.fi/topic-01"
+}

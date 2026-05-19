@@ -1,0 +1,70 @@
+{
+  "masterCreatedAt": "2024-01-15T08:00:00Z",
+  "masterModifiedAt": "2024-06-01T10:00:00Z",
+  "identifier": "hed://09999.opin.fi/StudyModule/SM-001-14",
+  "externalIdentifier": "SM-EXT-14",
+  "code": "SM-TOPIC-04-14",
+  "educationalInstitutionCode": "urn:code:oppilaitosnumero:09999",
+  "name": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "text": "Verkkokehityksen opintokokonaisuus 14"
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "text": "Web Development Study Module 14"
+      }
+    ]
+  },
+  "state": "urn:code:curriculum-state:active",
+  "graded": true,
+  "creditRange": {
+    "min": 23.0,
+    "max": 23.0
+  },
+  "studyFields": [
+    {
+      "value": "urn:code:okmohjauksenala:5"
+    }
+  ],
+  "studyModuleType": "urn:code:study-module-type:structured",
+  "teachingLanguages": [
+    {
+      "value": "urn:code:kieli:FI"
+    }
+  ],
+  "languagesOfLearning": [
+    {
+      "value": "urn:code:kieli:FI"
+    }
+  ],
+  "content": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "markup": "Verkkokehityksen opintokokonaisuus kattaa perusteet ja laajennukset (14)."
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "markup": "Web Development Study Module covers basics and extensions (14)."
+      }
+    ]
+  },
+  "searchTags": [],
+  "contactDetails": [
+    {
+      "role": "urn:code:person-role:responsible-teacher",
+      "contactName": {
+        "lastName": "Savolainen",
+        "firstNames": [
+          "Eemil"
+        ]
+      },
+      "externalIdentifier": "person-pool-14"
+    }
+  ],
+  "validityPeriod": {
+    "start": "2024-01-01T00:00:00Z"
+  }
+}

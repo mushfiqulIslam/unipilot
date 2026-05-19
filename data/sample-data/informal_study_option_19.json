@@ -1,0 +1,63 @@
+{
+  "masterCreatedAt": "2024-01-15T08:00:00Z",
+  "masterModifiedAt": "2024-06-01T10:00:00Z",
+  "identifier": "hed://09999.opin.fi/InformalStudyOption/ISO-001-19",
+  "externalIdentifier": "ISO-EXT-19",
+  "educationalInstitutionCode": "urn:code:oppilaitosnumero:09999",
+  "name": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "text": "Avoin oppimateriaali: Verkkokehitys 19"
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "text": "Open Learning Material: Web Development 19"
+      }
+    ]
+  },
+  "state": "urn:code:study-option-state:active",
+  "description": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "markup": "Vapaasti saatavilla oleva oppimateriaali verkkokehityssta (19)."
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "markup": "Freely available learning material on web development (19)."
+      }
+    ]
+  },
+  "ingress": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "text": "Verkkokehitys verkossa (19)."
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "text": "Web Development online (19)."
+      }
+    ]
+  },
+  "studyFields": [
+    {
+      "value": "urn:code:okmohjauksenala:4"
+    }
+  ],
+  "themes": [],
+  "contactDetails": [
+    {
+      "role": "urn:code:person-role:responsible-teacher",
+      "contactName": {
+        "lastName": "Salmi",
+        "firstNames": [
+          "Saara"
+        ]
+      },
+      "externalIdentifier": "person-pool-19"
+    }
+  ],
+  "url": "https://www.esimerkki.fi/topic-04"
+}

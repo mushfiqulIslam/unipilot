@@ -1,0 +1,70 @@
+{
+  "masterCreatedAt": "2024-01-15T08:00:00Z",
+  "masterModifiedAt": "2024-06-01T10:00:00Z",
+  "identifier": "hed://09999.opin.fi/StudyModule/SM-001-15",
+  "externalIdentifier": "SM-EXT-15",
+  "code": "SM-TOPIC-05-15",
+  "educationalInstitutionCode": "urn:code:oppilaitosnumero:09999",
+  "name": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "text": "Ohjelmistotestauksen opintokokonaisuus 15"
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "text": "Software Testing Study Module 15"
+      }
+    ]
+  },
+  "state": "urn:code:curriculum-state:active",
+  "graded": true,
+  "creditRange": {
+    "min": 24.0,
+    "max": 24.0
+  },
+  "studyFields": [
+    {
+      "value": "urn:code:okmohjauksenala:6"
+    }
+  ],
+  "studyModuleType": "urn:code:study-module-type:structured",
+  "teachingLanguages": [
+    {
+      "value": "urn:code:kieli:FI"
+    }
+  ],
+  "languagesOfLearning": [
+    {
+      "value": "urn:code:kieli:FI"
+    }
+  ],
+  "content": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "markup": "Ohjelmistotestauksen opintokokonaisuus kattaa perusteet ja laajennukset (15)."
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "markup": "Software Testing Study Module covers basics and extensions (15)."
+      }
+    ]
+  },
+  "searchTags": [],
+  "contactDetails": [
+    {
+      "role": "urn:code:person-role:responsible-teacher",
+      "contactName": {
+        "lastName": "Rantanen",
+        "firstNames": [
+          "Helmi"
+        ]
+      },
+      "externalIdentifier": "person-pool-15"
+    }
+  ],
+  "validityPeriod": {
+    "start": "2024-01-01T00:00:00Z"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "masterCreatedAt": "2024-01-15T08:00:00Z",
+  "masterModifiedAt": "2024-06-01T10:00:00Z",
+  "identifier": "hed://09999.opin.fi/CourseUnitRealization/CUR-001-08",
+  "externalIdentifier": "CUR-EXT-08",
+  "educationalInstitutionCode": "urn:code:oppilaitosnumero:09999",
+  "name": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "text": "Tietokannat, kevat 2024 (08)"
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "text": "Databases, spring 2024 (08)"
+      }
+    ]
+  },
+  "state": "urn:code:curriculum-state:active",
+  "assessmentItemIdentifiers": [
+    "hed://09999.opin.fi/AssessmentItem/AI-001-08",
+    "hed://09999.opin.fi/AssessmentItem/AI-001-09"
+  ],
+  "classifications": [],
+  "contactDetails": [
+    {
+      "role": "urn:code:person-role:responsible-teacher",
+      "contactName": {
+        "lastName": "Heikkinen",
+        "firstNames": [
+          "Noah"
+        ]
+      },
+      "externalIdentifier": "person-pool-08"
+    },
+    {
+      "role": "urn:code:person-role:responsible-teacher",
+      "contactName": {
+        "lastName": "Jokinen",
+        "firstNames": [
+          "Ella"
+        ]
+      },
+      "externalIdentifier": "person-pool-09"
+    }
+  ],
+  "continuousEnrolment": true,
+  "teachingLanguages": [
+    {
+      "value": "urn:code:kieli:FI"
+    },
+    {
+      "value": "urn:code:kieli:EN"
+    }
+  ],
+  "locations": [],
+  "validityPeriod": {
+    "start": "2024-02-13T00:00:00Z",
+    "endExclusive": "2024-02-28T00:00:00Z"
+  },
+  "enrolmentPeriod": {
+    "start": "2023-02-01T00:00:00Z",
+    "endExclusive": "2024-02-10T00:00:00Z"
+  },
+  "code": "CUR-TOPIC-03-08"
+}

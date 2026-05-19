@@ -1,0 +1,49 @@
+{
+  "masterCreatedAt": "2024-01-15T08:00:00Z",
+  "masterModifiedAt": "2024-06-01T10:00:00Z",
+  "identifier": "hed://09999.opin.fi/InformalStudyOptionInstance/ISOI-001-13",
+  "externalIdentifier": "ISOI-EXT-13",
+  "educationalInstitutionCode": "urn:code:oppilaitosnumero:09999",
+  "studyOptionIdentifier": "hed://09999.opin.fi/InformalStudyOption/ISO-001-13",
+  "type": "urn:code:informal-study-option-type:webinar",
+  "name": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "text": "Avoin oppimateriaali: Tietokannat, tammikuu 2024 (13)"
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "text": "Open Learning Material: Databases, January 2024 (13)"
+      }
+    ]
+  },
+  "state": "urn:code:study-option-state:active",
+  "language": {
+    "value": "urn:code:kieli:FI"
+  },
+  "authors": [
+    "Veera Jarvinen",
+    "Eemil Savolainen"
+  ],
+  "keywords": [
+    "Tietokannat",
+    "TOPIC-03"
+  ],
+  "contactDetails": [
+    {
+      "role": "urn:code:person-role:responsible-teacher",
+      "contactName": {
+        "lastName": "Jarvinen",
+        "firstNames": [
+          "Veera"
+        ]
+      },
+      "externalIdentifier": "person-pool-13"
+    }
+  ],
+  "validityPeriod": {
+    "start": "2024-01-20T10:00:00Z",
+    "endExclusive": "2024-01-20T12:00:00Z"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "masterCreatedAt": "2024-01-15T08:00:00Z",
+  "masterModifiedAt": "2024-06-01T10:00:00Z",
+  "identifier": "hed://09999.opin.fi/StudyModule/SM-001-17",
+  "externalIdentifier": "SM-EXT-17",
+  "code": "SM-TOPIC-02-17",
+  "educationalInstitutionCode": "urn:code:oppilaitosnumero:09999",
+  "name": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "text": "Tietorakenteiden opintokokonaisuus 17"
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "text": "Data Structures Study Module 17"
+      }
+    ]
+  },
+  "state": "urn:code:curriculum-state:active",
+  "graded": true,
+  "creditRange": {
+    "min": 26.0,
+    "max": 26.0
+  },
+  "studyFields": [
+    {
+      "value": "urn:code:okmohjauksenala:5"
+    }
+  ],
+  "studyModuleType": "urn:code:study-module-type:structured",
+  "teachingLanguages": [
+    {
+      "value": "urn:code:kieli:FI"
+    }
+  ],
+  "languagesOfLearning": [
+    {
+      "value": "urn:code:kieli:FI"
+    }
+  ],
+  "content": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "markup": "Tietorakenteiden opintokokonaisuus kattaa perusteet ja laajennukset (17)."
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "markup": "Data Structures Study Module covers basics and extensions (17)."
+      }
+    ]
+  },
+  "searchTags": [],
+  "contactDetails": [
+    {
+      "role": "urn:code:person-role:responsible-teacher",
+      "contactName": {
+        "lastName": "Salo",
+        "firstNames": [
+          "Mila"
+        ]
+      },
+      "externalIdentifier": "person-pool-17"
+    }
+  ],
+  "validityPeriod": {
+    "start": "2024-01-01T00:00:00Z"
+  }
+}

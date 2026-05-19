@@ -1,0 +1,19 @@
+{
+  "masterCreatedAt": "2024-01-15T08:00:00Z",
+  "masterModifiedAt": "2024-06-01T10:00:00Z",
+  "identifier": "hed://hehf.fi/Organization/09999-01",
+  "name": "Esimerkkiyliopisto 01 - Ohjelmoinnin perusteet",
+  "educationalInstitutionCode": "urn:code:oppilaitosnumero:09999",
+  "description": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "text": "Suomalainen yliopisto 01, joka tuottaa erillisen oppimispolun ohjelmoinnin perusteet."
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "text": "Finnish university 01 producing a separate learning path for introduction to programming."
+      }
+    ]
+  }
+}

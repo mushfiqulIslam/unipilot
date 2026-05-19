@@ -1,0 +1,24 @@
+{
+  "masterCreatedAt": "2024-01-15T08:00:00Z",
+  "masterModifiedAt": "2024-06-01T10:00:00Z",
+  "identifier": "hed://09999.opin.fi/Person/P-001-06",
+  "personName": {
+    "lastName": "Hamalainen",
+    "firstNames": [
+      "Leo",
+      "Maria"
+    ],
+    "preferredGivenName": "Leo"
+  },
+  "finnishNationalId": "060195-906K",
+  "verifiedNationalLearnerOID": "1.2.246.562.98.20281155006",
+  "nationalLearnerOIDs": [
+    "1.2.246.562.98.20281155006"
+  ],
+  "relatedIdentities": [
+    "hed://09999.opin.fi/OrganizationLearner/OL-001-06"
+  ],
+  "alsoKnownAs": [
+    "l.hamalainen@example.fi"
+  ]
+}

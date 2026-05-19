@@ -1,0 +1,46 @@
+{
+  "masterCreatedAt": "2024-01-15T08:00:00Z",
+  "masterModifiedAt": "2024-06-01T10:00:00Z",
+  "identifier": "hed://09999.opin.fi/FormalStudyOption/FSO-001-07",
+  "externalIdentifier": "FSO-EXT-07",
+  "educationalInstitutionCode": "urn:code:oppilaitosnumero:09999",
+  "name": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "text": "Tietorakenteiden avoin tarjonta 07"
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "text": "Open Data Structures Offering 07"
+      }
+    ]
+  },
+  "state": "urn:code:study-option-state:active",
+  "creditRange": {
+    "min": 3.0,
+    "max": 3.0
+  },
+  "studyFields": [
+    {
+      "value": "urn:code:okmohjauksenala:4"
+    }
+  ],
+  "themes": [],
+  "contactDetails": [
+    {
+      "role": "urn:code:person-role:responsible-teacher",
+      "contactName": {
+        "lastName": "Laine",
+        "firstNames": [
+          "Olivia"
+        ]
+      },
+      "externalIdentifier": "person-pool-07"
+    }
+  ],
+  "validityPeriod": {
+    "start": "2024-01-01T00:00:00Z"
+  },
+  "code": "FSO-TOPIC-02-07"
+}

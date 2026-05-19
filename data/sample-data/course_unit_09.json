@@ -1,0 +1,91 @@
+{
+  "masterCreatedAt": "2024-01-15T08:00:00Z",
+  "masterModifiedAt": "2024-06-01T10:00:00Z",
+  "identifier": "hed://09999.opin.fi/CourseUnit/CU-001-09",
+  "externalIdentifier": "CU-EXT-09",
+  "educationalInstitutionCode": "urn:code:oppilaitosnumero:09999",
+  "name": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "text": "Verkkokehitys 09"
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "text": "Web Development 09"
+      }
+    ]
+  },
+  "state": "urn:code:curriculum-state:active",
+  "creditRange": {
+    "min": 3.0,
+    "max": 3.0
+  },
+  "studyFields": [
+    {
+      "value": "urn:code:okmohjauksenala:6"
+    }
+  ],
+  "languagesOfLearning": [
+    {
+      "value": "urn:code:kieli:FI"
+    }
+  ],
+  "keywords": [],
+  "contactDetails": [
+    {
+      "role": "urn:code:person-role:responsible-teacher",
+      "contactName": {
+        "lastName": "Jokinen",
+        "firstNames": [
+          "Ella"
+        ]
+      },
+      "externalIdentifier": "person-pool-09"
+    },
+    {
+      "role": "urn:code:person-role:responsible-teacher",
+      "contactName": {
+        "lastName": "Lehtinen",
+        "firstNames": [
+          "Lauri"
+        ]
+      },
+      "externalIdentifier": "person-pool-10"
+    }
+  ],
+  "validityPeriod": {
+    "start": "2024-01-01T00:00:00Z"
+  },
+  "completionOptions": [
+    {
+      "masterCreatedAt": "2024-01-15T08:00:00Z",
+      "masterModifiedAt": "2024-06-01T10:00:00Z",
+      "identifier": "hed://09999.opin.fi/CompletionOption/CO-001-09",
+      "externalIdentifier": "CO-EXT-09",
+      "assessmentItemContextDefinitions": [
+        {
+          "assessmentItemIdentifier": "hed://09999.opin.fi/AssessmentItem/AI-001-09",
+          "mandatory": true
+        },
+        {
+          "assessmentItemIdentifier": "hed://09999.opin.fi/AssessmentItem/AI-001-10",
+          "mandatory": false
+        }
+      ],
+      "evaluationCriteria": {
+        "translations": [
+          {
+            "language": "urn:code:kieli:FI",
+            "text": "Aktiivinen osallistuminen ja toteutus 09."
+          },
+          {
+            "language": "urn:code:kieli:EN",
+            "text": "Active participation and deliverable 09."
+          }
+        ]
+      }
+    }
+  ],
+  "code": "CU-TOPIC-04-09"
+}

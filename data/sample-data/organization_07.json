@@ -1,0 +1,19 @@
+{
+  "masterCreatedAt": "2024-01-15T08:00:00Z",
+  "masterModifiedAt": "2024-06-01T10:00:00Z",
+  "identifier": "hed://hehf.fi/Organization/09999-07",
+  "name": "Esimerkkiyliopisto 07 - Tietorakenteet",
+  "educationalInstitutionCode": "urn:code:oppilaitosnumero:09999",
+  "description": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "text": "Suomalainen yliopisto 07, joka tuottaa erillisen oppimispolun tietorakenteet."
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "text": "Finnish university 07 producing a separate learning path for data structures."
+      }
+    ]
+  }
+}

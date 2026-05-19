@@ -1,0 +1,46 @@
+{
+  "masterCreatedAt": "2024-01-15T08:00:00Z",
+  "masterModifiedAt": "2024-06-01T10:00:00Z",
+  "identifier": "hed://09999.opin.fi/FormalStudyOption/FSO-001-10",
+  "externalIdentifier": "FSO-EXT-10",
+  "educationalInstitutionCode": "urn:code:oppilaitosnumero:09999",
+  "name": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "text": "Ohjelmistotestauksen avoin tarjonta 10"
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "text": "Open Software Testing Offering 10"
+      }
+    ]
+  },
+  "state": "urn:code:study-option-state:active",
+  "creditRange": {
+    "min": 1.0,
+    "max": 1.0
+  },
+  "studyFields": [
+    {
+      "value": "urn:code:okmohjauksenala:4"
+    }
+  ],
+  "themes": [],
+  "contactDetails": [
+    {
+      "role": "urn:code:person-role:responsible-teacher",
+      "contactName": {
+        "lastName": "Lehtinen",
+        "firstNames": [
+          "Lauri"
+        ]
+      },
+      "externalIdentifier": "person-pool-10"
+    }
+  ],
+  "validityPeriod": {
+    "start": "2024-01-01T00:00:00Z"
+  },
+  "code": "FSO-TOPIC-05-10"
+}

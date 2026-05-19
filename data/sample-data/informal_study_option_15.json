@@ -1,0 +1,63 @@
+{
+  "masterCreatedAt": "2024-01-15T08:00:00Z",
+  "masterModifiedAt": "2024-06-01T10:00:00Z",
+  "identifier": "hed://09999.opin.fi/InformalStudyOption/ISO-001-15",
+  "externalIdentifier": "ISO-EXT-15",
+  "educationalInstitutionCode": "urn:code:oppilaitosnumero:09999",
+  "name": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "text": "Avoin oppimateriaali: Ohjelmistotestaus 15"
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "text": "Open Learning Material: Software Testing 15"
+      }
+    ]
+  },
+  "state": "urn:code:study-option-state:active",
+  "description": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "markup": "Vapaasti saatavilla oleva oppimateriaali ohjelmistotestaussta (15)."
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "markup": "Freely available learning material on software testing (15)."
+      }
+    ]
+  },
+  "ingress": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "text": "Ohjelmistotestaus verkossa (15)."
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "text": "Software Testing online (15)."
+      }
+    ]
+  },
+  "studyFields": [
+    {
+      "value": "urn:code:okmohjauksenala:4"
+    }
+  ],
+  "themes": [],
+  "contactDetails": [
+    {
+      "role": "urn:code:person-role:responsible-teacher",
+      "contactName": {
+        "lastName": "Rantanen",
+        "firstNames": [
+          "Helmi"
+        ]
+      },
+      "externalIdentifier": "person-pool-15"
+    }
+  ],
+  "url": "https://www.esimerkki.fi/topic-05"
+}

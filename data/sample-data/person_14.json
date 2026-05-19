@@ -1,0 +1,24 @@
+{
+  "masterCreatedAt": "2024-01-15T08:00:00Z",
+  "masterModifiedAt": "2024-06-01T10:00:00Z",
+  "identifier": "hed://09999.opin.fi/Person/P-001-14",
+  "personName": {
+    "lastName": "Savolainen",
+    "firstNames": [
+      "Eemil",
+      "Maria"
+    ],
+    "preferredGivenName": "Eemil"
+  },
+  "finnishNationalId": "140195-904K",
+  "verifiedNationalLearnerOID": "1.2.246.562.98.20281155014",
+  "nationalLearnerOIDs": [
+    "1.2.246.562.98.20281155014"
+  ],
+  "relatedIdentities": [
+    "hed://09999.opin.fi/OrganizationLearner/OL-001-14"
+  ],
+  "alsoKnownAs": [
+    "e.savolainen@example.fi"
+  ]
+}

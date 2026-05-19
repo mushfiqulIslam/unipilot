@@ -1,0 +1,70 @@
+{
+  "masterCreatedAt": "2024-01-15T08:00:00Z",
+  "masterModifiedAt": "2024-06-01T10:00:00Z",
+  "identifier": "hed://09999.opin.fi/StudyModule/SM-001-05",
+  "externalIdentifier": "SM-EXT-05",
+  "code": "SM-TOPIC-05-05",
+  "educationalInstitutionCode": "urn:code:oppilaitosnumero:09999",
+  "name": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "text": "Ohjelmistotestauksen opintokokonaisuus 05"
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "text": "Software Testing Study Module 05"
+      }
+    ]
+  },
+  "state": "urn:code:curriculum-state:active",
+  "graded": true,
+  "creditRange": {
+    "min": 25.0,
+    "max": 25.0
+  },
+  "studyFields": [
+    {
+      "value": "urn:code:okmohjauksenala:5"
+    }
+  ],
+  "studyModuleType": "urn:code:study-module-type:structured",
+  "teachingLanguages": [
+    {
+      "value": "urn:code:kieli:FI"
+    }
+  ],
+  "languagesOfLearning": [
+    {
+      "value": "urn:code:kieli:FI"
+    }
+  ],
+  "content": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "markup": "Ohjelmistotestauksen opintokokonaisuus kattaa perusteet ja laajennukset (05)."
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "markup": "Software Testing Study Module covers basics and extensions (05)."
+      }
+    ]
+  },
+  "searchTags": [],
+  "contactDetails": [
+    {
+      "role": "urn:code:person-role:responsible-teacher",
+      "contactName": {
+        "lastName": "Makela",
+        "firstNames": [
+          "Emma"
+        ]
+      },
+      "externalIdentifier": "person-pool-05"
+    }
+  ],
+  "validityPeriod": {
+    "start": "2024-01-01T00:00:00Z"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "masterCreatedAt": "2024-01-15T08:00:00Z",
+  "masterModifiedAt": "2024-06-01T10:00:00Z",
+  "identifier": "hed://09999.opin.fi/FormalStudyOptionInstance/FSOI-001-18",
+  "externalIdentifier": "FSOI-EXT-18",
+  "educationalInstitutionCode": "urn:code:oppilaitosnumero:09999",
+  "name": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "text": "Tietokantojen avoin tarjonta, kevat 2024 (18)"
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "text": "Open Databases Offering, spring 2024 (18)"
+      }
+    ]
+  },
+  "state": "urn:code:study-option-state:active",
+  "creditRange": {
+    "min": 4.0,
+    "max": 4.0
+  },
+  "studyFields": [
+    {
+      "value": "urn:code:okmohjauksenala:4"
+    }
+  ],
+  "themes": [],
+  "contactDetails": [
+    {
+      "role": "urn:code:person-role:responsible-teacher",
+      "contactName": {
+        "lastName": "Heinonen",
+        "firstNames": [
+          "Otto"
+        ]
+      },
+      "externalIdentifier": "person-pool-18"
+    },
+    {
+      "role": "urn:code:person-role:responsible-teacher",
+      "contactName": {
+        "lastName": "Salmi",
+        "firstNames": [
+          "Saara"
+        ]
+      },
+      "externalIdentifier": "person-pool-19"
+    }
+  ],
+  "salesInformations": [],
+  "validityPeriod": {
+    "start": "2024-06-01T00:00:00Z",
+    "endExclusive": "2024-06-28T00:00:00Z"
+  },
+  "studyOptionIdentifier": "hed://09999.opin.fi/FormalStudyOption/FSO-001-18",
+  "studyStructure": {
+    "studyModuleIdentifiers": [
+      "hed://09999.opin.fi/StudyModule/SM-001-18",
+      "hed://09999.opin.fi/StudyModule/SM-001-19"
+    ],
+    "courseUnitWithCompletionOptions": [
+      {
+        "courseUnitIdentifier": "hed://09999.opin.fi/CourseUnit/CU-001-18",
+        "completionOptionIdentifiers": [
+          "hed://09999.opin.fi/CompletionOption/CO-001-18"
+        ]
+      },
+      {
+        "courseUnitIdentifier": "hed://09999.opin.fi/CourseUnit/CU-001-19",
+        "completionOptionIdentifiers": [
+          "hed://09999.opin.fi/CompletionOption/CO-001-19"
+        ]
+      }
+    ],
+    "courseUnitRealizationIdentifiers": [
+      "hed://09999.opin.fi/CourseUnitRealization/CUR-001-18",
+      "hed://09999.opin.fi/CourseUnitRealization/CUR-001-19"
+    ]
+  },
+  "code": "FSOI-TOPIC-03-18",
+  "description": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "markup": "Tama instanssi liittyy opettajaan Otto Heinonen, opintokokonaisuuteen Tietokantojen opintokokonaisuus ja useaan opintojaksoon (18)."
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "markup": "This instance is linked to teacher Otto Heinonen, the Databases Study Module and multiple course units (18)."
+      }
+    ]
+  }
+}

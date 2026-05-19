@@ -1,0 +1,38 @@
+{
+  "masterCreatedAt": "2024-01-15T08:00:00Z",
+  "masterModifiedAt": "2024-06-01T10:00:00Z",
+  "identifier": "hed://09999.opin.fi/AssessmentItem/AI-001-14",
+  "externalIdentifier": "AI-EXT-14",
+  "educationalInstitutionCode": "urn:code:oppilaitosnumero:09999",
+  "name": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "text": "Seminaariesitys 14"
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "text": "Seminar Presentation 14"
+      }
+    ]
+  },
+  "state": "urn:code:curriculum-state:active",
+  "creditRange": {
+    "min": 4.0,
+    "max": 4.0
+  },
+  "studyFields": [
+    {
+      "value": "urn:code:okmohjauksenala:5"
+    }
+  ],
+  "languagesOfLearning": [
+    {
+      "value": "urn:code:kieli:FI"
+    },
+    {
+      "value": "urn:code:kieli:EN"
+    }
+  ],
+  "assessmentItemType": "urn:code:assessment-item-type:seminar"
+}

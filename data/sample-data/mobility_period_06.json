@@ -1,0 +1,17 @@
+{
+  "masterCreatedAt": "2024-01-15T08:00:00Z",
+  "masterModifiedAt": "2024-06-01T10:00:00Z",
+  "identifier": "hed://09999.opin.fi/MobilityPeriod/MP-001-06",
+  "organizationLearnerIdentifier": "hed://09999.opin.fi/OrganizationLearner/OL-001-06",
+  "issuer": "urn:code:oppilaitosnumero:09999",
+  "studyRightIdentifier": "hed://09999.opin.fi/StudyRight/SR-001-06",
+  "direction": "urn:code:mobility-direction:1",
+  "country": "urn:code:maa:206",
+  "type": "urn:code:mobility-type:1",
+  "mobilityProgram": "urn:code:mobility-program:112",
+  "period": {
+    "start": "2023-06-01T00:00:00Z",
+    "endExclusive": "2024-06-28T00:00:00Z"
+  },
+  "classification": []
+}

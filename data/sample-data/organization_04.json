@@ -1,0 +1,19 @@
+{
+  "masterCreatedAt": "2024-01-15T08:00:00Z",
+  "masterModifiedAt": "2024-06-01T10:00:00Z",
+  "identifier": "hed://hehf.fi/Organization/09999-04",
+  "name": "Esimerkkiyliopisto 04 - Verkkokehitys",
+  "educationalInstitutionCode": "urn:code:oppilaitosnumero:09999",
+  "description": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "text": "Suomalainen yliopisto 04, joka tuottaa erillisen oppimispolun verkkokehitys."
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "text": "Finnish university 04 producing a separate learning path for web development."
+      }
+    ]
+  }
+}

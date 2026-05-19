@@ -34,14 +34,14 @@ export function DataPage() {
     <>
       <div className="card">
         <h2>Dataset Files</h2>
-        <p>Files available in the data bucket (upload hackathon data here via S3).</p>
+        <p>Files available in the data bucket (preloaded from the official HEDS dataset).</p>
         {error && <p className="status-error">{error}</p>}
       </div>
 
       {files.length === 0 && !error && (
         <div className="card">
-          <p>No files in the data bucket yet. Upload data using:</p>
-          <pre>aws s3 cp your-data.json s3://YOUR_DATA_BUCKET/</pre>
+          <p>No HEDS files found in the data bucket.</p>
+          <pre>Run: ./scripts/deploy.sh your-team-name</pre>
         </div>
       )}
 

@@ -10,12 +10,12 @@ set -euo pipefail
 # This script:
 #  1. Builds the backend Lambda
 #  2. Builds the frontend React app
-#  3. Builds the deployer Lambda (which includes frontend dist + dataset)
+#  3. Builds the deployer Lambda (which includes frontend dist + HEDS dataset)
 #  4. Deploys the CloudFormation stack
 #
 # After deployment, the stack's custom resources automatically:
 #  - Upload the frontend to S3
-#  - Upload the dataset to S3
+#  - Upload the HEDS dataset to S3
 #  - Deploy the Lambda code
 # =============================================================
 
@@ -63,7 +63,7 @@ npm install
 npm run build
 echo "✅ Frontend built"
 
-# Step 3: Build the deployer Lambda (includes frontend + dataset)
+# Step 3: Build the deployer Lambda (includes frontend + HEDS dataset)
 echo "📦 [3/4] Building deployer package..."
 cd "$ROOT_DIR/deployment"
 npm install
@@ -73,15 +73,17 @@ npm run build
 rm -rf "$ROOT_DIR/deployment/dist/frontend"
 cp -r "$ROOT_DIR/frontend/dist" "$ROOT_DIR/deployment/dist/frontend"
 
-# Copy dataset into deployer package
+# Copy only HEDS dataset into deployer package
 rm -rf "$ROOT_DIR/deployment/dist/data"
-if [ -d "$ROOT_DIR/data" ]; then
-  cp -r "$ROOT_DIR/data" "$ROOT_DIR/deployment/dist/data"
-else
+if [ -d "$ROOT_DIR/data/heds-data" ]; then
   mkdir -p "$ROOT_DIR/deployment/dist/data"
-  echo '{"info": "Place your hackathon dataset JSON files in the /data directory and redeploy"}' > "$ROOT_DIR/deployment/dist/data/README.json"
+  cp -r "$ROOT_DIR/data/heds-data" "$ROOT_DIR/deployment/dist/data/heds-data"
+else
+  echo "❌ Missing required HEDS dataset directory: $ROOT_DIR/data/heds-data"
+  echo "   This repository expects the official HEDS JSON files under data/heds-data."
+  exit 1
 fi
-echo "✅ Deployer package built (includes frontend + dataset)"
+echo "✅ Deployer package built (includes frontend + HEDS dataset)"
 
 # Step 4: Create artifact bucket if it doesn't exist
 echo "☁️  [4/4] Deploying CloudFormation stack..."
@@ -106,7 +108,6 @@ aws cloudformation deploy \
   --parameter-overrides \
     TeamName="$TEAM_NAME" \
     Stage="$STAGE" \
-    FrontendDeploymentId="$(date +%s)" \
   --no-fail-on-empty-changeset &
 DEPLOY_PID=$!
 
@@ -196,11 +197,11 @@ echo "🌐 Application URL:  $CLOUDFRONT_URL"
 echo "📊 Data bucket:      $DATA_BUCKET"
 echo "🗄️  DynamoDB table:   $TABLE_NAME"
 echo ""
-echo "The frontend, backend, and dataset are all deployed!"
+echo "The frontend, backend, and HEDS dataset are all deployed!"
 echo ""
-echo "To add/update dataset files:"
-echo "  1. Place JSON files in the /data directory"
-echo "  2. Run: ./scripts/deploy.sh $TEAM_NAME"
+echo "HEDS data source: /data/heds-data (auto-synced to S3 on deploy)"
+echo "Note: /data/presentation and /data/statistical are kept local by default."
+echo "      Teams can expose them from backend if needed."
 echo ""
 echo "For faster iteration (code changes only):"
 echo "  ./scripts/deploy-frontend.sh $TEAM_NAME"

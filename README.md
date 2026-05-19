@@ -23,7 +23,7 @@ A ready-to-use serverless TypeScript stack for the Learning Futures Hackathon (M
 - **Frontend**: React + Vite served from S3 via CloudFront
 - **Backend**: Lambda function (Node.js 20) behind API Gateway HTTP API
 - **Database**: DynamoDB (single-table design, pay-per-request)
-- **Storage**: S3 buckets for hackathon dataset and uploads
+- **Storage**: S3 buckets for HEDS JSON dataset and uploads
 - **Routing**: CloudFront routes `/api/*` to API Gateway, everything else to the frontend
 
 ## Prerequisites
@@ -77,17 +77,17 @@ node --version                 # Needs Node.js >= 20
 ## Quick Start (One Command!)
 
 ```bash
-# Deploy everything - infrastructure, frontend, backend, AND dataset
+# Deploy everything - infrastructure, frontend, backend, AND HEDS dataset
 ./scripts/deploy.sh your-team-name
 
 # That's it! Your app is live at the CloudFront URL printed at the end.
-# The frontend is served, the API works, and the dataset is already in S3.
+# The frontend is served, the API works, and the HEDS data is already in S3.
 ```
 
 **What happens automatically:**
 1. Backend Lambda is built and deployed
 2. Frontend React app is built and uploaded to S3
-3. Dataset files from `/data` are uploaded to the data bucket
+3. HEDS files from `/data/heds-data` are uploaded to the data bucket
 4. CloudFront, API Gateway, DynamoDB are all provisioned
 5. Everything is wired together and functional immediately
 
@@ -118,8 +118,10 @@ node --version                 # Needs Node.js >= 20
 │   │       └── Items.tsx   # Technical Reference (CRUD example)
 │   ├── package.json
 │   └── vite.config.ts
-├── data/                    # ⬅️ PUT YOUR DATASET HERE
-│   └── sample-dataset.json # Auto-uploaded to S3 on deploy
+├── data/
+│   ├── heds-data/          # Official HEDS JSON files (auto-uploaded to S3)
+│   ├── statistical/        # Local statistical material (not uploaded by default)
+│   └── presentation/       # Local presentation material (not uploaded by default)
 ├── deployment/
 │   └── src/index.ts        # Custom resource (S3 deployer)
 ├── scripts/
@@ -147,25 +149,26 @@ To test your changes, deploy them to the AWS Innovation Sandbox:
 ./scripts/deploy-backend.sh your-team-name
 ```
 
-## Working with the Hackathon Dataset
+## Working with the HEDS Dataset
 
-**Auto-deployed**: Any JSON files you place in the `/data` directory are automatically uploaded to the S3 data bucket when you run `./scripts/deploy.sh`.
+**Auto-deployed**: The official HEDS JSON files under `/data/heds-data` are automatically uploaded to the S3 data bucket when you run `./scripts/deploy.sh`.
+
+By default, `/data/statistical` and `/data/presentation` are **not** uploaded to S3. Teams can still use these files locally, or extend backend routes if they want to expose them through the API.
 
 ```bash
-# Just place your files in /data and deploy:
-cp your-dataset.json data/
+# Deploy with the bundled HEDS data:
 ./scripts/deploy.sh your-team-name
-# Done! The file is now accessible via the API.
+# Done! HEDS files are available via the API.
 ```
 
-You can also manually upload additional files:
+If your team wants additional files in S3, you can upload them manually:
 
 ```bash
 # Upload a single file
 aws s3 cp dataset.json s3://your-team-name-data-ACCOUNT_ID/
 
-# Upload a directory
-aws s3 sync ./data/ s3://your-team-name-data-ACCOUNT_ID/
+# Upload only HEDS directory
+aws s3 sync ./data/heds-data/ s3://your-team-name-data-ACCOUNT_ID/
 ```
 
 Access data from the API:
@@ -178,7 +181,7 @@ import { s3Client, DATA_BUCKET } from '../clients';
 import { GetObjectCommand } from '@aws-sdk/client-s3';
 
 const result = await s3Client.send(
-  new GetObjectCommand({ Bucket: DATA_BUCKET, Key: 'my-file.json' })
+  new GetObjectCommand({ Bucket: DATA_BUCKET, Key: 'course_unit_01.json' })
 );
 const data = JSON.parse(await result.Body!.transformToString());
 ```
@@ -240,7 +243,7 @@ const result = await docClient.send(new QueryCommand({
 | Variable | Description |
 |----------|-------------|
 | `TABLE_NAME` | DynamoDB table name |
-| `DATA_BUCKET` | S3 bucket with hackathon dataset |
+| `DATA_BUCKET` | S3 bucket with hackathon HEDS dataset |
 | `TEAM_NAME` | Your team name |
 | `STAGE` | Deployment stage (dev/prod) |
 
@@ -256,4 +259,4 @@ const result = await docClient.send(new QueryCommand({
 - **Use the Technical Reference page** — See how CRUD operations work, then build your own models.
 - **Frontend deploys are fast** — Use `deploy-frontend.sh` for quick iteration
 - **Check CloudWatch Logs** if the API returns 500 errors
-- **The data bucket** is pre-configured — just upload your dataset and access it via the API
+- **The data bucket** is pre-configured with HEDS JSON data — use it directly via the API

@@ -3,7 +3,7 @@ Transform: AWS::Serverless-2016-10-31
 Description: >
   Learning Futures Hackathon - Fullstack TypeScript Environment
   Deploys a complete serverless stack: React frontend (S3+CloudFront),
-  API Gateway + Lambda backend, DynamoDB, and S3 data bucket.
+  API Gateway + Lambda backend, DynamoDB, and S3 HEDS data bucket.
 
 Parameters:
   TeamName:
@@ -226,7 +226,7 @@ Resources:
 
   # ============================================
   # AUTO-DEPLOYMENT - Custom Resources
-  # Deploys frontend + dataset to S3 on stack create/update
+  # Deploys frontend + HEDS dataset to S3 on stack create/update
   # ============================================
   DeployerFunction:
     Type: AWS::Serverless::Function
@@ -261,7 +261,7 @@ Resources:
     Properties:
       ServiceToken: !GetAtt DeployerFunction.Arn
       TargetBucket: !Ref DataBucket
-      SourceDir: data
+      SourceDir: data/heds-data
       # Change this value to force redeployment
       DeploymentId: !Sub '${TeamName}-data-${AWS::StackName}'
 
@@ -279,7 +279,7 @@ Outputs:
     Value: !Sub 'https://${CloudFrontDistribution.DomainName}'
 
   DataBucketName:
-    Description: S3 bucket for hackathon dataset
+    Description: S3 bucket for hackathon HEDS dataset
     Value: !Ref DataBucket
 
   UploadBucketName:

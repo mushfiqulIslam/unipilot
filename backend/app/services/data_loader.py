@@ -20,28 +20,24 @@ def get_courses() -> dict:
 
 
 def get_course_by_realization_id(realization_id: str) -> dict | None:
-    # Returns a single courseUnitRealization matched by identifier
-    pass
+    realizations = _load("courses.json")["courseUnitRealizations"]
+    return next((r for r in realizations if r["identifier"] == realization_id), None)
 
 
 def get_assignments() -> list:
-    # Returns all assessmentItems from assignments.json
     return _load("assignments.json")["assessmentItems"]
 
 
 def get_assignments_by_course(course_id: str) -> list:
-    # Returns assessmentItems filtered by courseUnitIdentifier == course_id
-    pass
+    return [a for a in get_assignments() if a["courseUnitIdentifier"] == course_id]
 
 
 def get_assignment_by_id(assignment_id: str) -> dict | None:
-    # Returns a single assessmentItem matched by identifier
-    pass
+    return next((a for a in get_assignments() if a["identifier"] == assignment_id), None)
 
 
 def get_deadlines() -> list:
-    # Returns all assessmentItems sorted ascending by dueDate
-    pass
+    return sorted(get_assignments(), key=lambda a: a["dueDate"])
 
 
 def get_degree_program() -> dict:

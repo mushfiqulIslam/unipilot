@@ -310,7 +310,7 @@ const result = await docClient.send(new QueryCommand({
 
 ## Common Troubleshooting
 
-- **`ExpiredToken` when running AWS commands**: Sandbox credentials expire periodically. Go back to https://learningfutures.opindev.fi/, open your lease, and copy fresh temporary credentials.
+- **`ExpiredToken` when running AWS commands**: Sandbox credentials expire periodically. Copy ne AWS credentials like in the setup steps and export them again.
 - **API returns 500 errors**: Check Lambda logs in CloudWatch to find the failing request and stack trace.
 
 ## Tips

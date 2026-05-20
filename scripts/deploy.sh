@@ -164,6 +164,14 @@ CLOUDFRONT_URL=$(aws cloudformation describe-stacks \
   --query "Stacks[0].Outputs[?OutputKey=='CloudFrontUrl'].OutputValue" \
   --output text)
 
+API_URL=$(aws cloudformation describe-stacks \
+  --stack-name "$STACK_NAME" \
+  --region "$REGION" \
+  --query "Stacks[0].Outputs[?OutputKey=='ApiUrl'].OutputValue" \
+  --output text)
+
+HEALTH_URL="${API_URL%/}/health"
+
 DATA_BUCKET=$(aws cloudformation describe-stacks \
   --stack-name "$STACK_NAME" \
   --region "$REGION" \
@@ -194,6 +202,8 @@ echo "✅ Deployment complete!"
 echo "============================================"
 echo ""
 echo "🌐 Application URL:  $CLOUDFRONT_URL"
+echo "🔌 Backend API URL:  $API_URL"
+echo "❤️  Health endpoint:   $HEALTH_URL"
 echo "📊 Data bucket:      $DATA_BUCKET"
 echo "🗄️  DynamoDB table:   $TABLE_NAME"
 echo ""

@@ -29,7 +29,7 @@ const routes: Route[] = [
   // ── DEV A: Data & Risk ────────────────────────────────────
   { method: 'POST', path: /^\/api\/at-risk$/, handler: atRiskRoute },
   { method: 'GET', path: /^\/api\/courses$/, handler: coursesRoute },
-  { method: 'GET', path: /^\/api\/progress\/([^/]+)$/, handler: progressRoute },
+  { method: 'GET', path: /^\/api\/progress\/(.+)$/, handler: progressRoute },
   { method: 'POST', path: /^\/api\/teacher\/description$/, handler: teacherRoutes.save },
   { method: 'GET', path: /^\/api\/teacher\/description\/([^/]+)$/, handler: teacherRoutes.get },
 ];

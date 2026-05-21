@@ -3,12 +3,7 @@ import {
   getAllCourseUnits, getAllAssessmentItems,
   assessmentTypeLabel, getEnglishName
 } from '../lib/hedsLoader';
-
-const json = (statusCode: number, body: unknown): APIGatewayProxyResultV2 => ({
-  statusCode,
-  headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' },
-  body: JSON.stringify(body),
-});
+import { json, safeError } from '../lib/response';
 
 export const coursesRoute = async (
   _event: APIGatewayProxyEventV2
@@ -40,7 +35,7 @@ export const coursesRoute = async (
 
     return json(200, { courses });
   } catch (err) {
-    console.error('courses error:', err);
+    console.error('courses error:', safeError(err));
     return json(500, { error: 'Failed to load courses' });
   }
 };

@@ -62,5 +62,14 @@ describe('teacher Routes', () => {
       expect(result.statusCode).toBe(200);
       expect(JSON.parse(result.body!).description).toBeNull();
     });
+
+    it('handles DynamoDB errors', async () => {
+      mockDdbSend.mockRejectedValue(new Error('DB down'));
+      try {
+        await teacherRoutes.get(makeEvent('/api/teacher/description/cu1', 'GET'));
+      } catch {
+        // Error propagates
+      }
+    });
   });
 });

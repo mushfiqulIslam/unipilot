@@ -44,7 +44,7 @@ describe('progress Route', () => {
     });
     mockDdbSend.mockResolvedValue({ Item: { streakDays: 5 } });
 
-    const result = await progressRoute(makeEvent('test-student'));
+    const result = await progressRoute(makeEvent('OL-001-01'));
     expect(result.statusCode).toBe(200);
     const body = JSON.parse(result.body!);
     expect(body.streakDays).toBe(5);
@@ -64,9 +64,27 @@ describe('progress Route', () => {
     });
     mockDdbSend.mockResolvedValue({ Item: undefined });
 
-    const result = await progressRoute(makeEvent('test-student'));
+    const result = await progressRoute(makeEvent('OL-001-01'));
     expect(result.statusCode).toBe(200);
     const body = JSON.parse(result.body!);
     expect(body.streakDays).toBe(0);
+  });
+
+  it('handles missing studyRight gracefully', async () => {
+    mockGetCompletedCredits.mockResolvedValue([]);
+    mockGetStudyRight.mockResolvedValue(null);
+    mockDdbSend.mockResolvedValue({ Item: undefined });
+
+    const result = await progressRoute(makeEvent('OL-001-01'));
+    expect(result.statusCode).toBe(200);
+    const body = JSON.parse(result.body!);
+    expect(body.totalCredits).toBe(180);
+  });
+
+  it('returns 500 on DynamoDB error', async () => {
+    mockGetCompletedCredits.mockRejectedValue(new Error('DB error'));
+
+    const result = await progressRoute(makeEvent('OL-001-01'));
+    expect(result.statusCode).toBe(500);
   });
 });

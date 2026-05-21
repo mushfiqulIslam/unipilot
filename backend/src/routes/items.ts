@@ -1,12 +1,7 @@
 import { APIGatewayProxyEventV2, APIGatewayProxyResultV2 } from 'aws-lambda';
 import { PutCommand, GetCommand, QueryCommand, DeleteCommand } from '@aws-sdk/lib-dynamodb';
 import { docClient, TABLE_NAME } from '../clients';
-
-const json = (statusCode: number, body: unknown): APIGatewayProxyResultV2 => ({
-  statusCode,
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify(body),
-});
+import { json } from '../lib/response';
 
 export const itemsRoutes = {
   list: async (_event: APIGatewayProxyEventV2): Promise<APIGatewayProxyResultV2> => {
@@ -34,12 +29,15 @@ export const itemsRoutes = {
 
   create: async (event: APIGatewayProxyEventV2): Promise<APIGatewayProxyResultV2> => {
     const body = JSON.parse(event.body ?? '{}');
+    const { name, description, status } = body;
     const id = crypto.randomUUID();
     const item = {
       PK: 'ITEMS',
       SK: id,
       id,
-      ...body,
+      name,
+      description,
+      status,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     };
@@ -50,11 +48,14 @@ export const itemsRoutes = {
   update: async (event: APIGatewayProxyEventV2): Promise<APIGatewayProxyResultV2> => {
     const id = event.rawPath.split('/').pop()!;
     const body = JSON.parse(event.body ?? '{}');
+    const { name, description, status } = body;
     const item = {
       PK: 'ITEMS',
       SK: id,
       id,
-      ...body,
+      name,
+      description,
+      status,
       updatedAt: new Date().toISOString(),
     };
     await docClient.send(new PutCommand({ TableName: TABLE_NAME, Item: item }));

@@ -423,3 +423,66 @@ All mock data comes from main branch. Here are the key IDs for API calls:
 | `asgn-cs150-01` | CS-A1140 | Lab | May 30 | medium |
 | `asgn-cs201-02` | CS-A1120 | Assignment | Jun 1 | medium |
 | `asgn-cs101-02` | CS-A1110 | Project | Jun 6 | high |
+
+---
+
+## Phase 2: Assignment Coach Prototype (RAG)
+
+> 1-2 members · Builds on Phase 1 API + UI. New feature for dropout student support.
+
+### Concept
+
+Students select an assignment → Claude analyzes the task → system identifies prerequisite topics from course content → generates a personalized study plan with links to materials → RAG-powered chat agent answers topic questions.
+
+### Backend Tasks
+
+| # | File | Action | Description |
+|---|------|--------|-------------|
+| B1 | `backend/src/data/index.ts` | Update | Add `getAllKnowledgeChunks()` — structured topic corpus from CourseUnits + StudyModules |
+| B2 | `backend/src/services/rag.ts` | New | `getAllTopics()`, `getContentForTopics(sourceIds)` — pseudo-RAG service |
+| B3 | `backend/src/services/claude.ts` | Update | Add `buildCoachPrompt(assignment, course, allTopics)` and `buildChatPrompt(question, relevantContent, history)` |
+| B4 | `backend/src/routes/ai.ts` | Update | Add `POST /api/ai/coach` handler returning `{prerequisites, studyPlan, estimatedHours}`, and `POST /api/ai/chat` handler for RAG Q&A |
+| B5 | `backend/src/router.ts` | Update | Register `/api/ai/coach` and `/api/ai/chat` routes |
+
+### Frontend Tasks
+
+| # | File | Action | Description |
+|---|------|--------|-------------|
+| F1 | `frontend/src/pages/Coach.tsx` | New | Assignment Coach — 2-column: left = assignment selector + study plan, right = chat agent |
+| F2 | `frontend/src/components/StudyPlan.tsx` | New | Prerequisite topic cards with expandable content from knowledge base |
+| F3 | `frontend/src/components/ChatAgent.tsx` | New | Chat interface for RAG-powered topic Q&A |
+| F4 | `frontend/src/App.tsx` | Update | Add `/coach` route |
+| F5 | `frontend/src/api.ts` | Update | Add `coachAssignment()` and `chatQuestion()` API calls |
+| F6 | `frontend/src/components/Layout.tsx` | Update | Add "Coach" nav item in sidebar |
+
+### API Contracts
+
+**POST /api/ai/coach**
+```json
+// Request:  { "assignment_id": "asgn-math101-hw3" }
+// Response: {
+//   "prerequisites": [{ "topic": "Differentiation", "sourceId": "cu-math101", "reason": "..." }],
+//   "studyPlan": "markdown string",
+//   "estimatedHours": 4,
+//   "disclaimer": "..."
+// }
+```
+
+**POST /api/ai/chat**
+```json
+// Request:  { "assignment_id": "asgn-math101-hw3", "message": "How does substitution work?" }
+// Response: {
+//   "answer": "Based on course content...",
+//   "context": [{ "sourceId": "cu-math101", "content": "..." }],
+//   "disclaimer": "..."
+// }
+```
+
+### Data Strategy
+
+Knowledge base is the existing mock data in `backend/src/data/index.ts`:
+- 5 CourseUnits with `description.en` (10-25 word paragraphs)
+- 3 StudyModules from degree program structure
+- 9 Assignments with detailed `description.en`
+
+~15 text chunks, ~250 total words. Small enough to send entire corpus to Claude for topic matching (no embeddings/vector math needed).

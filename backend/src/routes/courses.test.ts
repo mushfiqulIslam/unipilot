@@ -28,12 +28,17 @@ describe('courses Route', () => {
   });
 
   it('returns courses list with assessment items', async () => {
-    mockGetAllCourseUnits.mockResolvedValue([
-      { identifier: 'cu1', name: { translations: [{ language: 'urn:code:kieli:EN', text: 'Math' }, { language: 'urn:code:kieli:FI', text: 'Matikka' }] }, credits: { value: 10, unit: 'ECTS' } },
-    ]);
-    mockGetAllAssessmentItems.mockResolvedValue([
-      { identifier: 'ai1', type: 'urn:code:assessment-item-type:1', credit: { value: 5 }, primaryCourseUnitIdentifier: 'cu1' },
-    ]);
+    mockGetAllCourseUnits.mockResolvedValue([{
+      identifier: 'cu1',
+      name: { translations: [{ language: 'urn:code:kieli:EN', text: 'Math' }, { language: 'urn:code:kieli:FI', text: 'Matikka' }] },
+      creditRange: { min: 10, max: 10 },
+      completionOptions: [{ assessmentItemContextDefinitions: [{ assessmentItemIdentifier: 'ai1' }] }],
+    }]);
+    mockGetAllAssessmentItems.mockResolvedValue([{
+      identifier: 'ai1',
+      assessmentItemType: 'urn:code:assessment-item-type:exam',
+      creditRange: { min: 5, max: 5 },
+    }]);
 
     const result = await coursesRoute(makeEvent());
     expect(result.statusCode).toBe(200);

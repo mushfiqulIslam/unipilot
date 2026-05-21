@@ -74,20 +74,18 @@ export interface DegreeProgramme {
 export interface CourseUnit {
   identifier: string;
   name: { translations: Array<{ language: string; text: string }> };
-  credits: { value: number; unit: string };
+  creditRange?: { min: number; max: number };
   completionOptions?: Array<{
     assessmentItemContextDefinitions?: Array<{
       assessmentItemIdentifier: string;
     }>;
   }>;
-  responsibleTeachers?: Array<{ personIdentifier: string }>;
 }
 
 export interface AssessmentItem {
   identifier: string;
-  type: string;
-  credit: { value: number };
-  primaryCourseUnitIdentifier?: string;
+  assessmentItemType: string;
+  creditRange?: { min: number; max: number };
 }
 
 // ─── Public loader functions ──────────────────────────────────────────────────
@@ -118,11 +116,11 @@ export async function getAllAssessmentItems(): Promise<AssessmentItem[]> {
 
 export function assessmentTypeLabel(typeUrn: string): string {
   const map: Record<string, string> = {
-    'urn:code:assessment-item-type:1': 'Teaching Participation',
-    'urn:code:assessment-item-type:2': 'Exam',
-    'urn:code:assessment-item-type:3': 'Project Work',
-    'urn:code:assessment-item-type:4': 'Seminar',
-    'urn:code:assessment-item-type:5': 'Exercise',
+    'urn:code:assessment-item-type:teaching-participation': 'Teaching Participation',
+    'urn:code:assessment-item-type:exam': 'Exam',
+    'urn:code:assessment-item-type:project-work': 'Project Work',
+    'urn:code:assessment-item-type:seminar': 'Seminar',
+    'urn:code:assessment-item-type:exercise': 'Exercise',
   };
   return map[typeUrn] ?? typeUrn;
 }

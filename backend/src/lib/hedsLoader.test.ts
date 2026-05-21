@@ -59,28 +59,28 @@ describe('getEnglishName', () => {
 });
 
 describe('assessmentTypeLabel', () => {
-  it('maps type 1 to Teaching Participation', () => {
-    expect(assessmentTypeLabel('urn:code:assessment-item-type:1')).toBe('Teaching Participation');
+  it('maps type to Teaching Participation', () => {
+    expect(assessmentTypeLabel('urn:code:assessment-item-type:teaching-participation')).toBe('Teaching Participation');
   });
 
-  it('maps type 2 to Exam', () => {
-    expect(assessmentTypeLabel('urn:code:assessment-item-type:2')).toBe('Exam');
+  it('maps type to Exam', () => {
+    expect(assessmentTypeLabel('urn:code:assessment-item-type:exam')).toBe('Exam');
   });
 
-  it('maps type 3 to Project Work', () => {
-    expect(assessmentTypeLabel('urn:code:assessment-item-type:3')).toBe('Project Work');
+  it('maps type to Project Work', () => {
+    expect(assessmentTypeLabel('urn:code:assessment-item-type:project-work')).toBe('Project Work');
   });
 
-  it('maps type 4 to Seminar', () => {
-    expect(assessmentTypeLabel('urn:code:assessment-item-type:4')).toBe('Seminar');
+  it('maps type to Seminar', () => {
+    expect(assessmentTypeLabel('urn:code:assessment-item-type:seminar')).toBe('Seminar');
   });
 
-  it('maps type 5 to Exercise', () => {
-    expect(assessmentTypeLabel('urn:code:assessment-item-type:5')).toBe('Exercise');
+  it('maps type to Exercise', () => {
+    expect(assessmentTypeLabel('urn:code:assessment-item-type:exercise')).toBe('Exercise');
   });
 
   it('returns unknown code as-is', () => {
-    expect(assessmentTypeLabel('urn:code:assessment-item-type:99')).toBe('urn:code:assessment-item-type:99');
+    expect(assessmentTypeLabel('urn:code:assessment-item-type:custom')).toBe('urn:code:assessment-item-type:custom');
   });
 });
 

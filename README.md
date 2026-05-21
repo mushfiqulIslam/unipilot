@@ -1,321 +1,291 @@
-# Learning Futures Hackathon - Fullstack Environment
+# UniPilot — AI Academic Copilot
 
-A ready-to-use serverless TypeScript stack for the Learning Futures Hackathon (May 21-22, 2026). Deploy in minutes, focus on building.
+An AI-powered academic companion built for the Learning Futures Hackathon (May 21-22, 2026). UniPilot helps students understand their graduation risk, generates personalized study plans, and provides an AI-guided learning experience.
+
+---
 
 ## Architecture
 
 ```
-┌─────────────┐     ┌──────────────┐     ┌─────────────┐
-│  CloudFront │────▶│  S3 (React)  │     │  DynamoDB   │
-│  (CDN)      │     └──────────────┘     └─────────────┘
-│             │                                 ▲
-│  /api/*     │────▶┌──────────────┐            │
-│             │     │ API Gateway  │────▶┌──────┴──────┐
-└─────────────┘     └──────────────┘     │   Lambda    │
-                                         │  (Node 20)  │
-                                         └──────┬──────┘
-                                                │
-                                         ┌──────▼──────┐
-                                         │  S3 (Data)  │
-                                         └─────────────┘
+┌──────────────┐    ┌──────────────┐    ┌──────────────┐
+│  CloudFront  │───▶│  S3 (React)  │    │   DynamoDB   │
+│  (CDN)       │    └──────────────┘    └──────────────┘
+│              │                              ▲
+│  /api/*      │───▶┌──────────────┐          │
+│              │    │ API Gateway  │───▶┌──────┴──────┐    ┌──────────────┐
+└──────────────┘    └──────────────┘    │   Lambda    │───▶│   S3 (Data)  │
+                                        │  (Node 20)  │    └──────────────┘
+                                        └──────┬──────┘
+                                               │
+                                        ┌──────▼──────┐
+                                        │   Bedrock   │
+                                        │  (Claude)   │
+                                        └─────────────┘
 ```
 
-- **Frontend**: React + Vite served from S3 via CloudFront
+- **Frontend**: React 18 + Vite + React Router 6, served from S3 via CloudFront
 - **Backend**: Lambda function (Node.js 20) behind API Gateway HTTP API
-- **Database**: DynamoDB (single-table design, pay-per-request)
-- **Storage**: S3 buckets for HEDS JSON dataset and uploads
-- **Routing**: CloudFront routes `/api/*` to API Gateway, everything else to the frontend
+- **Database**: DynamoDB single-table design (pay-per-request)
+- **AI**: Amazon Bedrock (Claude 3 Haiku) for study plans and readiness checks
+- **Data**: S3-hosted HEDS (Higher Education Data Schema) JSON dataset
 
-## Prerequisites
+---
 
-1. **AWS CLI** configured with sandbox credentials (see below)
-2. **Node.js 20+** and npm
+## Quick Start — Run Locally
 
-> **New to AWS or Node?** See our [Local Environment Setup Guide](./SETUP.md) for step-by-step installation instructions.
+### Prerequisites
 
-### Setting up AWS CLI with Innovation Sandbox credentials
+- Node.js 20+
+- npm
 
-Each team gets their own AWS Innovation Sandbox account. To configure the CLI:
-
-1. Acquire a lease for your team's account from the AWS Innovation Sandbox portal at https://learningfutures.opindev.fi/
-2. Use "Login to account" button to access the AWS Management Console for your sandbox account.
-3. Click "Access keys" to find the temporary AWS credentials for your account.
-
-![Find AWS credentials step 1](./docs/images/aws_credentials_1.png)
-
-4. Copy the credentials (Option 1: Set AWS environment variables) and paste them into your terminal:
-
-![Find AWS credentials step 2](./docs/images/aws_credentials_2.png)
+### 1. Install dependencies
 
 ```bash
-export AWS_ACCESS_KEY_ID="<your-access-key>"
-export AWS_SECRET_ACCESS_KEY="<your-secret-key>"
-export AWS_SESSION_TOKEN="<your-session-token>"
+# Backend
+cd backend && npm install
+
+# Frontend
+cd frontend && npm install
 ```
 
-5. Set AWS region:
+### 2. Run the frontend
 
 ```bash
-export AWS_REGION="eu-north-1"
+cd frontend
+npm run dev
 ```
 
-Alternatively, you can use a named profile in `~/.aws/credentials`:
+Opens at `http://localhost:5173`. The frontend proxies `/api` requests to the deployed backend by default. Set `VITE_API_URL` to override.
 
-```ini
-[hackathon]
-aws_access_key_id = <your-access-key>
-aws_secret_access_key = <your-secret-key>
-aws_session_token = <your-session-token>
-region = eu-north-1
-```
-
-Then export `AWS_PROFILE=hackathon` before running the deploy scripts.
-
-### Verify prerequisites
+### 3. Run backend locally (optional)
 
 ```bash
-aws sts get-caller-identity   # Should show your sandbox account ID
-node --version                 # Needs Node.js >= 20
+cd backend
+npx tsx src/index.ts
 ```
 
-## AI Coding Assistant (Optional but Recommended)
+> You need AWS credentials with access to the sandbox DynamoDB and S3.
 
-We recommend [**Kiro**](https://kiro.dev) — AWS's agentic IDE — for vibe-coding this project. It's a standalone editor (VS Code / Code OSS fork) with built-in Claude-powered agents that understand your codebase.
+---
 
-### Install Kiro
+## Running Tests
 
 ```bash
-./scripts/install-kiro.sh
+# Backend — 51 tests
+cd backend && npm test
+
+# Frontend — 97 tests
+cd frontend && npm test
+
+# With coverage
+cd backend && npm test -- --coverage
+cd frontend && npm test -- --coverage
 ```
 
-This uses Homebrew on macOS (`brew install --cask kiro`) and opens [kiro.dev/downloads](https://kiro.dev/downloads) on other platforms. Re-run the script after install to verify.
+**Current coverage:**
 
-### Create your AWS Builder ID (free)
+| Area | Tests | Statements | Branches |
+|------|-------|-----------|----------|
+| Backend | 51 | 89.2% | 72.5% |
+| Frontend | 97 | 93.3% | 92.5% |
+| **Total** | **148** | | |
 
-Kiro signs in with an **AWS Builder ID** — a free personal identity, **separate from your Innovation Sandbox account**. You need this once, not per hackathon.
+---
 
-1. Launch Kiro: `open -a Kiro` (or from Applications).
-2. On the welcome screen, choose **Sign in with AWS Builder ID**.
-3. A browser tab opens at `https://view.awsapps.com/start`.
-4. Click **Create AWS Builder ID**, enter an email + name, verify the code sent to your inbox, and set a password.
-5. Back in Kiro, confirm the device code shown in the browser matches the one in the IDE and click **Allow**.
+## Deploying
 
-That's it — Kiro's AI is now active. No credit card, no sandbox impact, account is yours to keep after the hackathon.
-
-### Open the project in Kiro
+### Full deploy (infrastructure + frontend + backend + data)
 
 ```bash
-open -a Kiro /Users/yourname/path/to/hackathon2026
-```
-
-Or `File → Open Folder` inside Kiro.
-
-### How the two identities work together
-
-- **AWS Builder ID** → powers Kiro's AI (chat, agents, code generation).
-- **Sandbox `AWS_*` env vars** → still used when Kiro's terminal runs `./scripts/deploy.sh` or any `aws …` command. Export them in the shell you launch Kiro from, exactly like for any other deploy.
-
-> ⚠️ A Kiro agent that runs `aws …` uses whatever sandbox credentials are in your shell. Treat agent loops with the same caution as running CLI commands yourself.
-
-### Don't want Kiro?
-
-Any editor works. Other Claude-powered options include Claude Code (CLI), Cursor, and Continue.dev — none are required to complete the hackathon.
-
-## Quick Start (One Command!)
-
-```bash
-# Deploy everything - infrastructure, frontend, backend, AND HEDS dataset
 ./scripts/deploy.sh your-team-name
-
-# That's it! Your app is live at the CloudFront URL printed at the end.
-# The frontend is served, the API works, and the HEDS data is already in S3.
 ```
 
-**What happens automatically:**
-1. Backend Lambda is built and deployed
-2. Frontend React app is built and uploaded to S3
-3. HEDS files from `/data/heds-data` are uploaded to the data bucket
-4. CloudFront, API Gateway, DynamoDB are all provisioned
-5. Everything is wired together and functional immediately
+### Frontend-only deploy (~30 seconds)
+
+```bash
+./scripts/deploy-frontend.sh your-team-name
+```
+
+### Backend-only deploy (~60 seconds)
+
+```bash
+./scripts/deploy-backend.sh your-team-name
+```
+
+### Tear down
+
+```bash
+./scripts/destroy.sh your-team-name
+```
+
+---
+
+## API Reference
+
+Full API documentation: [`docs/API_REFERENCE.md`](docs/API_REFERENCE.md)
+
+### Dev A — Backend & Data
+
+| Method | Path | Description |
+|--------|------|-------------|
+| `POST` | `/api/at-risk` | Calculate graduation risk score |
+| `GET` | `/api/courses` | List all courses with assessment items |
+| `GET` | `/api/progress/:studentId` | Student progress, streak, recent credits |
+| `POST` | `/api/teacher/description` | Save teacher paragraph |
+| `GET` | `/api/teacher/description/:id` | Fetch teacher paragraph |
+
+### Dev B — AI & Prompts
+
+| Method | Path | Description |
+|--------|------|-------------|
+| `POST` | `/api/study-plan` | Generate AI study plan with topic assessment |
+| `POST` | `/api/readiness/check` | Conversational readiness evaluation |
+| `POST` | `/api/sidebar/chat` | AI sidebar chat during study |
+
+### Existing
+
+| Method | Path | Description |
+|--------|------|-------------|
+| `GET` | `/api/health` | Health check |
+| `GET` | `/api/items` | CRUD items (generic store) |
+| `GET` | `/api/data` | List S3 dataset files |
+| `GET` | `/api/data/:key` | Get S3 file contents |
+
+---
+
+## Frontend Pages
+
+| Page | Route | Description |
+|------|-------|-------------|
+| Dashboard | `/` | Progress, risk badge, streak, recent credits |
+| Course List | `/courses` | Browse all courses and assessment items |
+| Assignment Detail | `/assignment/:courseId/:itemId` | Teacher description + study plan generation |
+| Study View | `/study` | Split-screen: topic checklist + AI sidebar |
+| Readiness Check | `/readiness` | Conversational readiness evaluation |
+| Dataset | `/data` | Browse HEDS data files |
+
+---
 
 ## Project Structure
 
 ```
-├── cloudformation/
-│   └── template.yaml       # SAM/CloudFormation infrastructure
+unipilot/
 ├── backend/
 │   ├── src/
-│   │   ├── index.ts        # Lambda handler entry point
-│   │   ├── router.ts       # Simple path-based router
-│   │   ├── clients.ts      # AWS SDK clients (DynamoDB, S3)
+│   │   ├── index.ts            # Lambda handler entry point
+│   │   ├── router.ts           # Regex-based path router
+│   │   ├── clients.ts          # DynamoDB, S3, Bedrock clients
+│   │   ├── lib/
+│   │   │   ├── hedsLoader.ts   # HEDS data loading from S3
+│   │   │   ├── riskScore.ts    # At-risk calculation logic
+│   │   │   └── response.ts     # Shared JSON response helper
 │   │   └── routes/
-│   │       ├── health.ts   # GET /api/health
-│   │       ├── items.ts    # CRUD /api/items (example)
-│   │       └── data.ts     # GET /api/data (dataset access)
+│   │       ├── health.ts          # GET /api/health
+│   │       ├── items.ts           # CRUD /api/items
+│   │       ├── data.ts            # GET /api/data
+│   │       ├── atRisk.ts          # POST /api/at-risk
+│   │       ├── courses.ts         # GET /api/courses
+│   │       ├── progress.ts        # GET /api/progress
+│   │       ├── teacher.ts         # POST/GET /api/teacher/description
+│   │       ├── studyPlan.ts       # POST /api/study-plan (Dev B)
+│   │       ├── readiness.ts       # POST /api/readiness/check (Dev B)
+│   │       └── sidebar.ts         # POST /api/sidebar/chat (Dev B)
 │   ├── package.json
 │   └── tsconfig.json
 ├── frontend/
 │   ├── src/
-│   │   ├── main.tsx        # React entry point
-│   │   ├── App.tsx         # Router setup
-│   │   ├── api.ts          # API client helper
+│   │   ├── main.tsx           # React entry point
+│   │   ├── App.tsx            # Routes and layout
+│   │   ├── api.ts             # Typed API client
+│   │   ├── index.css          # Claymorphism design system
+│   │   ├── components/
+│   │   │   ├── RiskBadge.tsx      # Red/yellow/green risk indicator
+│   │   │   ├── ProgressBar.tsx    # Credit progress with estimate
+│   │   │   ├── TopicList.tsx      # Topic cards with status badges
+│   │   │   └── ChatBox.tsx        # Reusable chat UI
 │   │   └── pages/
-│   │       ├── Home.tsx    # Health check dashboard
-│   │       ├── Data.tsx    # Dataset browser
-│   │       └── Items.tsx   # Technical Reference (CRUD example)
+│   │       ├── Dashboard.tsx          # / — Progress overview
+│   │       ├── CourseList.tsx         # /courses
+│   │       ├── AssignmentDetail.tsx   # /assignment/:id/:itemId
+│   │       ├── StudyView.tsx         # /study — Split screen
+│   │       ├── ReadinessCheck.tsx    # /readiness
+│   │       └── Data.tsx             # /data — Dataset browser
 │   ├── package.json
 │   └── vite.config.ts
 ├── data/
-│   ├── heds-data/          # Official HEDS JSON files (auto-uploaded to S3)
-│   ├── statistical/        # Local statistical material (not uploaded by default)
-│   └── presentation/       # Local presentation material (not uploaded by default)
-├── deployment/
-│   └── src/index.ts        # Custom resource (S3 deployer)
-├── scripts/
-│   ├── deploy.sh           # Full deploy (infra + code + data)
-│   ├── deploy-frontend.sh  # Frontend only (fast)
-│   ├── deploy-backend.sh   # Backend only
-│   └── destroy.sh          # Tear down everything
+│   └── heds-data/             # 380 HEDS JSON files (auto-uploaded to S3)
+├── docs/
+│   ├── API_REFERENCE.md       # Complete API documentation
+│   ├── DEV_WORKPLAN.md        # Developer workplan (all 3 devs)
+│   └── UNIPILOT_FINAL_PLAN.md # Hackathon plan and strategy
+├── deployment/                # Infrastructure-as-code
+├── scripts/                   # Deploy scripts
 └── README.md
 ```
 
-## Development Workflow
+---
 
-To test your changes, deploy them to the AWS Innovation Sandbox:
+## Design System
 
-### Deploy Changes
+**Style:** Claymorphism — soft 3D, chunky, playful, thick borders, double shadows
 
-```bash
-# Full deploy (infrastructure + frontend + backend)
-./scripts/deploy.sh your-team-name
-```
+| Token | Value |
+|-------|-------|
+| Primary | `#0D9488` (teal) |
+| Background | `#F0FDFA` |
+| Text | `#134E4A` |
+| CTA | `#EA580C` |
+| Heading font | Baloo 2 |
+| Body font | Nunito |
+| Border radius | 12-16px |
+| Shadows | Double shadow + border |
 
-Use the full deploy above when you want to deploy everything.
+---
 
-### Optional: Deploy Only What Changed
+## Tech Stack
 
-These are for faster iteration when you changed only one part. You do not need to run these after a full deploy.
+| Layer | Technology |
+|-------|-----------|
+| Frontend | React 18, TypeScript, Vite, React Router 6 |
+| Backend | Node.js 20, TypeScript, AWS Lambda |
+| Database | DynamoDB (single-table design) |
+| Storage | S3 |
+| AI | Amazon Bedrock (Claude 3 Haiku) |
+| Testing | Vitest, Testing Library |
+| Infra | CloudFormation/SAM |
 
-```bash
-# Quick frontend-only deploy (~30 seconds)
-./scripts/deploy-frontend.sh your-team-name
+---
 
-# Quick backend-only deploy (~60 seconds)
-./scripts/deploy-backend.sh your-team-name
-```
+## Environment Variables
 
-## Working with the HEDS Dataset
+| Variable | Where | Description |
+|----------|-------|-------------|
+| `TABLE_NAME` | Lambda | DynamoDB table name |
+| `DATA_BUCKET` | Lambda | S3 bucket with HEDS data |
+| `TEAM_NAME` | Lambda | Team identifier |
+| `VITE_API_URL` | Frontend | API base URL (default: same origin) |
 
-**Auto-deployed**: The official HEDS JSON files under `/data/heds-data` are automatically uploaded to the S3 data bucket when you run `./scripts/deploy.sh`.
+---
 
-By default, `/data/statistical` and `/data/presentation` are **not** uploaded to S3. Teams can still use these files locally, or extend backend routes if they want to expose them through the API.
+## Adding a New API Route
 
-```bash
-# Deploy with the bundled HEDS data:
-./scripts/deploy.sh your-team-name
-# Done! HEDS files are available via the API.
-```
+1. Create `backend/src/routes/myFeature.ts`
+2. Export handler, use `json()` from `lib/response.ts`
+3. Register in `backend/src/router.ts` routes array
+4. Deploy: `./scripts/deploy-backend.sh your-team-name`
 
-If your team wants additional files in S3, you can upload them manually:
+---
 
-```bash
-# Upload a single file
-aws s3 cp dataset.json s3://your-team-name-data-ACCOUNT_ID/
+## Adding a New Frontend Page
 
-# Upload only HEDS directory
-aws s3 sync ./data/heds-data/ s3://your-team-name-data-ACCOUNT_ID/
-```
+1. Create `frontend/src/pages/MyPage.tsx`
+2. Import and add `<Route>` in `frontend/src/App.tsx`
+3. Add `<Link>` to navigation
 
-Access data from the API:
-- `GET /api/data` — List all files in the data bucket
-- `GET /api/data/{filename}` — Get file contents (JSON parsed)
-
-Access data from backend code:
-```typescript
-import { s3Client, DATA_BUCKET } from '../clients';
-import { GetObjectCommand } from '@aws-sdk/client-s3';
-
-const result = await s3Client.send(
-  new GetObjectCommand({ Bucket: DATA_BUCKET, Key: 'course_unit_01.json' })
-);
-const data = JSON.parse(await result.Body!.transformToString());
-```
-
-## Adding New API Routes
-
-1. Create a new file in `backend/src/routes/`:
-
-```typescript
-// backend/src/routes/my-feature.ts
-import { APIGatewayProxyEventV2, APIGatewayProxyResultV2 } from 'aws-lambda';
-
-export const myFeatureRoute = async (
-  event: APIGatewayProxyEventV2
-): Promise<APIGatewayProxyResultV2> => {
-  return {
-    statusCode: 200,
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ message: 'Hello from my feature!' }),
-  };
-};
-```
-
-2. Register it in `backend/src/router.ts`:
-
-```typescript
-import { myFeatureRoute } from './routes/my-feature';
-
-// Add to the routes array:
-{ method: 'GET', path: /^\/api\/my-feature$/, handler: myFeatureRoute },
-```
-
-3. Deploy: `./scripts/deploy-backend.sh your-team-name`
-
-## DynamoDB Usage
-
-The table uses a single-table design with `PK` (partition key) and `SK` (sort key), plus a GSI (`GSI1PK`, `GSI1SK`).
-
-```typescript
-import { PutCommand, QueryCommand } from '@aws-sdk/lib-dynamodb';
-import { docClient, TABLE_NAME } from '../clients';
-
-// Write
-await docClient.send(new PutCommand({
-  TableName: TABLE_NAME,
-  Item: { PK: 'USER#123', SK: 'PROFILE', name: 'Matti', email: 'matti@example.com' }
-}));
-
-// Query
-const result = await docClient.send(new QueryCommand({
-  TableName: TABLE_NAME,
-  KeyConditionExpression: 'PK = :pk',
-  ExpressionAttributeValues: { ':pk': 'USER#123' }
-}));
-```
-
-## Environment Variables (Available in Lambda)
-
-| Variable | Description |
-|----------|-------------|
-| `TABLE_NAME` | DynamoDB table name |
-| `DATA_BUCKET` | S3 bucket with hackathon HEDS dataset |
-| `TEAM_NAME` | Your team name |
-| `STAGE` | Deployment stage (dev/prod) |
+---
 
 ## Cleanup
 
 ```bash
 ./scripts/destroy.sh your-team-name
 ```
-
-## Common Troubleshooting
-
-- **`ExpiredToken` when running AWS commands**: Sandbox credentials expire periodically. Copy ne AWS credentials like in the setup steps and export them again.
-- **API returns 500 errors**: Check Lambda logs in CloudWatch to find the failing request and stack trace.
-
-## Tips
-
-- **Focus on your innovation** — The infra is done, build something unique!
-- **Use the Technical Reference page** — See how CRUD operations work, then build your own models.
-- **Frontend deploys are fast** — Use `deploy-frontend.sh` for quick iteration
-- **The data bucket** is pre-configured with HEDS JSON data — use it directly via the API

@@ -41,7 +41,7 @@ export const studyPlanRoute = async (
     const assessment = assessmentItems.find(ai => ai.identifier === assessmentItemId);
 
     const courseName = course ? getEnglishName(course.name.translations) : 'Unknown Course';
-    const assessmentType = assessment ? assessmentTypeLabel(assessment.type) : 'Assignment';
+    const assessmentType = assessment ? assessmentTypeLabel(assessment.assessmentItemType) : 'Assignment';
 
     // Build list of course names the student has already completed (used for topic filtering)
     const completedCourseIds = new Set(completedCredits.map(cc => cc.educationIdentifier));

@@ -14,24 +14,31 @@ export const coursesRoute = async (
       getAllAssessmentItems(),
     ]);
 
-    const itemsByCourse: Record<string, typeof assessmentItems> = {};
-    for (const item of assessmentItems) {
-      const courseId = item.primaryCourseUnitIdentifier ?? '';
-      if (!itemsByCourse[courseId]) itemsByCourse[courseId] = [];
-      itemsByCourse[courseId].push(item);
-    }
+    const itemById = new Map(assessmentItems.map(item => [item.identifier, item]));
 
-    const courses = courseUnits.map(cu => ({
-      courseUnitId: cu.identifier,
-      nameEn: getEnglishName(cu.name.translations),
-      nameFi: cu.name.translations.find(t => t.language === 'urn:code:kieli:FI')?.text ?? '',
-      credits: cu.credits?.value ?? 0,
-      assessmentItems: (itemsByCourse[cu.identifier] ?? []).map(item => ({
-        id: item.identifier,
-        type: assessmentTypeLabel(item.type),
-        credits: item.credit?.value ?? 0,
-      })),
-    }));
+    const courses = courseUnits.map(cu => {
+      const linkedItems: Array<{ id: string; type: string; credits: number }> = [];
+      for (const opt of cu.completionOptions ?? []) {
+        for (const ctx of opt.assessmentItemContextDefinitions ?? []) {
+          const ai = itemById.get(ctx.assessmentItemIdentifier);
+          if (ai) {
+            linkedItems.push({
+              id: ai.identifier,
+              type: assessmentTypeLabel(ai.assessmentItemType),
+              credits: ai.creditRange?.max ?? 0,
+            });
+          }
+        }
+      }
+
+      return {
+        courseUnitId: cu.identifier,
+        nameEn: getEnglishName(cu.name.translations),
+        nameFi: cu.name.translations.find(t => t.language === 'urn:code:kieli:FI')?.text ?? '',
+        credits: cu.creditRange?.max ?? 0,
+        assessmentItems: linkedItems,
+      };
+    });
 
     return json(200, { courses });
   } catch (err) {

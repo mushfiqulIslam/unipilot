@@ -69,17 +69,18 @@ const server = http.createServer(async (req, res) => {
     try {
       const event = buildLambdaEvent(req, body);
       const result = await handler(event);
+      const response = result as Record<string, unknown>;
 
       // Add CORS headers for local frontend dev
       const headers = {
-        ...(result.headers ?? {}),
+        ...((response.headers ?? {}) as Record<string, string>),
         'Access-Control-Allow-Origin': '*',
         'Access-Control-Allow-Methods': 'GET,POST,PUT,DELETE,OPTIONS',
         'Access-Control-Allow-Headers': 'Content-Type',
       };
 
-      res.writeHead(result.statusCode ?? 200, headers);
-      res.end(result.body ?? '');
+      res.writeHead((response.statusCode as number) ?? 200, headers);
+      res.end((response.body as string) ?? '');
     } catch (err) {
       console.error('Server error:', err);
       res.writeHead(500, { 'Content-Type': 'application/json' });

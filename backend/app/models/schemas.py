@@ -2,42 +2,44 @@ from pydantic import BaseModel
 from typing import Optional
 
 
-# ── Request bodies ──────────────────────────────────────────────
-
-class AssignmentPlanRequest(BaseModel):
-    assignment_id: str          # e.g. "asgn-cs101-01"
-    course_id: str              # e.g. "cu-cs101"
-
+# ── Email ────────────────────────────────────────────────────────
 
 class EmailDraftRequest(BaseModel):
-    teacher_name: str           # e.g. "Prof. Jukka Nurminen"
-    teacher_email: str          # e.g. "jukka.nurminen@aalto.fi"
-    course_code: str            # e.g. "CS-A1110"
-    course_name: str            # e.g. "Programming 1"
-    topic: str                  # e.g. "extension request for assignment 1"
-    tone: str                   # "formal" | "polite" | "urgent"
-
-
-# ── Response bodies ─────────────────────────────────────────────
-
-class TaskStep(BaseModel):
-    step: int
-    title: str
-    description: str
-    estimated_hours: float
-    suggested_date: Optional[str]   # ISO date string
-
-
-class AssignmentPlanResponse(BaseModel):
-    assignment_id: str
-    assignment_name: str
-    due_date: str
-    total_estimated_hours: float
-    steps: list[TaskStep]
-    tips: list[str]
-
+    teacher_name: str
+    teacher_email: str
+    course_code: str
+    course_name: str
+    topic: str
+    tone: str           # "formal" | "polite" | "urgent"
 
 class EmailDraftResponse(BaseModel):
     subject: str
     body: str
     tone: str
+
+
+# ── Plan Polish ──────────────────────────────────────────────────
+# Student writes their OWN plan — AI reviews and gives feedback only
+
+class PlanPolishRequest(BaseModel):
+    assignment_id: str          # e.g. "asgn-cs101-01"
+    course_id: str              # e.g. "cu-cs101"
+    student_plan: str           # the student's own written plan
+
+class PlanPolishResponse(BaseModel):
+    feedback: str               # overall feedback on the plan
+    suggestions: list[str]      # specific actionable suggestions
+    improved_plan: str          # a refined version of the student's plan (preserving their ideas)
+
+
+# ── Assignment Polish ────────────────────────────────────────────
+# Student writes their OWN draft — AI improves grammar/clarity/tone only
+
+class AssignmentPolishRequest(BaseModel):
+    assignment_id: str          # for context
+    student_draft: str          # the student's own written draft
+
+class AssignmentPolishResponse(BaseModel):
+    polished_text: str          # improved version — same ideas, better language
+    changes_summary: str        # short summary of what was improved
+    tone_notes: str             # notes on academic tone improvements

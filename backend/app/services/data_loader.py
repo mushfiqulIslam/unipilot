@@ -19,6 +19,11 @@ def get_courses() -> dict:
     return _load("courses.json")
 
 
+def get_course_unit_by_id(course_id: str) -> dict | None:
+    units = _load("courses.json")["courseUnits"]
+    return next((c for c in units if c["identifier"] == course_id), None)
+
+
 def get_course_by_realization_id(realization_id: str) -> dict | None:
     realizations = _load("courses.json")["courseUnitRealizations"]
     return next((r for r in realizations if r["identifier"] == realization_id), None)

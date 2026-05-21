@@ -23,7 +23,7 @@ export const teacherRoutes = {
   },
 
   get: async (event: APIGatewayProxyEventV2): Promise<APIGatewayProxyResultV2> => {
-    const courseUnitId = decodeURIComponent(event.rawPath.split('/').pop() ?? '');
+    const courseUnitId = decodeURIComponent(event.rawPath.split('/api/teacher/description/')[1] ?? '');
     const result = await docClient.send(new GetCommand({
       TableName: TABLE_NAME,
       Key: { PK: `TEACHER#${courseUnitId}`, SK: 'DESCRIPTION' },

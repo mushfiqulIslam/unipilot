@@ -6,6 +6,10 @@ import { atRiskRoute } from './routes/atRisk';
 import { coursesRoute } from './routes/courses';
 import { progressRoute } from './routes/progress';
 import { teacherRoutes } from './routes/teacher';
+// DEV B: AI routes
+import { studyPlanRoute } from './routes/studyPlan';
+import { readinessRoute } from './routes/readiness';
+import { sidebarRoute } from './routes/sidebar';
 
 type RouteHandler = (event: APIGatewayProxyEventV2) => Promise<APIGatewayProxyResultV2>;
 
@@ -32,6 +36,11 @@ const routes: Route[] = [
   { method: 'GET', path: /^\/api\/progress\/([^/]+)$/, handler: progressRoute },
   { method: 'POST', path: /^\/api\/teacher\/description$/, handler: teacherRoutes.save },
   { method: 'GET', path: /^\/api\/teacher\/description\/([^/]+)$/, handler: teacherRoutes.get },
+
+  // ── DEV B: AI ─────────────────────────────────────────────
+  { method: 'POST', path: /^\/api\/study-plan$/, handler: studyPlanRoute },
+  { method: 'POST', path: /^\/api\/readiness\/check$/, handler: readinessRoute },
+  { method: 'POST', path: /^\/api\/sidebar\/chat$/, handler: sidebarRoute },
 ];
 
 export const router = async (

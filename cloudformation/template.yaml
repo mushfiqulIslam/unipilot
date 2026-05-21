@@ -178,7 +178,7 @@ Resources:
               Action:
                 - bedrock:InvokeModel
               Resource:
-                - !Sub 'arn:${AWS::Partition}:bedrock:us-east-1::foundation-model/anthropic.claude-3-haiku-20240307-v1:0'
+                - !Sub 'arn:${AWS::Partition}:bedrock:eu-north-1::foundation-model/anthropic.claude-3-haiku-20240307-v1:0'
 
   # ============================================
   # DATABASE - DynamoDB

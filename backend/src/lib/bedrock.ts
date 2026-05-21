@@ -3,7 +3,7 @@ import {
   InvokeModelCommand,
 } from '@aws-sdk/client-bedrock-runtime';
 
-const client = new BedrockRuntimeClient({ region: 'us-east-1' });
+const client = new BedrockRuntimeClient({ region: 'eu-north-1' });
 
 const MODEL_ID = 'anthropic.claude-3-haiku-20240307-v1:0';
 

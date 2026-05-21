@@ -7,7 +7,7 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: 'https://dv7mwhvkwd.execute-api.eu-north-1.amazonaws.com',
+        target: 'http://localhost:3001',
         changeOrigin: true,
       },
     },

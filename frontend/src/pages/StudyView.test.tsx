@@ -71,7 +71,7 @@ describe('StudyView', () => {
   it('shows topics with checkboxes and status labels', () => {
     render(<StudyView />);
     expect(screen.getByText('Limits')).toBeInTheDocument();
-    expect(screen.getByText('NEW')).toBeInTheDocument();
+    expect(screen.getAllByText('NEW').length).toBeGreaterThanOrEqual(2);
     expect(screen.getByText('Derivatives')).toBeInTheDocument();
     expect(screen.getByText('PARTIAL')).toBeInTheDocument();
     expect(screen.getByText('Integrals')).toBeInTheDocument();
@@ -81,7 +81,7 @@ describe('StudyView', () => {
 
   it('shows topic reason text', () => {
     render(<StudyView />);
-    expect(screen.getByText('Not covered')).toBeInTheDocument();
+    expect(screen.getAllByText('Not covered').length).toBeGreaterThanOrEqual(2);
     expect(screen.getByText('Some knowledge')).toBeInTheDocument();
     expect(screen.getByText('Mastered')).toBeInTheDocument();
   });

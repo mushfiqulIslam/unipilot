@@ -1,14 +1,9 @@
 import { APIGatewayProxyEventV2, APIGatewayProxyResultV2 } from 'aws-lambda';
-import { GetCommand, PutCommand } from '@aws-sdk/lib-dynamodb';
+import { GetCommand } from '@aws-sdk/lib-dynamodb';
 import { docClient, TABLE_NAME } from '../clients';
 import { getCompletedCredits, getStudyRight, getDegreeProgramme } from '../lib/hedsLoader';
 import { calculateRisk } from '../lib/riskScore';
-
-const json = (statusCode: number, body: unknown): APIGatewayProxyResultV2 => ({
-  statusCode,
-  headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' },
-  body: JSON.stringify(body),
-});
+import { json, safeError } from '../lib/response';
 
 export const progressRoute = async (
   event: APIGatewayProxyEventV2
@@ -30,7 +25,6 @@ export const progressRoute = async (
       (sum, cc) => sum + cc.completedStudyCredit.value, 0
     );
 
-    // Load or init streak from DynamoDB
     const streakKey = { PK: `STUDENT#${studentId}`, SK: 'STREAK' };
     const existing = await docClient.send(new GetCommand({ TableName: TABLE_NAME, Key: streakKey }));
     const streakDays: number = existing.Item?.streakDays ?? 0;
@@ -60,7 +54,7 @@ export const progressRoute = async (
         })),
     });
   } catch (err) {
-    console.error('progress error:', err);
+    console.error('progress error:', safeError(err));
     return json(500, { error: 'Failed to load progress' });
   }
 };

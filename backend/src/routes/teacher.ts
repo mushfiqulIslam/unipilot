@@ -1,15 +1,9 @@
 import { APIGatewayProxyEventV2, APIGatewayProxyResultV2 } from 'aws-lambda';
 import { PutCommand, GetCommand } from '@aws-sdk/lib-dynamodb';
 import { docClient, TABLE_NAME } from '../clients';
-
-const json = (statusCode: number, body: unknown): APIGatewayProxyResultV2 => ({
-  statusCode,
-  headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' },
-  body: JSON.stringify(body),
-});
+import { json } from '../lib/response';
 
 export const teacherRoutes = {
-  // POST /api/teacher/description  — save teacher's one paragraph
   save: async (event: APIGatewayProxyEventV2): Promise<APIGatewayProxyResultV2> => {
     const { courseUnitId, description } = JSON.parse(event.body ?? '{}');
     if (!courseUnitId || !description) {
@@ -28,7 +22,6 @@ export const teacherRoutes = {
     return json(200, { saved: true });
   },
 
-  // GET /api/teacher/description/:courseUnitId — fetch teacher's paragraph
   get: async (event: APIGatewayProxyEventV2): Promise<APIGatewayProxyResultV2> => {
     const courseUnitId = decodeURIComponent(event.rawPath.split('/').pop() ?? '');
     const result = await docClient.send(new GetCommand({

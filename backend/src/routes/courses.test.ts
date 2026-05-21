@@ -52,4 +52,11 @@ describe('courses Route', () => {
     const body = JSON.parse(result.body!);
     expect(body.courses).toHaveLength(0);
   });
+
+  it('returns 500 on loader error', async () => {
+    mockGetAllCourseUnits.mockRejectedValue(new Error('S3 down'));
+
+    const result = await coursesRoute(makeEvent());
+    expect(result.statusCode).toBe(500);
+  });
 });

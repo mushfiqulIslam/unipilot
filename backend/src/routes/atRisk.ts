@@ -3,12 +3,7 @@ import {
   getCompletedCredits, getStudyRight, getDegreeProgramme
 } from '../lib/hedsLoader';
 import { calculateRisk } from '../lib/riskScore';
-
-const json = (statusCode: number, body: unknown): APIGatewayProxyResultV2 => ({
-  statusCode,
-  headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' },
-  body: JSON.stringify(body),
-});
+import { json, safeError } from '../lib/response';
 
 export const atRiskRoute = async (
   event: APIGatewayProxyEventV2
@@ -50,7 +45,7 @@ export const atRiskRoute = async (
       ...risk,
     });
   } catch (err) {
-    console.error('atRisk error:', err);
+    console.error('atRisk error:', safeError(err));
     return json(500, { error: 'Failed to calculate risk score' });
   }
 };

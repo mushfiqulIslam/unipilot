@@ -67,4 +67,11 @@ describe('atRisk Route', () => {
     const result = await atRiskRoute(makeEvent('/api/at-risk', 'POST', undefined));
     expect(result.statusCode).toBe(200);
   });
+
+  it('returns 500 on S3 error', async () => {
+    mockGetCompletedCredits.mockRejectedValue(new Error('S3 unavailable'));
+
+    const result = await atRiskRoute(makeEvent('/api/at-risk', 'POST', { studentId: 'test-id' }));
+    expect(result.statusCode).toBe(500);
+  });
 });

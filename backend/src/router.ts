@@ -2,6 +2,10 @@ import { APIGatewayProxyEventV2, APIGatewayProxyResultV2 } from 'aws-lambda';
 import { healthRoute } from './routes/health';
 import { itemsRoutes } from './routes/items';
 import { dataRoutes } from './routes/data';
+import { atRiskRoute } from './routes/atRisk';
+import { coursesRoute } from './routes/courses';
+import { progressRoute } from './routes/progress';
+import { teacherRoutes } from './routes/teacher';
 
 type RouteHandler = (event: APIGatewayProxyEventV2) => Promise<APIGatewayProxyResultV2>;
 
@@ -12,6 +16,7 @@ interface Route {
 }
 
 const routes: Route[] = [
+  // ── Existing ──────────────────────────────────────────────
   { method: 'GET', path: /^\/api\/health$/, handler: healthRoute },
   { method: 'GET', path: /^\/api\/items$/, handler: itemsRoutes.list },
   { method: 'GET', path: /^\/api\/items\/([^/]+)$/, handler: itemsRoutes.get },
@@ -20,6 +25,13 @@ const routes: Route[] = [
   { method: 'DELETE', path: /^\/api\/items\/([^/]+)$/, handler: itemsRoutes.delete },
   { method: 'GET', path: /^\/api\/data$/, handler: dataRoutes.list },
   { method: 'GET', path: /^\/api\/data\/([^/]+)$/, handler: dataRoutes.get },
+
+  // ── DEV A: Data & Risk ────────────────────────────────────
+  { method: 'POST', path: /^\/api\/at-risk$/, handler: atRiskRoute },
+  { method: 'GET', path: /^\/api\/courses$/, handler: coursesRoute },
+  { method: 'GET', path: /^\/api\/progress\/([^/]+)$/, handler: progressRoute },
+  { method: 'POST', path: /^\/api\/teacher\/description$/, handler: teacherRoutes.save },
+  { method: 'GET', path: /^\/api\/teacher\/description\/([^/]+)$/, handler: teacherRoutes.get },
 ];
 
 export const router = async (
@@ -32,8 +44,21 @@ export const router = async (
   if (stage && stage !== '$default' && event.rawPath.startsWith(`/${stage}/`)) {
     event.rawPath = event.rawPath.substring(stage.length + 1);
   }
-  
+
   const path = event.rawPath;
+
+  // Handle OPTIONS preflight
+  if (method === 'OPTIONS') {
+    return {
+      statusCode: 200,
+      headers: {
+        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Methods': 'GET,POST,PUT,DELETE,OPTIONS',
+        'Access-Control-Allow-Headers': 'Content-Type',
+      },
+      body: '',
+    };
+  }
 
   for (const route of routes) {
     if (route.method === method && route.path.test(path)) {
@@ -43,7 +68,7 @@ export const router = async (
 
   return {
     statusCode: 404,
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' },
     body: JSON.stringify({ error: 'Not found', path, method }),
   };
 };

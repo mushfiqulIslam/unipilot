@@ -48,6 +48,6 @@ export const sidebarRoute = async (
     });
   } catch (err) {
     console.error('sidebar error:', err);
-    return json(500, { error: 'Sidebar chat failed' });
+    return json(500, { error: 'Sidebar chat failed', detail: String(err) });
   }
 };

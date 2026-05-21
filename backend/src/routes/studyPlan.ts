@@ -84,6 +84,6 @@ export const studyPlanRoute = async (
     });
   } catch (err) {
     console.error('studyPlan error:', err);
-    return json(500, { error: 'Failed to generate study plan' });
+    return json(500, { error: 'Failed to generate study plan', detail: String(err) });
   }
 };

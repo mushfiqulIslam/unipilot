@@ -64,6 +64,6 @@ export const readinessRoute = async (
     });
   } catch (err) {
     console.error('readiness error:', err);
-    return json(500, { error: 'Readiness check failed' });
+    return json(500, { error: 'Readiness check failed', detail: String(err) });
   }
 };

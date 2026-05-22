@@ -1,142 +1,223 @@
-@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap');
-
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-body {
-  font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  line-height: 1.6;
-  color: #134E4A;
-  background: #F0FDFA;
+:root {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --border: #e5e7eb;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+  --accent: #0d9488;
+  --accent-hover: #0f766e;
+  --accent-bg: #f0fdfa;
+  --accent-border: #99f6e4;
+  --danger: #dc2626;
+  --danger-bg: #fdebeb;
+  --danger-text: #b91c1c;
+  --warning: #d97706;
+  --warning-bg: #fbf3db;
+  --warning-text: #956400;
+  --success: #16a34a;
+  --success-bg: #edf3ec;
+  --success-text: #346538;
+  --info-bg: #e1f3fe;
+  --info-text: #1f6c9f;
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --font-heading: 'Outfit', 'SF Pro Display', 'Helvetica Neue', sans-serif;
+  --font-body: 'Work Sans', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'SF Mono', 'JetBrains Mono', 'Fira Code', monospace;
 }
+
+body {
+  font-family: var(--font-body);
+  line-height: 1.6;
+  color: var(--text-primary);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+h1 { font-size: 1.5rem; font-weight: 700; }
+h2 { font-size: 1.25rem; font-weight: 600; }
+h3 { font-size: 1rem; font-weight: 600; }
 
 .container {
-  max-width: 800px;
+  max-width: 900px;
   margin: 0 auto;
-  padding: 24px 16px;
-}
-
-header {
-  background: linear-gradient(135deg, #134E4A, #0D9488);
-  color: #fff;
-  padding: 24px;
-}
-
-header h1 {
-  font-family: 'Baloo 2', cursive;
-  font-size: 1.6rem;
-  margin-bottom: 4px;
-}
-
-header p {
-  opacity: 0.85;
-  font-size: 0.9rem;
-}
-
-nav {
-  display: flex;
-  gap: 12px;
-  justify-content: center;
-  padding: 12px;
-  background: #fff;
-  border-bottom: 1px solid #e2e8f0;
-}
-
-nav a {
-  color: #134E4A;
-  text-decoration: none;
-  font-weight: 600;
-  padding: 6px 16px;
-  border-radius: 10px;
-  transition: all 0.2s;
-  cursor: pointer;
-}
-
-nav a:hover {
-  background: #CCFBF1;
+  padding: 32px 20px;
 }
 
 .card {
-  background: #fff;
-  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   padding: 24px;
   margin-bottom: 16px;
-  border: 2px solid #CCFBF1;
-  box-shadow: 0 2px 0 #0D9488, 0 4px 12px rgba(0, 0, 0, 0.06);
-  transition: box-shadow 0.2s;
+  transition: border-color 0.15s;
 }
 
 .card:hover {
-  box-shadow: 0 2px 0 #0D9488, 0 8px 24px rgba(0, 0, 0, 0.1);
+  border-color: #d1d5db;
 }
 
-.card h2 {
-  margin-top: 0;
-  color: #134E4A;
-  font-family: 'Baloo 2', cursive;
-}
-
-button, .btn {
-  background: #0D9488;
+button {
+  font-family: var(--font-body);
+  background: var(--text-primary);
   color: #fff;
   border: none;
-  padding: 10px 20px;
-  border-radius: 10px;
+  padding: 9px 20px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
-  font-size: 0.95rem;
-  font-weight: 600;
-  font-family: 'Nunito', sans-serif;
-  transition: all 0.2s;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background 0.15s, transform 0.1s;
+  letter-spacing: 0.01em;
 }
 
-button:hover, .btn:hover {
-  background: #0F766E;
-  transform: translateY(-1px);
+button:hover {
+  background: #334155;
+}
+
+button:active {
+  transform: scale(0.98);
 }
 
 button:disabled {
-  background: #cbd5e1;
-  color: #94a3b8;
+  background: var(--border);
+  color: var(--text-muted);
   cursor: not-allowed;
   transform: none;
 }
 
 button:focus-visible {
-  outline: 3px solid #2DD4BF;
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
-input, textarea, select {
+.btn-outline {
+  background: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+
+.btn-outline:hover {
+  background: #f4f4f5;
+  color: var(--text-primary);
+}
+
+.btn-accent {
+  background: var(--accent);
+}
+
+.btn-accent:hover {
+  background: var(--accent-hover);
+}
+
+input,
+textarea,
+select {
   width: 100%;
-  padding: 10px 14px;
-  border: 2px solid #e2e8f0;
-  border-radius: 10px;
-  font-size: 0.95rem;
-  font-family: 'Nunito', sans-serif;
-  transition: border-color 0.2s;
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  background: var(--surface);
+  transition: border-color 0.15s;
 }
 
-input:focus, textarea:focus, select:focus {
+input:focus,
+textarea:focus,
+select:focus {
   outline: none;
-  border-color: #0D9488;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-bg);
 }
 
-.status-ok { color: #16a34a; }
-.status-error { color: #dc2626; }
+.status-ok { color: var(--success); }
+.status-error { color: var(--danger); }
 
 pre {
-  background: #f0fdfa;
+  background: #f4f4f5;
   padding: 16px;
-  border-radius: 10px;
+  border-radius: var(--radius);
   overflow-x: auto;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
+  font-family: var(--font-mono);
+  line-height: 1.5;
+  border: 1px solid var(--border);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.badge-red {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  border: 1px solid #fca5a5;
+}
+
+.badge-yellow {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+  border: 1px solid #fcd34d;
+}
+
+.badge-green {
+  background: var(--success-bg);
+  color: var(--success-text);
+  border: 1px solid #86efac;
+}
+
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 16px 0;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--text-muted);
+}
+
+.empty-state h3 {
+  margin-bottom: 8px;
+  color: var(--text-secondary);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     transition-duration: 0s !important;
     animation-duration: 0s !important;
   }

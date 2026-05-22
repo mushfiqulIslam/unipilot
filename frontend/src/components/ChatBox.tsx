@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { PaperPlaneRight } from '@phosphor-icons/react';
 
 export interface ChatMessage {
   role: 'user' | 'assistant';
@@ -12,7 +13,12 @@ interface ChatBoxProps {
   placeholder?: string;
 }
 
-export function ChatBox({ messages, onSend, loading, placeholder = 'Type your message...' }: ChatBoxProps) {
+export function ChatBox({
+  messages,
+  onSend,
+  loading,
+  placeholder = 'Type your message...',
+}: ChatBoxProps) {
   const [input, setInput] = useState('');
   const bottomRef = useRef<HTMLDivElement | null>(null);
 
@@ -37,7 +43,7 @@ export function ChatBox({ messages, onSend, loading, placeholder = 'Type your me
           padding: 16,
           display: 'flex',
           flexDirection: 'column',
-          gap: 12,
+          gap: 10,
         }}
       >
         {messages.map((m, i) => (
@@ -45,33 +51,41 @@ export function ChatBox({ messages, onSend, loading, placeholder = 'Type your me
             key={i}
             style={{
               alignSelf: m.role === 'user' ? 'flex-end' : 'flex-start',
-              background: m.role === 'user' ? '#0D9488' : '#f0fdf4',
-              color: m.role === 'user' ? '#fff' : '#134E4A',
-              borderRadius: 12,
-              padding: '8px 14px',
-              maxWidth: '80%',
-              fontSize: 14,
-              lineHeight: 1.5,
+              background: m.role === 'user' ? 'var(--text-primary)' : '#f4f4f5',
+              color: m.role === 'user' ? '#fff' : 'var(--text-primary)',
+              borderRadius: m.role === 'user' ? '10px 10px 2px 10px' : '10px 10px 10px 2px',
+              padding: '10px 14px',
+              maxWidth: '82%',
+              fontSize: '0.8125rem',
+              lineHeight: 1.55,
             }}
           >
             {m.content}
           </div>
         ))}
         {loading && (
-          <div style={{ alignSelf: 'flex-start', color: '#94a3b8', fontSize: 13 }}>
-            UniPilot is thinking...
+          <div style={{ alignSelf: 'flex-start', color: 'var(--text-muted)', fontSize: '0.75rem', fontStyle: 'italic' }}>
+            Thinking...
           </div>
         )}
         <div ref={bottomRef} />
       </div>
-      <div style={{ display: 'flex', gap: 8, padding: 12, borderTop: '1px solid #e2e8f0' }}>
+      <div
+        style={{
+          display: 'flex',
+          gap: 8,
+          padding: '10px 14px',
+          borderTop: '1px solid var(--border)',
+        }}
+      >
         <input
           style={{
             flex: 1,
-            padding: '8px 14px',
-            borderRadius: 10,
-            border: '1px solid #cbd5e1',
-            fontSize: 14,
+            padding: '8px 12px',
+            borderRadius: 'var(--radius-sm)',
+            border: '1px solid var(--border)',
+            fontSize: '0.8125rem',
+            background: '#f4f4f5',
           }}
           value={input}
           onChange={(e) => setInput(e.target.value)}
@@ -83,16 +97,13 @@ export function ChatBox({ messages, onSend, loading, placeholder = 'Type your me
           onClick={send}
           disabled={loading || !input.trim()}
           style={{
-            background: '#0D9488',
-            color: '#fff',
-            border: 'none',
-            borderRadius: 10,
-            padding: '8px 18px',
-            cursor: 'pointer',
-            fontWeight: 600,
+            padding: '8px 12px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
           }}
         >
-          Send
+          <PaperPlaneRight size={18} weight="fill" />
         </button>
       </div>
     </div>

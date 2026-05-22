@@ -79,9 +79,10 @@ beforeEach(() => {
 });
 
 describe('ReadinessCheck', () => {
-  it('shows "No assignment selected" when location state is null', () => {
+  it('uses demo readiness context when opened directly without location state', () => {
     render(<ReadinessCheck />);
-    expect(screen.getByText('No assignment selected.')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Data Structures 02/ })).toBeInTheDocument();
+    expect(screen.getByTestId('chat-box')).toBeInTheDocument();
   });
 
   it('renders course name in the header when state is present', () => {

@@ -2,13 +2,23 @@ import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { api } from '../api';
 import { ChatBox, ChatMessage } from '../components/ChatBox';
+import { ArrowLeft, CheckCircle, ArrowClockwise } from '@phosphor-icons/react';
+
+const DEFAULT_READINESS_STATE = {
+  courseName: 'Data Structures 02',
+  assessmentType: 'Project Work',
+  topics: ['Stacks and Queues', 'Linked Lists', 'Trees and Graphs', 'Complexity Analysis'],
+};
 
 export function ReadinessCheck() {
   const location = useLocation();
   const navigate = useNavigate();
-  const state = location.state as {
-    courseName: string; assessmentType: string; topics: string[];
-  };
+  const state =
+    (location.state as {
+      courseName: string;
+      assessmentType: string;
+      topics: string[];
+    } | null) ?? DEFAULT_READINESS_STATE;
 
   const [chatHistory, setChatHistory] = useState<ChatMessage[]>([
     {
@@ -17,9 +27,11 @@ export function ReadinessCheck() {
     },
   ]);
   const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<{ readinessLevel: string; topicsToReview: string[]; message: string } | null>(null);
-
-  if (!state) return <div className="card" style={{ color: '#dc2626' }}>No assignment selected.</div>;
+  const [result, setResult] = useState<{
+    readinessLevel: string;
+    topicsToReview: string[];
+    message: string;
+  } | null>(null);
 
   const handleSend = async (message: string) => {
     const newHistory: ChatMessage[] = [...chatHistory, { role: 'user', content: message }];
@@ -38,69 +50,127 @@ export function ReadinessCheck() {
         setResult(res.evaluation);
       }
     } catch {
-      setChatHistory([...newHistory, { role: 'assistant', content: 'Something went wrong. Try again.' }]);
+      setChatHistory([
+        ...newHistory,
+        { role: 'assistant', content: 'Something went wrong. Try again.' },
+      ]);
     } finally {
       setLoading(false);
     }
   };
 
   const LEVEL_CONFIG = {
-    STRONG: { bg: '#f0fdf4', border: '#86efac', text: '#16a34a', cta: 'Start Your Assignment' },
-    PARTIAL: { bg: '#fffbeb', border: '#fcd34d', text: '#d97706', cta: 'Review & Start' },
-    WEAK:   { bg: '#f0fdfa', border: '#0D9488', text: '#0D9488', cta: 'Study More First' },
+    STRONG: {
+      style: {
+        background: 'var(--success-bg)',
+        border: '1px solid #86efac',
+        color: 'var(--success-text)',
+      },
+      title: "You're Ready!",
+      cta: 'Start Your Assignment',
+    },
+    PARTIAL: {
+      style: {
+        background: 'var(--warning-bg)',
+        border: '1px solid #fcd34d',
+        color: 'var(--warning-text)',
+      },
+      title: 'Almost There!',
+      cta: 'Review & Start',
+    },
+    WEAK: {
+      style: {
+        background: 'var(--accent-bg)',
+        border: '1px solid var(--accent-border)',
+        color: 'var(--accent)',
+      },
+      title: 'Keep Going!',
+      cta: 'Study More First',
+    },
   };
+
+  const config = result ? LEVEL_CONFIG[result.readinessLevel as keyof typeof LEVEL_CONFIG] : null;
 
   return (
     <div style={{ maxWidth: 600, margin: '0 auto' }}>
-      <div className="card" style={{ marginBottom: 16 }}>
-        <h2 style={{ margin: 0, fontSize: 20 }}>Readiness Check — {state.courseName}</h2>
-        <p style={{ color: '#94a3b8', margin: '4px 0 0', fontSize: 13 }}>
+      <button
+        className="btn-outline"
+        onClick={() => navigate(-1)}
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: 6,
+          marginBottom: 16,
+          fontSize: '0.8125rem',
+        }}
+      >
+        <ArrowLeft size={14} weight="bold" />
+        Back to Study
+      </button>
+
+      <div style={{ marginBottom: 16 }}>
+        <h2 style={{ margin: 0 }}>Readiness Check — {state.courseName}</h2>
+        <p style={{ color: 'var(--text-secondary)', fontSize: '0.8125rem', marginTop: 4 }}>
           Answer in your own words. There's no grading — this is just for you.
         </p>
       </div>
 
-      {result ? (
-        <div className="card" style={{
-          background: LEVEL_CONFIG[result.readinessLevel as keyof typeof LEVEL_CONFIG]?.bg,
-          border: `2px solid ${LEVEL_CONFIG[result.readinessLevel as keyof typeof LEVEL_CONFIG]?.border}`,
-        }}>
-          <h3 style={{ marginTop: 0, color: LEVEL_CONFIG[result.readinessLevel as keyof typeof LEVEL_CONFIG]?.text }}>
-            {result.readinessLevel === 'STRONG' ? "You're Ready!" : result.readinessLevel === 'PARTIAL' ? 'Almost There!' : 'Keep Going!'}
-          </h3>
-          <p style={{ fontSize: 15 }}>{result.message}</p>
+      {result && config ? (
+        <div
+          className="card"
+          style={{
+            background: config.style.background,
+            border: config.style.border,
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
+            <CheckCircle size={22} weight="fill" color={config.style.color} />
+            <h3 style={{ margin: 0, color: config.style.color }}>{config.title}</h3>
+          </div>
+          <p style={{ fontSize: '0.875rem', color: 'var(--text-primary)' }}>{result.message}</p>
           {result.topicsToReview.length > 0 && (
-            <p style={{ fontSize: 13, color: '#475569' }}>
+            <p
+              style={{
+                fontSize: '0.8125rem',
+                color: 'var(--text-secondary)',
+                marginTop: 8,
+              }}
+            >
               Topics to revisit: <strong>{result.topicsToReview.join(', ')}</strong>
             </p>
           )}
-          <div style={{ display: 'flex', gap: 12, marginTop: 16 }}>
+          <div style={{ display: 'flex', gap: 10, marginTop: 20 }}>
             {result.readinessLevel !== 'WEAK' && (
               <button
+                className="btn-accent"
                 onClick={() => navigate('/courses')}
-                style={{
-                  background: '#0D9488', color: '#fff', border: 'none',
-                  borderRadius: 10, padding: '10px 20px', cursor: 'pointer', fontWeight: 700,
-                }}
+                style={{ display: 'flex', alignItems: 'center', gap: 6 }}
               >
-                {LEVEL_CONFIG[result.readinessLevel as keyof typeof LEVEL_CONFIG]?.cta}
+                {config.cta}
               </button>
             )}
             <button
+              className="btn-outline"
               onClick={() => navigate(-1)}
-              style={{
-                background: '#fff', color: '#0D9488', border: '2px solid #0D9488',
-                borderRadius: 10, padding: '10px 20px', cursor: 'pointer', fontWeight: 600,
-              }}
+              style={{ display: 'flex', alignItems: 'center', gap: 6 }}
             >
+              <ArrowClockwise size={14} weight="bold" />
               Back to Study
             </button>
           </div>
         </div>
       ) : (
-        <div style={{
-          background: '#fff', border: '1px solid #e2e8f0', borderRadius: 12,
-          height: 500, display: 'flex', flexDirection: 'column', overflow: 'hidden',
-        }}>
+        <div
+          style={{
+            background: 'var(--surface)',
+            border: '1px solid var(--border)',
+            borderRadius: 'var(--radius)',
+            height: 500,
+            display: 'flex',
+            flexDirection: 'column',
+            overflow: 'hidden',
+          }}
+        >
           <ChatBox
             messages={chatHistory}
             onSend={handleSend}

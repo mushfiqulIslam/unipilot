@@ -2,10 +2,12 @@ import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { api, StudyPlanResponse } from '../api';
 import { TopicList } from '../components/TopicList';
+import { Sparkle, ArrowRight, ArrowLeft } from '@phosphor-icons/react';
 
 export function AssignmentDetail() {
   const { courseUnitId, assessmentItemId } = useParams<{
-    courseUnitId: string; assessmentItemId: string;
+    courseUnitId: string;
+    assessmentItemId: string;
   }>();
   const navigate = useNavigate();
 
@@ -20,7 +22,7 @@ export function AssignmentDetail() {
 
   useEffect(() => {
     if (decodedCourseId) {
-      api.getTeacherDescription(decodedCourseId).then(r => {
+      api.getTeacherDescription(decodedCourseId).then((r) => {
         if (r.description) {
           setSavedDescription(r.description);
           setDescription(r.description);
@@ -50,7 +52,7 @@ export function AssignmentDetail() {
 
   const handleStartLearning = () => {
     if (!studyPlan) return;
-    const topics = studyPlan.topics.filter(t => t.status !== 'KNOWN').map(t => t.topic);
+    const topics = studyPlan.topics.filter((t) => t.status !== 'KNOWN').map((t) => t.topic);
     navigate('/study', {
       state: {
         courseName: studyPlan.courseName,
@@ -63,56 +65,86 @@ export function AssignmentDetail() {
 
   return (
     <>
+      <button
+        className="btn-outline"
+        onClick={() => navigate(-1)}
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: 6,
+          marginBottom: 20,
+          fontSize: '0.8125rem',
+        }}
+      >
+        <ArrowLeft size={14} weight="bold" />
+        Back
+      </button>
+
       <div className="card">
-        <h2 style={{ marginTop: 0, fontSize: 20 }}>Assignment Setup</h2>
-        <p style={{ color: '#475569', marginBottom: 16 }}>
+        <h2 style={{ marginTop: 0 }}>Assignment Setup</h2>
+        <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', marginBottom: 16 }}>
           Paste or type what your teacher said this assignment is about.
         </p>
         <textarea
           value={description}
-          onChange={e => setDescription(e.target.value)}
+          onChange={(e) => setDescription(e.target.value)}
           placeholder="e.g. This project tests your ability to implement a binary search tree..."
           rows={4}
-          style={{
-            width: '100%', padding: 12, borderRadius: 10,
-            border: '2px solid #cbd5e1', fontSize: 14, resize: 'vertical', boxSizing: 'border-box',
-          }}
+          style={{ resize: 'vertical' }}
         />
         {savedDescription && (
-          <p style={{ fontSize: 12, color: '#94a3b8', marginTop: 4 }}>
+          <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: 6 }}>
             Previous description loaded — you can edit it
           </p>
         )}
         <button
           onClick={handleGenerate}
           disabled={loading || !description.trim()}
+          className="btn-accent"
           style={{
-            marginTop: 12, background: '#0D9488', color: '#fff',
-            border: 'none', borderRadius: 10, padding: '10px 24px',
-            fontSize: 15, cursor: 'pointer', fontWeight: 600,
+            marginTop: 14,
+            display: 'flex',
+            alignItems: 'center',
+            gap: 8,
+            padding: '10px 24px',
           }}
         >
+          <Sparkle size={18} weight="fill" />
           {loading ? 'Generating plan...' : 'Generate Study Plan'}
         </button>
-        {error && <p style={{ color: '#dc2626', marginTop: 8 }}>Error: {error}</p>}
+        {error && (
+          <p style={{ color: 'var(--danger)', marginTop: 10, fontSize: '0.8125rem' }}>Error: {error}</p>
+        )}
       </div>
 
       {studyPlan && (
         <div className="card">
           <h3 style={{ marginTop: 0 }}>Your Study Plan: {studyPlan.courseName}</h3>
-          <p style={{ color: '#475569', fontSize: 13, marginBottom: 16 }}>
+          <p
+            style={{
+              color: 'var(--text-secondary)',
+              fontSize: '0.8125rem',
+              marginBottom: 20,
+              fontStyle: 'italic',
+            }}
+          >
             {studyPlan.socialProof}
           </p>
           <TopicList topics={studyPlan.topics} />
           <button
             onClick={handleStartLearning}
+            className="btn-accent"
             style={{
-              marginTop: 20, background: '#134E4A', color: '#fff',
-              border: 'none', borderRadius: 10, padding: '12px 28px',
-              fontSize: 16, cursor: 'pointer', fontWeight: 700,
+              marginTop: 24,
+              display: 'flex',
+              alignItems: 'center',
+              gap: 8,
+              padding: '12px 28px',
+              fontSize: '0.9375rem',
             }}
           >
             Start Learning
+            <ArrowRight size={18} weight="bold" />
           </button>
         </div>
       )}

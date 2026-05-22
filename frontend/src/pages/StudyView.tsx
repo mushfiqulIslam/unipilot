@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { api } from '../api';
 import { ChatBox, ChatMessage } from '../components/ChatBox';
+import { ArrowLeft, CheckCircle } from '@phosphor-icons/react';
 
 interface StudyState {
   courseName: string;
@@ -24,9 +25,15 @@ export function StudyView() {
   ]);
   const [loading, setLoading] = useState(false);
 
-  if (!state) return <div className="card" style={{ color: '#dc2626' }}>No assignment selected.</div>;
+  if (!state)
+    return (
+      <div className="card empty-state">
+        <p style={{ color: 'var(--text-muted)' }}>No assignment selected.</p>
+      </div>
+    );
 
-  const allTopics = state.allTopics ?? state.topics.map(t => ({ topic: t, status: 'NEW', reason: '' }));
+  const allTopics =
+    state.allTopics ?? state.topics.map((t) => ({ topic: t, status: 'NEW', reason: '' }));
   const doneCount = checkedTopics.size;
   const totalCount = allTopics.length;
 
@@ -43,60 +50,129 @@ export function StudyView() {
       });
       setChatHistory([...newHistory, { role: 'assistant', content: res.reply }]);
     } catch {
-      setChatHistory([...newHistory, { role: 'assistant', content: 'Sorry, something went wrong.' }]);
+      setChatHistory([
+        ...newHistory,
+        { role: 'assistant', content: 'Sorry, something went wrong.' },
+      ]);
     } finally {
       setLoading(false);
     }
   };
 
   const toggle = (i: number) => {
-    setCheckedTopics(prev => {
+    setCheckedTopics((prev) => {
       const next = new Set(prev);
       next.has(i) ? next.delete(i) : next.add(i);
       return next;
     });
   };
 
+  const minRequired = Math.ceil(totalCount * 0.5);
+  const canProceed = doneCount >= minRequired;
+
   return (
-    <div style={{ display: 'flex', gap: 20, height: 'calc(100vh - 100px)' }}>
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 16 }}>
-        <div className="card" style={{ flex: 'none' }}>
-          <h3 style={{ margin: '0 0 4px', fontSize: 16 }}>{state.courseName}</h3>
-          <p style={{ color: '#94a3b8', margin: 0, fontSize: 13 }}>
-            Topics covered: {doneCount}/{totalCount}
-          </p>
-          <div style={{ marginTop: 8, background: '#e2e8f0', borderRadius: 6, height: 6 }}>
-            <div style={{
-              width: `${totalCount > 0 ? (doneCount / totalCount) * 100 : 0}%`,
-              background: '#0D9488', height: '100%', borderRadius: 6, transition: 'width 0.3s',
-            }} />
+    <div style={{ display: 'flex', gap: 20, height: 'calc(100vh - 32px)' }}>
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <div
+          style={{
+            background: 'var(--surface)',
+            border: '1px solid var(--border)',
+            borderRadius: 'var(--radius)',
+            padding: '16px 20px',
+            flexShrink: 0,
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 10 }}>
+            <button
+              className="btn-outline"
+              onClick={() => navigate('/courses')}
+              style={{ padding: '4px 8px' }}
+            >
+              <ArrowLeft size={16} weight="bold" />
+            </button>
+            <div>
+              <h3 style={{ margin: 0, fontSize: '0.9rem' }}>{state.courseName}</h3>
+              <p style={{ color: 'var(--text-muted)', fontSize: '0.75rem', margin: 0 }}>
+                Topics covered: {doneCount}/{totalCount}
+              </p>
+            </div>
+          </div>
+          <div
+            style={{
+              background: '#f4f4f5',
+              borderRadius: 4,
+              height: 4,
+              overflow: 'hidden',
+            }}
+          >
+            <div
+              style={{
+                width: `${totalCount > 0 ? (doneCount / totalCount) * 100 : 0}%`,
+                background: 'var(--accent)',
+                height: '100%',
+                borderRadius: 4,
+                transition: 'width 0.3s',
+              }}
+            />
           </div>
         </div>
 
-        <div className="card" style={{ flex: 1, overflowY: 'auto' }}>
+        <div
+          className="card"
+          style={{ flex: 1, overflowY: 'auto' }}
+        >
           {allTopics.map((t, i) => (
-            <label key={i} style={{
-              display: 'flex', alignItems: 'flex-start', gap: 12,
-              padding: '10px 0', borderBottom: '1px solid #e2e8f0', cursor: 'pointer',
-            }}>
+            <label
+              key={i}
+              style={{
+                display: 'flex',
+                alignItems: 'flex-start',
+                gap: 12,
+                padding: '10px 0',
+                borderBottom: '1px solid var(--border)',
+                cursor: 'pointer',
+              }}
+            >
               <input
                 type="checkbox"
                 checked={checkedTopics.has(i)}
                 onChange={() => toggle(i)}
-                style={{ marginTop: 2, accentColor: '#0D9488' }}
+                style={{
+                  marginTop: 3,
+                  accentColor: 'var(--accent)',
+                  width: 16,
+                  height: 16,
+                  flexShrink: 0,
+                }}
               />
               <div>
-                <div style={{
-                  fontWeight: 600, fontSize: 14,
-                  textDecoration: checkedTopics.has(i) ? 'line-through' : 'none',
-                  color: checkedTopics.has(i) ? '#94a3b8' : '#134E4A',
-                }}>
+                <div
+                  style={{
+                    fontWeight: 600,
+                    fontSize: '0.8125rem',
+                    textDecoration: checkedTopics.has(i) ? 'line-through' : 'none',
+                    color: checkedTopics.has(i) ? 'var(--text-muted)' : 'var(--text-primary)',
+                  }}
+                >
                   {t.topic}
-                  <span style={{ marginLeft: 8, fontSize: 11, color: t.status === 'NEW' ? '#dc2626' : t.status === 'PARTIAL' ? '#d97706' : '#16a34a' }}>
+                  <span
+                    className={`badge ${
+                      t.status === 'NEW'
+                        ? 'badge-red'
+                        : t.status === 'PARTIAL'
+                          ? 'badge-yellow'
+                          : 'badge-green'
+                    }`}
+                    style={{ marginLeft: 8 }}
+                  >
                     {t.status}
                   </span>
                 </div>
-                <div style={{ fontSize: 12, color: '#94a3b8', marginTop: 2 }}>{t.reason}</div>
+                <div
+                  style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: 3 }}
+                >
+                  {t.reason}
+                </div>
               </div>
             </label>
           ))}
@@ -104,23 +180,53 @@ export function StudyView() {
 
         <button
           onClick={() => navigate('/readiness', { state })}
+          disabled={!canProceed}
+          className={canProceed ? 'btn-accent' : ''}
           style={{
-            background: doneCount >= Math.ceil(totalCount * 0.5) ? '#0D9488' : '#cbd5e1',
-            color: '#fff', border: 'none', borderRadius: 10,
-            padding: '14px', fontSize: 16, cursor: 'pointer', fontWeight: 700,
+            padding: '12px',
+            fontSize: '0.875rem',
+            fontWeight: 600,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: 8,
           }}
         >
-          {doneCount >= Math.ceil(totalCount * 0.5) ? "I'm Ready — Check Me" : `Study ${Math.ceil(totalCount * 0.5) - doneCount} more topics first`}
+          {canProceed ? (
+            <>
+              <CheckCircle size={18} weight="fill" />I'm Ready — Check Me
+            </>
+          ) : (
+            `Study ${minRequired - doneCount} more topics first`
+          )}
         </button>
       </div>
 
-      <div style={{
-        flex: 1, display: 'flex', flexDirection: 'column',
-        background: '#fff', border: '1px solid #e2e8f0', borderRadius: 12, overflow: 'hidden',
-      }}>
-        <div style={{ padding: '12px 16px', borderBottom: '1px solid #e2e8f0', background: '#134E4A', color: '#fff' }}>
-          <strong>UniPilot AI Guide</strong>
-          <span style={{ fontSize: 12, color: '#99f6e4', marginLeft: 8 }}>Asks questions, doesn't give answers</span>
+      <div
+        style={{
+          flex: 1,
+          display: 'flex',
+          flexDirection: 'column',
+          background: 'var(--surface)',
+          border: '1px solid var(--border)',
+          borderRadius: 'var(--radius)',
+          overflow: 'hidden',
+        }}
+      >
+        <div
+          style={{
+            padding: '12px 16px',
+            borderBottom: '1px solid var(--border)',
+            background: 'var(--text-primary)',
+            color: '#fff',
+          }}
+        >
+          <strong style={{ fontFamily: 'var(--font-heading)', fontSize: '0.8125rem' }}>
+            UniPilot AI Guide
+          </strong>
+          <span style={{ fontSize: '0.6875rem', color: '#94a3b8', marginLeft: 8 }}>
+            Asks questions, doesn't give answers
+          </span>
         </div>
         <ChatBox
           messages={chatHistory}

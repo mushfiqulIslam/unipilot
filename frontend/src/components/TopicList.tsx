@@ -4,30 +4,36 @@ interface Topic {
   reason: string;
 }
 
-const STATUS_CONFIG = {
-  NEW:     { bg: '#fef2f2', border: '#fca5a5', text: '#dc2626', label: 'New' },
-  PARTIAL: { bg: '#fffbeb', border: '#fcd34d', text: '#d97706', label: 'Partial' },
-  KNOWN:   { bg: '#f0fdf4', border: '#86efac', text: '#16a34a', label: 'Known' },
+const STATUS_CLASS = {
+  NEW: { badge: 'badge-red', label: 'New' },
+  PARTIAL: { badge: 'badge-yellow', label: 'Partial' },
+  KNOWN: { badge: 'badge-green', label: 'Known' },
 };
 
 export function TopicList({ topics }: { topics: Topic[] }) {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
       {topics.map((t, i) => {
-        const cfg = STATUS_CONFIG[t.status];
+        const cfg = STATUS_CLASS[t.status];
         return (
-          <div key={i} style={{
-            border: `2px solid ${cfg.border}`, background: cfg.bg,
-            borderRadius: 12, padding: '12px 16px',
-          }}>
+          <div
+            key={i}
+            style={{
+              border: '1px solid var(--border)',
+              background: 'var(--surface)',
+              borderRadius: 'var(--radius)',
+              padding: '14px 16px',
+            }}
+          >
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 4 }}>
-              <span style={{ fontWeight: 700, fontSize: 15 }}>{t.topic}</span>
-              <span style={{
-                background: cfg.border, color: '#fff', fontSize: 11,
-                padding: '1px 8px', borderRadius: 999, fontWeight: 600,
-              }}>{cfg.label}</span>
+              <span style={{ fontFamily: 'var(--font-heading)', fontWeight: 600, fontSize: '0.875rem' }}>
+                {t.topic}
+              </span>
+              <span className={`badge ${cfg.badge}`}>{cfg.label}</span>
             </div>
-            <div style={{ fontSize: 13, color: '#475569' }}>{t.reason}</div>
+            <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+              {t.reason}
+            </div>
           </div>
         );
       })}

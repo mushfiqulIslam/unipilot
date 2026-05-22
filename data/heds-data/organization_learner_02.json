@@ -1,0 +1,26 @@
+{
+  "masterCreatedAt": "2024-01-15T08:00:00Z",
+  "masterModifiedAt": "2024-06-01T10:00:00Z",
+  "identifier": "hed://09999.opin.fi/OrganizationLearner/OL-001-02",
+  "educationalInstitution": "urn:code:oppilaitosnumero:09999",
+  "organizationLearnerData": {
+    "masterCreatedAt": "2024-01-15T08:00:00Z",
+    "masterModifiedAt": "2024-06-01T10:00:00Z",
+    "personName": {
+      "lastName": "Virtanen",
+      "firstNames": [
+        "Mikko",
+        "Maria"
+      ],
+      "preferredGivenName": "Mikko"
+    },
+    "nationalLearnerNumber": "1.2.246.562.98.20281155002",
+    "finnishNationalId": "020195-902K",
+    "dateOfEnrollment": "2020-09-02T00:00:00Z",
+    "externalIdentifier": "OL-EXT-02",
+    "motherTongue": {
+      "value": "urn:code:kieli:FI"
+    }
+  },
+  "externalIdentifier": "OL-EXT-02"
+}

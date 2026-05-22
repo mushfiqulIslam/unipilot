@@ -1,0 +1,91 @@
+{
+  "masterCreatedAt": "2024-01-15T08:00:00Z",
+  "masterModifiedAt": "2024-06-01T10:00:00Z",
+  "identifier": "hed://09999.opin.fi/CourseUnit/CU-001-13",
+  "externalIdentifier": "CU-EXT-13",
+  "educationalInstitutionCode": "urn:code:oppilaitosnumero:09999",
+  "name": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "text": "Tietokannat 13"
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "text": "Databases 13"
+      }
+    ]
+  },
+  "state": "urn:code:curriculum-state:active",
+  "creditRange": {
+    "min": 3.0,
+    "max": 3.0
+  },
+  "studyFields": [
+    {
+      "value": "urn:code:okmohjauksenala:4"
+    }
+  ],
+  "languagesOfLearning": [
+    {
+      "value": "urn:code:kieli:FI"
+    }
+  ],
+  "keywords": [],
+  "contactDetails": [
+    {
+      "role": "urn:code:person-role:responsible-teacher",
+      "contactName": {
+        "lastName": "Jarvinen",
+        "firstNames": [
+          "Veera"
+        ]
+      },
+      "externalIdentifier": "person-pool-13"
+    },
+    {
+      "role": "urn:code:person-role:responsible-teacher",
+      "contactName": {
+        "lastName": "Savolainen",
+        "firstNames": [
+          "Eemil"
+        ]
+      },
+      "externalIdentifier": "person-pool-14"
+    }
+  ],
+  "validityPeriod": {
+    "start": "2024-01-01T00:00:00Z"
+  },
+  "completionOptions": [
+    {
+      "masterCreatedAt": "2024-01-15T08:00:00Z",
+      "masterModifiedAt": "2024-06-01T10:00:00Z",
+      "identifier": "hed://09999.opin.fi/CompletionOption/CO-001-13",
+      "externalIdentifier": "CO-EXT-13",
+      "assessmentItemContextDefinitions": [
+        {
+          "assessmentItemIdentifier": "hed://09999.opin.fi/AssessmentItem/AI-001-13",
+          "mandatory": true
+        },
+        {
+          "assessmentItemIdentifier": "hed://09999.opin.fi/AssessmentItem/AI-001-14",
+          "mandatory": false
+        }
+      ],
+      "evaluationCriteria": {
+        "translations": [
+          {
+            "language": "urn:code:kieli:FI",
+            "text": "Aktiivinen osallistuminen ja toteutus 13."
+          },
+          {
+            "language": "urn:code:kieli:EN",
+            "text": "Active participation and deliverable 13."
+          }
+        ]
+      }
+    }
+  ],
+  "code": "CU-TOPIC-03-13"
+}

@@ -1,0 +1,49 @@
+{
+  "masterCreatedAt": "2024-01-15T08:00:00Z",
+  "masterModifiedAt": "2024-06-01T10:00:00Z",
+  "identifier": "hed://09999.opin.fi/InformalStudyOptionInstance/ISOI-001-12",
+  "externalIdentifier": "ISOI-EXT-12",
+  "educationalInstitutionCode": "urn:code:oppilaitosnumero:09999",
+  "studyOptionIdentifier": "hed://09999.opin.fi/InformalStudyOption/ISO-001-12",
+  "type": "urn:code:informal-study-option-type:webinar",
+  "name": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "text": "Avoin oppimateriaali: Tietorakenteet, tammikuu 2024 (12)"
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "text": "Open Learning Material: Data Structures, January 2024 (12)"
+      }
+    ]
+  },
+  "state": "urn:code:study-option-state:active",
+  "language": {
+    "value": "urn:code:kieli:FI"
+  },
+  "authors": [
+    "Onni Koskinen",
+    "Veera Jarvinen"
+  ],
+  "keywords": [
+    "Tietorakenteet",
+    "TOPIC-02"
+  ],
+  "contactDetails": [
+    {
+      "role": "urn:code:person-role:responsible-teacher",
+      "contactName": {
+        "lastName": "Koskinen",
+        "firstNames": [
+          "Onni"
+        ]
+      },
+      "externalIdentifier": "person-pool-12"
+    }
+  ],
+  "validityPeriod": {
+    "start": "2024-06-20T10:00:00Z",
+    "endExclusive": "2024-06-20T12:00:00Z"
+  }
+}

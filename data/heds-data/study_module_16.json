@@ -1,0 +1,70 @@
+{
+  "masterCreatedAt": "2024-01-15T08:00:00Z",
+  "masterModifiedAt": "2024-06-01T10:00:00Z",
+  "identifier": "hed://09999.opin.fi/StudyModule/SM-001-16",
+  "externalIdentifier": "SM-EXT-16",
+  "code": "SM-TOPIC-01-16",
+  "educationalInstitutionCode": "urn:code:oppilaitosnumero:09999",
+  "name": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "text": "Ohjelmoinnin opintokokonaisuus 16"
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "text": "Programming Study Module 16"
+      }
+    ]
+  },
+  "state": "urn:code:curriculum-state:active",
+  "graded": true,
+  "creditRange": {
+    "min": 25.0,
+    "max": 25.0
+  },
+  "studyFields": [
+    {
+      "value": "urn:code:okmohjauksenala:4"
+    }
+  ],
+  "studyModuleType": "urn:code:study-module-type:structured",
+  "teachingLanguages": [
+    {
+      "value": "urn:code:kieli:FI"
+    }
+  ],
+  "languagesOfLearning": [
+    {
+      "value": "urn:code:kieli:FI"
+    }
+  ],
+  "content": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "markup": "Ohjelmoinnin opintokokonaisuus kattaa perusteet ja laajennukset (16)."
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "markup": "Programming Study Module covers basics and extensions (16)."
+      }
+    ]
+  },
+  "searchTags": [],
+  "contactDetails": [
+    {
+      "role": "urn:code:person-role:responsible-teacher",
+      "contactName": {
+        "lastName": "Tuominen",
+        "firstNames": [
+          "Arto"
+        ]
+      },
+      "externalIdentifier": "person-pool-16"
+    }
+  ],
+  "validityPeriod": {
+    "start": "2024-01-01T00:00:00Z"
+  }
+}

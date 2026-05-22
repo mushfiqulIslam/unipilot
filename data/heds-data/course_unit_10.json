@@ -1,0 +1,94 @@
+{
+  "masterCreatedAt": "2024-01-15T08:00:00Z",
+  "masterModifiedAt": "2024-06-01T10:00:00Z",
+  "identifier": "hed://09999.opin.fi/CourseUnit/CU-001-10",
+  "externalIdentifier": "CU-EXT-10",
+  "educationalInstitutionCode": "urn:code:oppilaitosnumero:09999",
+  "name": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "text": "Ohjelmistotestaus 10"
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "text": "Software Testing 10"
+      }
+    ]
+  },
+  "state": "urn:code:curriculum-state:active",
+  "creditRange": {
+    "min": 4.0,
+    "max": 4.0
+  },
+  "studyFields": [
+    {
+      "value": "urn:code:okmohjauksenala:4"
+    }
+  ],
+  "languagesOfLearning": [
+    {
+      "value": "urn:code:kieli:FI"
+    },
+    {
+      "value": "urn:code:kieli:EN"
+    }
+  ],
+  "keywords": [],
+  "contactDetails": [
+    {
+      "role": "urn:code:person-role:responsible-teacher",
+      "contactName": {
+        "lastName": "Lehtinen",
+        "firstNames": [
+          "Lauri"
+        ]
+      },
+      "externalIdentifier": "person-pool-10"
+    },
+    {
+      "role": "urn:code:person-role:responsible-teacher",
+      "contactName": {
+        "lastName": "Aaltonen",
+        "firstNames": [
+          "Iida"
+        ]
+      },
+      "externalIdentifier": "person-pool-11"
+    }
+  ],
+  "validityPeriod": {
+    "start": "2024-01-01T00:00:00Z"
+  },
+  "completionOptions": [
+    {
+      "masterCreatedAt": "2024-01-15T08:00:00Z",
+      "masterModifiedAt": "2024-06-01T10:00:00Z",
+      "identifier": "hed://09999.opin.fi/CompletionOption/CO-001-10",
+      "externalIdentifier": "CO-EXT-10",
+      "assessmentItemContextDefinitions": [
+        {
+          "assessmentItemIdentifier": "hed://09999.opin.fi/AssessmentItem/AI-001-10",
+          "mandatory": true
+        },
+        {
+          "assessmentItemIdentifier": "hed://09999.opin.fi/AssessmentItem/AI-001-11",
+          "mandatory": false
+        }
+      ],
+      "evaluationCriteria": {
+        "translations": [
+          {
+            "language": "urn:code:kieli:FI",
+            "text": "Aktiivinen osallistuminen ja toteutus 10."
+          },
+          {
+            "language": "urn:code:kieli:EN",
+            "text": "Active participation and deliverable 10."
+          }
+        ]
+      }
+    }
+  ],
+  "code": "CU-TOPIC-05-10"
+}

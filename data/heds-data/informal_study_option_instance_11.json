@@ -1,0 +1,49 @@
+{
+  "masterCreatedAt": "2024-01-15T08:00:00Z",
+  "masterModifiedAt": "2024-06-01T10:00:00Z",
+  "identifier": "hed://09999.opin.fi/InformalStudyOptionInstance/ISOI-001-11",
+  "externalIdentifier": "ISOI-EXT-11",
+  "educationalInstitutionCode": "urn:code:oppilaitosnumero:09999",
+  "studyOptionIdentifier": "hed://09999.opin.fi/InformalStudyOption/ISO-001-11",
+  "type": "urn:code:informal-study-option-type:webinar",
+  "name": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "text": "Avoin oppimateriaali: Ohjelmointi, tammikuu 2024 (11)"
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "text": "Open Learning Material: Programming, January 2024 (11)"
+      }
+    ]
+  },
+  "state": "urn:code:study-option-state:active",
+  "language": {
+    "value": "urn:code:kieli:FI"
+  },
+  "authors": [
+    "Iida Aaltonen",
+    "Onni Koskinen"
+  ],
+  "keywords": [
+    "Ohjelmoinnin perusteet",
+    "TOPIC-01"
+  ],
+  "contactDetails": [
+    {
+      "role": "urn:code:person-role:responsible-teacher",
+      "contactName": {
+        "lastName": "Aaltonen",
+        "firstNames": [
+          "Iida"
+        ]
+      },
+      "externalIdentifier": "person-pool-11"
+    }
+  ],
+  "validityPeriod": {
+    "start": "2024-05-20T10:00:00Z",
+    "endExclusive": "2024-05-20T12:00:00Z"
+  }
+}

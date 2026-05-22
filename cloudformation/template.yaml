@@ -1,0 +1,300 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  Learning Futures Hackathon - Fullstack TypeScript Environment
+  Deploys a complete serverless stack: React frontend (S3+CloudFront),
+  API Gateway + Lambda backend, DynamoDB, and S3 HEDS data bucket.
+
+Parameters:
+  TeamName:
+    Type: String
+    Description: Team name (lowercase, no spaces - used for resource naming)
+    AllowedPattern: '[a-z0-9-]+'
+    ConstraintDescription: Must be lowercase alphanumeric with hyphens only
+  Stage:
+    Type: String
+    Default: dev
+    AllowedValues:
+      - dev
+      - prod
+  FrontendDeploymentId:
+    Type: String
+    Description: Unique ID to force frontend redeployment
+    Default: initial
+
+Globals:
+  Function:
+    Runtime: nodejs20.x
+    Timeout: 30
+    MemorySize: 256
+    Environment:
+      Variables:
+        STAGE: !Ref Stage
+        TEAM_NAME: !Ref TeamName
+        DATA_BUCKET: !Ref DataBucket
+        TABLE_NAME: !Ref AppTable
+        BEDROCK_REGION: eu-central-1
+        BEDROCK_MODEL_ID: anthropic.claude-3-haiku-20240307-v1:0
+
+Resources:
+  # ============================================
+  # FRONTEND - S3 + CloudFront
+  # ============================================
+  FrontendBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub '${TeamName}-frontend-${AWS::AccountId}'
+
+  FrontendBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref FrontendBucket
+      PolicyDocument:
+        Statement:
+          - Sid: AllowCloudFrontAccess
+            Effect: Allow
+            Principal:
+              Service: cloudfront.amazonaws.com
+            Action: s3:GetObject
+            Resource: !Sub '${FrontendBucket.Arn}/*'
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub 'arn:aws:cloudfront::${AWS::AccountId}:distribution/${CloudFrontDistribution}'
+
+  CloudFrontOAC:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub '${TeamName}-oac'
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  # CloudFront Function for SPA routing (rewrites non-file paths to /index.html)
+  SpaRewriteFunction:
+    Type: AWS::CloudFront::Function
+    Properties:
+      Name: !Sub '${TeamName}-spa-rewrite'
+      AutoPublish: true
+      FunctionConfig:
+        Comment: Rewrite SPA routes to index.html
+        Runtime: cloudfront-js-2.0
+      FunctionCode: |
+        function handler(event) {
+          var request = event.request;
+          var uri = request.uri;
+          // If URI has a file extension, serve it as-is
+          if (uri.includes('.')) {
+            return request;
+          }
+          // Otherwise rewrite to index.html for SPA routing
+          request.uri = '/index.html';
+          return request;
+        }
+
+  CloudFrontDistribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        DefaultRootObject: index.html
+        Origins:
+          - Id: S3Origin
+            DomainName: !GetAtt FrontendBucket.RegionalDomainName
+            OriginAccessControlId: !GetAtt CloudFrontOAC.Id
+            S3OriginConfig:
+              OriginAccessIdentity: ''
+          - Id: ApiOrigin
+            DomainName: !Sub '${ApiGateway}.execute-api.${AWS::Region}.amazonaws.com'
+            OriginPath: !Sub '/${Stage}'
+            CustomOriginConfig:
+              OriginProtocolPolicy: https-only
+        DefaultCacheBehavior:
+          TargetOriginId: S3Origin
+          ViewerProtocolPolicy: redirect-to-https
+          CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6 # CachingOptimized
+          AllowedMethods:
+            - GET
+            - HEAD
+          Compress: true
+          FunctionAssociations:
+            - EventType: viewer-request
+              FunctionARN: !GetAtt SpaRewriteFunction.FunctionARN
+        CacheBehaviors:
+          - PathPattern: /api/*
+            TargetOriginId: ApiOrigin
+            ViewerProtocolPolicy: redirect-to-https
+            CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad # CachingDisabled
+            OriginRequestPolicyId: b689b0a8-53d0-40ab-baf2-68738e2966ac # AllViewerExceptHostHeader
+            AllowedMethods:
+              - GET
+              - HEAD
+              - OPTIONS
+              - PUT
+              - POST
+              - PATCH
+              - DELETE
+
+  # ============================================
+  # BACKEND - API Gateway + Lambda
+  # ============================================
+  ApiGateway:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      StageName: !Ref Stage
+      CorsConfiguration:
+        AllowOrigins:
+          - '*'
+        AllowMethods:
+          - GET
+          - POST
+          - PUT
+          - DELETE
+          - OPTIONS
+        AllowHeaders:
+          - '*'
+
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub '${TeamName}-api'
+      Handler: index.handler
+      CodeUri: ../backend/dist
+      Events:
+        ApiRoute:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ApiGateway
+            Path: /api/{proxy+}
+            Method: ANY
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref AppTable
+        - S3ReadPolicy:
+            BucketName: !Ref DataBucket
+        - S3CrudPolicy:
+            BucketName: !Ref UploadBucket
+        - Statement:
+            - Sid: BedrockInvokeModel
+              Effect: Allow
+              Action:
+                - bedrock:InvokeModel
+              Resource: '*'
+
+  # ============================================
+  # DATABASE - DynamoDB
+  # ============================================
+  AppTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub '${TeamName}-app-table'
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: PK
+          AttributeType: S
+        - AttributeName: SK
+          AttributeType: S
+        - AttributeName: GSI1PK
+          AttributeType: S
+        - AttributeName: GSI1SK
+          AttributeType: S
+      KeySchema:
+        - AttributeName: PK
+          KeyType: HASH
+        - AttributeName: SK
+          KeyType: RANGE
+      GlobalSecondaryIndexes:
+        - IndexName: GSI1
+          KeySchema:
+            - AttributeName: GSI1PK
+              KeyType: HASH
+            - AttributeName: GSI1SK
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+
+  # ============================================
+  # STORAGE - S3 Buckets
+  # ============================================
+  DataBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub '${TeamName}-data-${AWS::AccountId}'
+
+  UploadBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub '${TeamName}-uploads-${AWS::AccountId}'
+      CorsConfiguration:
+        CorsRules:
+          - AllowedHeaders: ['*']
+            AllowedMethods: [GET, PUT, POST]
+            AllowedOrigins: ['*']
+            MaxAge: 3600
+
+  # ============================================
+  # AUTO-DEPLOYMENT - Custom Resources
+  # Deploys frontend + HEDS dataset to S3 on stack create/update
+  # ============================================
+  DeployerFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub '${TeamName}-deployer'
+      Handler: index.handler
+      CodeUri: ../deployment/dist
+      Timeout: 300
+      MemorySize: 512
+      Policies:
+        - S3CrudPolicy:
+            BucketName: !Ref FrontendBucket
+        - S3CrudPolicy:
+            BucketName: !Ref DataBucket
+
+  DeployFrontend:
+    Type: Custom::S3Deploy
+    DependsOn:
+      - FrontendBucket
+      - FrontendBucketPolicy
+    Properties:
+      ServiceToken: !GetAtt DeployerFunction.Arn
+      TargetBucket: !Ref FrontendBucket
+      SourceDir: frontend
+      # FrontendDeploymentId is updated to a fresh timestamp on each deploy,
+      # which forces this custom resource to re-run and re-upload the frontend.
+      DeploymentId: !Ref FrontendDeploymentId
+
+  DeployDataset:
+    Type: Custom::S3Deploy
+    DependsOn:
+      - DataBucket
+    Properties:
+      ServiceToken: !GetAtt DeployerFunction.Arn
+      TargetBucket: !Ref DataBucket
+      SourceDir: data/heds-data
+      # Change this value to force redeployment
+      DeploymentId: !Sub '${TeamName}-data-${AWS::StackName}'
+
+Outputs:
+  FrontendUrl:
+    Description: CloudFront URL for the frontend
+    Value: !Sub 'https://${CloudFrontDistribution.DomainName}'
+
+  ApiUrl:
+    Description: API Gateway endpoint
+    Value: !Sub 'https://${ApiGateway}.execute-api.${AWS::Region}.amazonaws.com/${Stage}/api'
+
+  CloudFrontUrl:
+    Description: Full application URL (frontend + API via CloudFront)
+    Value: !Sub 'https://${CloudFrontDistribution.DomainName}'
+
+  DataBucketName:
+    Description: S3 bucket for hackathon HEDS dataset
+    Value: !Ref DataBucket
+
+  UploadBucketName:
+    Description: S3 bucket for user uploads
+    Value: !Ref UploadBucket
+
+  TableName:
+    Description: DynamoDB table name
+    Value: !Ref AppTable

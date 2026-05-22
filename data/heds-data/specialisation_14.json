@@ -1,0 +1,32 @@
+{
+  "masterCreatedAt": "2024-01-15T08:00:00Z",
+  "masterModifiedAt": "2024-06-01T10:00:00Z",
+  "identifier": "hed://09999.opin.fi/Specialisation/SP-001-14",
+  "name": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "text": "Tietojenkasittelytieteen suuntautuminen 14"
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "text": "Computer Science Specialisation 14"
+      }
+    ]
+  },
+  "description": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "markup": "Suuntautuminen 14 syventaa osaamista ohjelmistoekosysteemissa."
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "markup": "Specialisation 14 deepens expertise in the software ecosystem."
+      }
+    ]
+  },
+  "educationClassificationCodes": [],
+  "qualificationTitle": [],
+  "learnerSpecific": true
+}

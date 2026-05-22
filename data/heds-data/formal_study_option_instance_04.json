@@ -1,0 +1,95 @@
+{
+  "masterCreatedAt": "2024-01-15T08:00:00Z",
+  "masterModifiedAt": "2024-06-01T10:00:00Z",
+  "identifier": "hed://09999.opin.fi/FormalStudyOptionInstance/FSOI-001-04",
+  "externalIdentifier": "FSOI-EXT-04",
+  "educationalInstitutionCode": "urn:code:oppilaitosnumero:09999",
+  "name": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "text": "Verkkokehityksen avoin tarjonta, kevat 2024 (04)"
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "text": "Open Web Development Offering, spring 2024 (04)"
+      }
+    ]
+  },
+  "state": "urn:code:study-option-state:active",
+  "creditRange": {
+    "min": 5.0,
+    "max": 5.0
+  },
+  "studyFields": [
+    {
+      "value": "urn:code:okmohjauksenala:4"
+    }
+  ],
+  "themes": [],
+  "contactDetails": [
+    {
+      "role": "urn:code:person-role:responsible-teacher",
+      "contactName": {
+        "lastName": "Nieminen",
+        "firstNames": [
+          "Elias"
+        ]
+      },
+      "externalIdentifier": "person-pool-04"
+    },
+    {
+      "role": "urn:code:person-role:responsible-teacher",
+      "contactName": {
+        "lastName": "Makela",
+        "firstNames": [
+          "Emma"
+        ]
+      },
+      "externalIdentifier": "person-pool-05"
+    }
+  ],
+  "salesInformations": [],
+  "validityPeriod": {
+    "start": "2024-04-01T00:00:00Z",
+    "endExclusive": "2024-04-28T00:00:00Z"
+  },
+  "studyOptionIdentifier": "hed://09999.opin.fi/FormalStudyOption/FSO-001-04",
+  "studyStructure": {
+    "studyModuleIdentifiers": [
+      "hed://09999.opin.fi/StudyModule/SM-001-04",
+      "hed://09999.opin.fi/StudyModule/SM-001-05"
+    ],
+    "courseUnitWithCompletionOptions": [
+      {
+        "courseUnitIdentifier": "hed://09999.opin.fi/CourseUnit/CU-001-04",
+        "completionOptionIdentifiers": [
+          "hed://09999.opin.fi/CompletionOption/CO-001-04"
+        ]
+      },
+      {
+        "courseUnitIdentifier": "hed://09999.opin.fi/CourseUnit/CU-001-05",
+        "completionOptionIdentifiers": [
+          "hed://09999.opin.fi/CompletionOption/CO-001-05"
+        ]
+      }
+    ],
+    "courseUnitRealizationIdentifiers": [
+      "hed://09999.opin.fi/CourseUnitRealization/CUR-001-04",
+      "hed://09999.opin.fi/CourseUnitRealization/CUR-001-05"
+    ]
+  },
+  "code": "FSOI-TOPIC-04-04",
+  "description": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "markup": "Tama instanssi liittyy opettajaan Elias Nieminen, opintokokonaisuuteen Verkkokehityksen opintokokonaisuus ja useaan opintojaksoon (04)."
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "markup": "This instance is linked to teacher Elias Nieminen, the Web Development Study Module and multiple course units (04)."
+      }
+    ]
+  }
+}

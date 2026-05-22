@@ -1,0 +1,91 @@
+{
+  "masterCreatedAt": "2024-01-15T08:00:00Z",
+  "masterModifiedAt": "2024-06-01T10:00:00Z",
+  "identifier": "hed://09999.opin.fi/CourseUnit/CU-001-05",
+  "externalIdentifier": "CU-EXT-05",
+  "educationalInstitutionCode": "urn:code:oppilaitosnumero:09999",
+  "name": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "text": "Ohjelmistotestaus 05"
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "text": "Software Testing 05"
+      }
+    ]
+  },
+  "state": "urn:code:curriculum-state:active",
+  "creditRange": {
+    "min": 3.0,
+    "max": 3.0
+  },
+  "studyFields": [
+    {
+      "value": "urn:code:okmohjauksenala:5"
+    }
+  ],
+  "languagesOfLearning": [
+    {
+      "value": "urn:code:kieli:FI"
+    }
+  ],
+  "keywords": [],
+  "contactDetails": [
+    {
+      "role": "urn:code:person-role:responsible-teacher",
+      "contactName": {
+        "lastName": "Makela",
+        "firstNames": [
+          "Emma"
+        ]
+      },
+      "externalIdentifier": "person-pool-05"
+    },
+    {
+      "role": "urn:code:person-role:responsible-teacher",
+      "contactName": {
+        "lastName": "Hamalainen",
+        "firstNames": [
+          "Leo"
+        ]
+      },
+      "externalIdentifier": "person-pool-06"
+    }
+  ],
+  "validityPeriod": {
+    "start": "2024-01-01T00:00:00Z"
+  },
+  "completionOptions": [
+    {
+      "masterCreatedAt": "2024-01-15T08:00:00Z",
+      "masterModifiedAt": "2024-06-01T10:00:00Z",
+      "identifier": "hed://09999.opin.fi/CompletionOption/CO-001-05",
+      "externalIdentifier": "CO-EXT-05",
+      "assessmentItemContextDefinitions": [
+        {
+          "assessmentItemIdentifier": "hed://09999.opin.fi/AssessmentItem/AI-001-05",
+          "mandatory": true
+        },
+        {
+          "assessmentItemIdentifier": "hed://09999.opin.fi/AssessmentItem/AI-001-06",
+          "mandatory": false
+        }
+      ],
+      "evaluationCriteria": {
+        "translations": [
+          {
+            "language": "urn:code:kieli:FI",
+            "text": "Aktiivinen osallistuminen ja toteutus 05."
+          },
+          {
+            "language": "urn:code:kieli:EN",
+            "text": "Active participation and deliverable 05."
+          }
+        ]
+      }
+    }
+  ],
+  "code": "CU-TOPIC-05-05"
+}

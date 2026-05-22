@@ -1,0 +1,95 @@
+{
+  "masterCreatedAt": "2024-01-15T08:00:00Z",
+  "masterModifiedAt": "2024-06-01T10:00:00Z",
+  "identifier": "hed://09999.opin.fi/FormalStudyOptionInstance/FSOI-001-07",
+  "externalIdentifier": "FSOI-EXT-07",
+  "educationalInstitutionCode": "urn:code:oppilaitosnumero:09999",
+  "name": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "text": "Tietorakenteiden avoin tarjonta, kevat 2024 (07)"
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "text": "Open Data Structures Offering, spring 2024 (07)"
+      }
+    ]
+  },
+  "state": "urn:code:study-option-state:active",
+  "creditRange": {
+    "min": 3.0,
+    "max": 3.0
+  },
+  "studyFields": [
+    {
+      "value": "urn:code:okmohjauksenala:4"
+    }
+  ],
+  "themes": [],
+  "contactDetails": [
+    {
+      "role": "urn:code:person-role:responsible-teacher",
+      "contactName": {
+        "lastName": "Laine",
+        "firstNames": [
+          "Olivia"
+        ]
+      },
+      "externalIdentifier": "person-pool-07"
+    },
+    {
+      "role": "urn:code:person-role:responsible-teacher",
+      "contactName": {
+        "lastName": "Heikkinen",
+        "firstNames": [
+          "Noah"
+        ]
+      },
+      "externalIdentifier": "person-pool-08"
+    }
+  ],
+  "salesInformations": [],
+  "validityPeriod": {
+    "start": "2024-01-01T00:00:00Z",
+    "endExclusive": "2024-01-28T00:00:00Z"
+  },
+  "studyOptionIdentifier": "hed://09999.opin.fi/FormalStudyOption/FSO-001-07",
+  "studyStructure": {
+    "studyModuleIdentifiers": [
+      "hed://09999.opin.fi/StudyModule/SM-001-07",
+      "hed://09999.opin.fi/StudyModule/SM-001-08"
+    ],
+    "courseUnitWithCompletionOptions": [
+      {
+        "courseUnitIdentifier": "hed://09999.opin.fi/CourseUnit/CU-001-07",
+        "completionOptionIdentifiers": [
+          "hed://09999.opin.fi/CompletionOption/CO-001-07"
+        ]
+      },
+      {
+        "courseUnitIdentifier": "hed://09999.opin.fi/CourseUnit/CU-001-08",
+        "completionOptionIdentifiers": [
+          "hed://09999.opin.fi/CompletionOption/CO-001-08"
+        ]
+      }
+    ],
+    "courseUnitRealizationIdentifiers": [
+      "hed://09999.opin.fi/CourseUnitRealization/CUR-001-07",
+      "hed://09999.opin.fi/CourseUnitRealization/CUR-001-08"
+    ]
+  },
+  "code": "FSOI-TOPIC-02-07",
+  "description": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "markup": "Tama instanssi liittyy opettajaan Olivia Laine, opintokokonaisuuteen Tietorakenteiden opintokokonaisuus ja useaan opintojaksoon (07)."
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "markup": "This instance is linked to teacher Olivia Laine, the Data Structures Study Module and multiple course units (07)."
+      }
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "masterCreatedAt": "2024-01-15T08:00:00Z",
+  "masterModifiedAt": "2024-06-01T10:00:00Z",
+  "identifier": "hed://09999.opin.fi/InformalStudyOption/ISO-001-17",
+  "externalIdentifier": "ISO-EXT-17",
+  "educationalInstitutionCode": "urn:code:oppilaitosnumero:09999",
+  "name": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "text": "Avoin oppimateriaali: Tietorakenteet 17"
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "text": "Open Learning Material: Data Structures 17"
+      }
+    ]
+  },
+  "state": "urn:code:study-option-state:active",
+  "description": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "markup": "Vapaasti saatavilla oleva oppimateriaali tietorakenteetsta (17)."
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "markup": "Freely available learning material on data structures (17)."
+      }
+    ]
+  },
+  "ingress": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "text": "Tietorakenteet verkossa (17)."
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "text": "Data Structures online (17)."
+      }
+    ]
+  },
+  "studyFields": [
+    {
+      "value": "urn:code:okmohjauksenala:4"
+    }
+  ],
+  "themes": [],
+  "contactDetails": [
+    {
+      "role": "urn:code:person-role:responsible-teacher",
+      "contactName": {
+        "lastName": "Salo",
+        "firstNames": [
+          "Mila"
+        ]
+      },
+      "externalIdentifier": "person-pool-17"
+    }
+  ],
+  "url": "https://www.esimerkki.fi/topic-02"
+}

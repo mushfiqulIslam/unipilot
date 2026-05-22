@@ -1,0 +1,69 @@
+{
+  "masterCreatedAt": "2024-01-15T08:00:00Z",
+  "masterModifiedAt": "2024-06-01T10:00:00Z",
+  "identifier": "hed://09999.opin.fi/CompletedCredit/CC-001-11",
+  "organizationLearnerIdentifier": "hed://09999.opin.fi/OrganizationLearner/OL-001-11",
+  "awardingBodyEducationalInstitutionCode": "urn:code:oppilaitosnumero:09999",
+  "completedCreditTypeCategory": "urn:code:completed-credit-category:2",
+  "completedStudyCredit": {
+    "value": 5,
+    "unit": "urn:hed:scope-unit:credit"
+  },
+  "completionDate": "2024-05-11T00:00:00Z",
+  "evaluation": {
+    "scale": "urn:code:arvosana-asteikko:0-5",
+    "value": "1"
+  },
+  "hash": {
+    "algorithm": "SHA-256",
+    "canonicalization": "JCS (RFC 8785)",
+    "value": "000000000000000000000000000000000000000000000000000000000000000b"
+  },
+  "name": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "text": "Ohjelmoinnin perusteet 11"
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "text": "Introduction to Programming 11"
+      }
+    ]
+  },
+  "languageOfLearning": {
+    "value": "urn:code:kieli:FI"
+  },
+  "educationIdentifier": "hed://09999.opin.fi/CourseUnit/CU-001-11",
+  "educationExternalIdentifiers": [
+    {
+      "type": "externalId",
+      "value": "CU-EXT-11"
+    },
+    {
+      "type": "externalId",
+      "value": "CU-EXT-12"
+    }
+  ],
+  "studyRights": [
+    "hed://09999.opin.fi/StudyRight/SR-001-11"
+  ],
+  "educationFieldShares": [
+    {
+      "fieldCodeType": {
+        "fieldOfStudyCode": "urn:code:okmohjauksenala:4"
+      },
+      "share": 1.0
+    }
+  ],
+  "accreditationOfPriorLearningSource": [],
+  "assessmentMethods": [],
+  "completedCreditContextTypes": [],
+  "hasPart": [],
+  "learnerExternalIdentifiers": [],
+  "learningOutcomes": [],
+  "providedBy": [],
+  "provenBy": [],
+  "qualifications": [],
+  "skills": []
+}

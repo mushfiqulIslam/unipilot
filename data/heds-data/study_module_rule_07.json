@@ -1,0 +1,38 @@
+{
+  "masterCreatedAt": "2024-01-15T08:00:00Z",
+  "masterModifiedAt": "2024-06-01T10:00:00Z",
+  "identifier": "hed://09999.opin.fi/StudyModuleRule/SMR-001-07",
+  "externalIdentifier": "SMR-EXT-07",
+  "educationalInstitutionCode": "urn:code:oppilaitosnumero:09999",
+  "studyModuleIdentifier": "hed://09999.opin.fi/StudyModule/SM-001-07",
+  "optionality": "urn:code:study-optionality:mandatory",
+  "orderNumber": 7,
+  "state": "urn:code:curriculum-state:active",
+  "name": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "text": "Pakolliset opintojaksot 07"
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "text": "Mandatory course units 07"
+      }
+    ]
+  },
+  "studyModuleUnits": [
+    {
+      "masterCreatedAt": "2024-01-15T08:00:00Z",
+      "masterModifiedAt": "2024-06-01T10:00:00Z",
+      "courseUnitIdentifier": "hed://09999.opin.fi/CourseUnit/CU-001-07",
+      "orderNumber": 1
+    },
+    {
+      "masterCreatedAt": "2024-01-15T08:00:00Z",
+      "masterModifiedAt": "2024-06-01T10:00:00Z",
+      "courseUnitIdentifier": "hed://09999.opin.fi/CourseUnit/CU-001-08",
+      "orderNumber": 2
+    }
+  ],
+  "studyModuleInclusivities": []
+}

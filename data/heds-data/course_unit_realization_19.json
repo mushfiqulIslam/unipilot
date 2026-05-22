@@ -1,0 +1,63 @@
+{
+  "masterCreatedAt": "2024-01-15T08:00:00Z",
+  "masterModifiedAt": "2024-06-01T10:00:00Z",
+  "identifier": "hed://09999.opin.fi/CourseUnitRealization/CUR-001-19",
+  "externalIdentifier": "CUR-EXT-19",
+  "educationalInstitutionCode": "urn:code:oppilaitosnumero:09999",
+  "name": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "text": "Verkkokehitys, kevat 2024 (19)"
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "text": "Web Development, spring 2024 (19)"
+      }
+    ]
+  },
+  "state": "urn:code:curriculum-state:active",
+  "assessmentItemIdentifiers": [
+    "hed://09999.opin.fi/AssessmentItem/AI-001-19",
+    "hed://09999.opin.fi/AssessmentItem/AI-001-20"
+  ],
+  "classifications": [],
+  "contactDetails": [
+    {
+      "role": "urn:code:person-role:responsible-teacher",
+      "contactName": {
+        "lastName": "Salmi",
+        "firstNames": [
+          "Saara"
+        ]
+      },
+      "externalIdentifier": "person-pool-19"
+    },
+    {
+      "role": "urn:code:person-role:responsible-teacher",
+      "contactName": {
+        "lastName": "Pitkanen",
+        "firstNames": [
+          "Antti"
+        ]
+      },
+      "externalIdentifier": "person-pool-20"
+    }
+  ],
+  "continuousEnrolment": false,
+  "teachingLanguages": [
+    {
+      "value": "urn:code:kieli:FI"
+    }
+  ],
+  "locations": [],
+  "validityPeriod": {
+    "start": "2024-01-13T00:00:00Z",
+    "endExclusive": "2024-01-28T00:00:00Z"
+  },
+  "enrolmentPeriod": {
+    "start": "2023-01-01T00:00:00Z",
+    "endExclusive": "2024-01-10T00:00:00Z"
+  },
+  "code": "CUR-TOPIC-04-19"
+}

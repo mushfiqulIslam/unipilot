@@ -1,0 +1,66 @@
+{
+  "masterCreatedAt": "2024-01-15T08:00:00Z",
+  "masterModifiedAt": "2024-06-01T10:00:00Z",
+  "identifier": "hed://09999.opin.fi/CourseUnitRealization/CUR-001-10",
+  "externalIdentifier": "CUR-EXT-10",
+  "educationalInstitutionCode": "urn:code:oppilaitosnumero:09999",
+  "name": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "text": "Ohjelmistotestaus, kevat 2024 (10)"
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "text": "Software Testing, spring 2024 (10)"
+      }
+    ]
+  },
+  "state": "urn:code:curriculum-state:active",
+  "assessmentItemIdentifiers": [
+    "hed://09999.opin.fi/AssessmentItem/AI-001-10",
+    "hed://09999.opin.fi/AssessmentItem/AI-001-11"
+  ],
+  "classifications": [],
+  "contactDetails": [
+    {
+      "role": "urn:code:person-role:responsible-teacher",
+      "contactName": {
+        "lastName": "Lehtinen",
+        "firstNames": [
+          "Lauri"
+        ]
+      },
+      "externalIdentifier": "person-pool-10"
+    },
+    {
+      "role": "urn:code:person-role:responsible-teacher",
+      "contactName": {
+        "lastName": "Aaltonen",
+        "firstNames": [
+          "Iida"
+        ]
+      },
+      "externalIdentifier": "person-pool-11"
+    }
+  ],
+  "continuousEnrolment": true,
+  "teachingLanguages": [
+    {
+      "value": "urn:code:kieli:FI"
+    },
+    {
+      "value": "urn:code:kieli:EN"
+    }
+  ],
+  "locations": [],
+  "validityPeriod": {
+    "start": "2024-04-13T00:00:00Z",
+    "endExclusive": "2024-04-28T00:00:00Z"
+  },
+  "enrolmentPeriod": {
+    "start": "2023-04-01T00:00:00Z",
+    "endExclusive": "2024-04-10T00:00:00Z"
+  },
+  "code": "CUR-TOPIC-05-10"
+}

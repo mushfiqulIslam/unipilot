@@ -1,0 +1,30 @@
+{
+  "masterCreatedAt": "2024-01-15T08:00:00Z",
+  "masterModifiedAt": "2024-06-01T10:00:00Z",
+  "identifier": "hed://09999.opin.fi/DegreeProgramme/DP-001-09",
+  "name": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "text": "Tietojenkasittelytieteen kandidaattiohjelma 09"
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "text": "Bachelor's Programme in Computer Science 09"
+      }
+    ]
+  },
+  "educationalInstitutionCode": "urn:code:oppilaitosnumero:09999",
+  "credit": {
+    "value": 210,
+    "unit": "urn:hed:scope-unit:credit"
+  },
+  "educationCode": "urn:code:koulutusluokitus2016:611101",
+  "educationClassificationCodes": [],
+  "qualificationTitle": [],
+  "specialisations": [
+    "hed://09999.opin.fi/Specialisation/SP-001-09",
+    "hed://09999.opin.fi/Specialisation/SP-001-10"
+  ],
+  "learnerSpecific": false
+}

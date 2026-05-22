@@ -1,0 +1,66 @@
+{
+  "masterCreatedAt": "2024-01-15T08:00:00Z",
+  "masterModifiedAt": "2024-06-01T10:00:00Z",
+  "identifier": "hed://09999.opin.fi/CourseUnitRealization/CUR-001-06",
+  "externalIdentifier": "CUR-EXT-06",
+  "educationalInstitutionCode": "urn:code:oppilaitosnumero:09999",
+  "name": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "text": "Ohjelmoinnin perusteet, kevat 2024 (06)"
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "text": "Introduction to Programming, spring 2024 (06)"
+      }
+    ]
+  },
+  "state": "urn:code:curriculum-state:active",
+  "assessmentItemIdentifiers": [
+    "hed://09999.opin.fi/AssessmentItem/AI-001-06",
+    "hed://09999.opin.fi/AssessmentItem/AI-001-07"
+  ],
+  "classifications": [],
+  "contactDetails": [
+    {
+      "role": "urn:code:person-role:responsible-teacher",
+      "contactName": {
+        "lastName": "Hamalainen",
+        "firstNames": [
+          "Leo"
+        ]
+      },
+      "externalIdentifier": "person-pool-06"
+    },
+    {
+      "role": "urn:code:person-role:responsible-teacher",
+      "contactName": {
+        "lastName": "Laine",
+        "firstNames": [
+          "Olivia"
+        ]
+      },
+      "externalIdentifier": "person-pool-07"
+    }
+  ],
+  "continuousEnrolment": true,
+  "teachingLanguages": [
+    {
+      "value": "urn:code:kieli:FI"
+    },
+    {
+      "value": "urn:code:kieli:EN"
+    }
+  ],
+  "locations": [],
+  "validityPeriod": {
+    "start": "2024-06-13T00:00:00Z",
+    "endExclusive": "2024-06-28T00:00:00Z"
+  },
+  "enrolmentPeriod": {
+    "start": "2023-06-01T00:00:00Z",
+    "endExclusive": "2024-06-10T00:00:00Z"
+  },
+  "code": "CUR-TOPIC-01-06"
+}

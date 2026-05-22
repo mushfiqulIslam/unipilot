@@ -1,0 +1,32 @@
+{
+  "masterCreatedAt": "2024-01-15T08:00:00Z",
+  "masterModifiedAt": "2024-06-01T10:00:00Z",
+  "identifier": "hed://09999.opin.fi/Specialisation/SP-001-16",
+  "name": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "text": "Tietojenkasittelytieteen suuntautuminen 16"
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "text": "Computer Science Specialisation 16"
+      }
+    ]
+  },
+  "description": {
+    "translations": [
+      {
+        "language": "urn:code:kieli:FI",
+        "markup": "Suuntautuminen 16 syventaa osaamista ohjelmistoekosysteemissa."
+      },
+      {
+        "language": "urn:code:kieli:EN",
+        "markup": "Specialisation 16 deepens expertise in the software ecosystem."
+      }
+    ]
+  },
+  "educationClassificationCodes": [],
+  "qualificationTitle": [],
+  "learnerSpecific": true
+}

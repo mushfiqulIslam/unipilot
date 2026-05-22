@@ -1,0 +1,17 @@
+{
+  "masterCreatedAt": "2024-01-15T08:00:00Z",
+  "masterModifiedAt": "2024-06-01T10:00:00Z",
+  "identifier": "hed://09999.opin.fi/SemesterEnrolment/SE-001-03",
+  "organizationLearnerIdentifier": "hed://09999.opin.fi/OrganizationLearner/OL-001-03",
+  "organization": "urn:code:oppilaitosnumero:09999",
+  "studyRightIdentifier": "hed://09999.opin.fi/StudyRight/SR-001-03",
+  "status": "urn:code:semester-enrolment-status:1",
+  "enrolmentDate": "2024-01-03T00:00:00Z",
+  "enrolmentPeriod": {
+    "start": "2024-01-01T00:00:00Z",
+    "endExclusive": "2024-07-31T21:00:00Z"
+  },
+  "studentUnionMember": true,
+  "healthcareFeePaid": false,
+  "academicYearFee": []
+}

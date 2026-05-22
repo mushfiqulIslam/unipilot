@@ -167,6 +167,28 @@ describe('studyPlan Route', () => {
     expect(body.topics.map((topic: { topic: string }) => topic.topic)).toContain('Input Validation');
   });
 
+  it('uses course-specific fallback topics when teacher description is generic', async () => {
+    mockGetAllCourseUnits.mockResolvedValue([
+      {
+        identifier: 'cu-ds',
+        name: { translations: [{ language: 'urn:code:kieli:EN', text: 'Data Structures 02' }] },
+      },
+    ]);
+    mockAskBedrock.mockRejectedValue(new Error('Bedrock unavailable'));
+
+    const result = await studyPlanRoute(makeEvent({
+      courseUnitId: 'cu-ds',
+      teacherDescription: 'Complete the assignment and explain your solution.',
+    }));
+
+    expect(result.statusCode).toBe(200);
+    const body = JSON.parse(result.body!);
+    const topicNames = body.topics.map((topic: { topic: string }) => topic.topic);
+    expect(topicNames).toContain('Stacks and Queues');
+    expect(topicNames).toContain('Trees and Graphs');
+    expect(topicNames).not.toContain('Assignment Requirements');
+  });
+
   it('filters completed courses from known topics context', async () => {
     mockGetCompletedCredits.mockResolvedValue([
       { educationIdentifier: 'cu-001', completedStudyCredit: { value: 5 } },

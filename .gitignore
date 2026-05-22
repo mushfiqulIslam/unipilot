@@ -241,6 +241,16 @@ pnpm-debug.log*
 yarn.lock
 pnpm-lock.yaml
 
+# Playwright MCP
+.playwright-mcp/
+
+# Coverage
+backend/coverage/
+frontend/coverage/
+
+# TypeScript build info
+*.tsbuildinfo
+
 # OS
 .DS_Store
 Thumbs.db

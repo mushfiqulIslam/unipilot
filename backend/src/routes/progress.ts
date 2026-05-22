@@ -5,12 +5,17 @@ import { getCompletedCredits, getStudyRight, getDegreeProgramme } from '../lib/h
 import { calculateRisk } from '../lib/riskScore';
 import { json, safeError } from '../lib/response';
 
+function studentIdFromPath(rawPath: string): string {
+  return decodeURIComponent(rawPath.replace(/^\/api\/progress\/?/, ''))
+    .replace(/^hed:\/(?!\/)/, 'hed://');
+}
+
 export const progressRoute = async (
   event: APIGatewayProxyEventV2
 ): Promise<APIGatewayProxyResultV2> => {
   try {
-    const studentId = event.rawPath.split('/').pop()
-      ?? 'hed://09999.opin.fi/OrganizationLearner/OL-001-01';
+    const studentId = studentIdFromPath(event.rawPath)
+      || 'hed://09999.opin.fi/OrganizationLearner/OL-001-01';
 
     const [completedCredits, studyRight] = await Promise.all([
       getCompletedCredits(studentId),

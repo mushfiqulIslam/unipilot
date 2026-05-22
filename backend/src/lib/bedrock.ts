@@ -3,9 +3,11 @@ import {
   InvokeModelCommand,
 } from '@aws-sdk/client-bedrock-runtime';
 
-const client = new BedrockRuntimeClient({ region: 'us-east-1' });
+const BEDROCK_REGION = process.env.BEDROCK_REGION ?? 'eu-central-1';
+const MODEL_ID =
+  process.env.BEDROCK_MODEL_ID ?? 'anthropic.claude-3-haiku-20240307-v1:0';
 
-const MODEL_ID = 'us.anthropic.claude-3-5-haiku-20241022-v1:0';
+const client = new BedrockRuntimeClient({ region: BEDROCK_REGION });
 
 export interface Message {
   role: 'user' | 'assistant';

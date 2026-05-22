@@ -58,7 +58,7 @@ describe('studyPlan Route', () => {
     mockGetAllAssessmentItems.mockResolvedValue([
       {
         identifier: 'ai-001',
-        type: 'urn:code:assessment-item-type:3',
+        assessmentItemType: 'urn:code:assessment-item-type:3',
         credit: { value: 3 },
         primaryCourseUnitIdentifier: 'cu-001',
       },
@@ -138,15 +138,33 @@ describe('studyPlan Route', () => {
     expect(body.courseName).toBe('Unknown Course');
   });
 
-  it('returns 500 when Bedrock throws', async () => {
+  it('falls back to generated topics when Bedrock throws', async () => {
     mockAskBedrock.mockRejectedValue(new Error('Bedrock unavailable'));
 
     const result = await studyPlanRoute(makeEvent({
       courseUnitId: 'cu-001',
-      teacherDescription: 'Test description',
+      teacherDescription: 'Implement a binary search tree with insert and search operations.',
     }));
 
-    expect(result.statusCode).toBe(500);
+    expect(result.statusCode).toBe(200);
+    const body = JSON.parse(result.body!);
+    expect(body.topics.length).toBeGreaterThanOrEqual(4);
+    expect(body.topics.map((topic: { topic: string }) => topic.topic)).toContain('Binary Search Trees');
+    expect(body.topics.map((topic: { topic: string }) => topic.topic)).toContain('Search Operations');
+  });
+
+  it('falls back to generated topics when Bedrock returns unparseable text', async () => {
+    mockAskBedrock.mockResolvedValue('Here is what the student should study.');
+
+    const result = await studyPlanRoute(makeEvent({
+      courseUnitId: 'cu-001',
+      teacherDescription: 'Review testing, validation, and edge case handling.',
+    }));
+
+    expect(result.statusCode).toBe(200);
+    const body = JSON.parse(result.body!);
+    expect(body.topics.map((topic: { topic: string }) => topic.topic)).toContain('Test Design');
+    expect(body.topics.map((topic: { topic: string }) => topic.topic)).toContain('Input Validation');
   });
 
   it('filters completed courses from known topics context', async () => {

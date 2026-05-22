@@ -146,7 +146,7 @@ describe('readiness Route', () => {
     expect(result.statusCode).toBe(200);
   });
 
-  it('returns 500 when Bedrock throws', async () => {
+  it('returns fallback reply when Bedrock throws', async () => {
     mockChatBedrock.mockRejectedValue(new Error('Bedrock error'));
 
     const result = await readinessRoute(makeEvent({
@@ -154,6 +154,31 @@ describe('readiness Route', () => {
       message: 'Ready to start',
     }));
 
-    expect(result.statusCode).toBe(500);
+    expect(result.statusCode).toBe(200);
+    const body = JSON.parse(result.body!);
+    expect(body.reply).toContain('Recursion');
+    expect(body.isComplete).toBe(false);
+    expect(body.evaluation).toBeNull();
+    expect(body.updatedHistory).toHaveLength(2);
+  });
+
+  it('returns fallback evaluation after enough turns when Bedrock throws', async () => {
+    mockChatBedrock.mockRejectedValue(new Error('Bedrock error'));
+
+    const result = await readinessRoute(makeEvent({
+      ...BASE_BODY,
+      message: 'I know recursion has a base case',
+      conversationHistory: [
+        { role: 'user', content: 'I know trees have nodes' },
+        { role: 'assistant', content: 'What connects those nodes?' },
+        { role: 'user', content: 'Edges connect them' },
+      ],
+    }));
+
+    expect(result.statusCode).toBe(200);
+    const body = JSON.parse(result.body!);
+    expect(body.isComplete).toBe(true);
+    expect(body.evaluation.readinessLevel).toBe('PARTIAL');
+    expect(body.evaluation.topicsToReview).toEqual(['Recursion', 'Binary Trees']);
   });
 });

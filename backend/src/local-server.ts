@@ -101,9 +101,9 @@ server.listen(PORT, () => {
   console.log('  POST /api/at-risk');
   console.log('  GET  /api/courses');
   console.log('  GET  /api/progress/:studentId');
-  console.log('  POST /api/study-plan        ← needs AWS creds for Bedrock');
-  console.log('  POST /api/readiness/check   ← needs AWS creds for Bedrock');
-  console.log('  POST /api/sidebar/chat      ← needs AWS creds for Bedrock');
+  console.log('  POST /api/study-plan        ← uses Bedrock when AWS creds are available');
+  console.log('  POST /api/readiness/check   ← uses Bedrock when AWS creds are available');
+  console.log('  POST /api/sidebar/chat      ← uses Bedrock when AWS creds are available');
   console.log('');
   console.log('  Press Ctrl+C to stop');
   console.log('');

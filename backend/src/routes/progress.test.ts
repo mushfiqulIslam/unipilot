@@ -27,6 +27,8 @@ function makeEvent(studentId: string) {
   } as any;
 }
 
+const HEDS_STUDENT_ID = 'hed://09999.opin.fi/OrganizationLearner/OL-001-01';
+
 describe('progress Route', () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -50,6 +52,45 @@ describe('progress Route', () => {
     expect(body.streakDays).toBe(5);
     expect(body.earnedCredits).toBe(0);
     expect(body.totalCredits).toBe(180);
+  });
+
+  it('passes full decoded HEDS learner id to loaders and DynamoDB', async () => {
+    mockGetCompletedCredits.mockResolvedValue([
+      {
+        completedStudyCredit: { value: 5 },
+        completionDate: '2024-05-01',
+        name: { translations: [{ language: 'urn:code:kieli:EN', text: 'Intro Programming' }] },
+        evaluation: { value: '5' },
+      },
+    ]);
+    mockGetStudyRight.mockResolvedValue({
+      studyRightValidityPeriod: { start: '2023-08-01' },
+      programmeLinks: [{ degreeProgrammeIdentifier: 'dp-1', status: 'active' }],
+    });
+    mockGetDegreeProgramme.mockResolvedValue({
+      credit: { value: 180, unit: 'ECTS' },
+      name: { translations: [] },
+    });
+    mockDdbSend.mockResolvedValue({ Item: { streakDays: 2 } });
+
+    const result = await progressRoute(makeEvent(encodeURIComponent(HEDS_STUDENT_ID)));
+
+    expect(result.statusCode).toBe(200);
+    expect(mockGetCompletedCredits).toHaveBeenCalledWith(HEDS_STUDENT_ID);
+    expect(mockGetStudyRight).toHaveBeenCalledWith(HEDS_STUDENT_ID);
+    const body = JSON.parse(result.body!);
+    expect(body.earnedCredits).toBe(5);
+  });
+
+  it('repairs API Gateway normalized HEDS learner id in path', async () => {
+    mockGetCompletedCredits.mockResolvedValue([]);
+    mockGetStudyRight.mockResolvedValue(null);
+    mockDdbSend.mockResolvedValue({ Item: undefined });
+
+    await progressRoute(makeEvent('hed:/09999.opin.fi/OrganizationLearner/OL-001-01'));
+
+    expect(mockGetCompletedCredits).toHaveBeenCalledWith(HEDS_STUDENT_ID);
+    expect(mockGetStudyRight).toHaveBeenCalledWith(HEDS_STUDENT_ID);
   });
 
   it('returns 0 streak when no DynamoDB record', async () => {

@@ -8,6 +8,41 @@ const json = (statusCode: number, body: unknown): APIGatewayProxyResultV2 => ({
   body: JSON.stringify(body),
 });
 
+function fallbackReadinessReply(
+  topics: string[],
+  history: Message[],
+): {
+  reply: string;
+  isComplete: boolean;
+  evaluation: {
+    readinessLevel: 'STRONG' | 'PARTIAL' | 'WEAK';
+    topicsToReview: string[];
+    message: string;
+  } | null;
+} {
+  const userTurns = history.filter(message => message.role === 'user').length;
+  const focusTopic = topics[(userTurns - 1) % Math.max(topics.length, 1)] ?? 'the main topic';
+
+  if (userTurns >= 3) {
+    const topicsToReview = topics.slice(0, 2);
+    return {
+      reply: `Good work. Before starting, briefly review ${topicsToReview.join(' and ') || 'the core topics'} and write down the first step you would take.`,
+      isComplete: true,
+      evaluation: {
+        readinessLevel: 'PARTIAL',
+        topicsToReview,
+        message: 'Review the listed topics briefly, then start with the part you can explain most clearly.',
+      },
+    };
+  }
+
+  return {
+    reply: `Let's check ${focusTopic}. In your own words, what is the first thing you would look for when this appears in the assignment?`,
+    isComplete: false,
+    evaluation: null,
+  };
+}
+
 export const readinessRoute = async (
   event: APIGatewayProxyEventV2,
 ): Promise<APIGatewayProxyResultV2> => {
@@ -35,7 +70,19 @@ export const readinessRoute = async (
     // Append the student's new message to the history
     const history: Message[] = [...conversationHistory, { role: 'user', content: message }];
 
-    const reply = await chatBedrock(systemPrompt, history);
+    let reply: string;
+    try {
+      reply = await chatBedrock(systemPrompt, history);
+    } catch (err) {
+      console.warn('readiness AI unavailable, using fallback:', err);
+      const fallback = fallbackReadinessReply(topics, history);
+      return json(200, {
+        reply: fallback.reply,
+        isComplete: fallback.isComplete,
+        evaluation: fallback.evaluation,
+        updatedHistory: [...history, { role: 'assistant', content: fallback.reply }],
+      });
+    }
 
     // Detect if Bedrock signalled evaluation is complete via EVAL: marker
     const evalMatch = reply.match(/EVAL:(\{[^}]+\}(?:.*?\})*)/s);

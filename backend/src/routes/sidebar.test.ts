@@ -129,7 +129,7 @@ describe('sidebar Route', () => {
     expect(result.statusCode).toBe(200);
   });
 
-  it('returns 500 when Bedrock throws', async () => {
+  it('returns fallback reply when Bedrock throws', async () => {
     mockChatBedrock.mockRejectedValue(new Error('Bedrock unavailable'));
 
     const result = await sidebarRoute(makeEvent({
@@ -137,7 +137,25 @@ describe('sidebar Route', () => {
       message: 'What is Big-O notation?',
     }));
 
-    expect(result.statusCode).toBe(500);
+    expect(result.statusCode).toBe(200);
+    const body = JSON.parse(result.body!);
+    expect(body.reply).toContain('Big-O Notation');
+    expect(body.flaggedTopic).toBeNull();
+    expect(body.updatedHistory).toHaveLength(2);
+  });
+
+  it('flags matched fallback topic when student seems stuck and Bedrock throws', async () => {
+    mockChatBedrock.mockRejectedValue(new Error('Bedrock unavailable'));
+
+    const result = await sidebarRoute(makeEvent({
+      ...BASE_BODY,
+      message: 'I do not understand recursion',
+    }));
+
+    expect(result.statusCode).toBe(200);
+    const body = JSON.parse(result.body!);
+    expect(body.reply).toContain('Recursion');
+    expect(body.flaggedTopic).toBe('Recursion');
   });
 
   it('passes correct system prompt context to Bedrock', async () => {

@@ -85,7 +85,7 @@ export const readinessRoute = async (
     }
 
     // Detect if Bedrock signalled evaluation is complete via EVAL: marker
-    const evalMatch = reply.match(/EVAL:(\{[^}]+\}(?:.*?\})*)/s);
+    const evalMatch = reply.match(/EVAL:\s*(\{[\s\S]*?\})\s*$/m);
     let evaluation: {
       readinessLevel: 'STRONG' | 'PARTIAL' | 'WEAK';
       topicsToReview: string[];
@@ -100,7 +100,7 @@ export const readinessRoute = async (
         evaluation = null;
       }
       // Strip the EVAL JSON from the reply the student sees
-      cleanReply = reply.replace(/EVAL:\{[\s\S]*$/, '').trim();
+      cleanReply = reply.replace(/\s*EVAL:\s*\{[\s\S]*$/, '').trim();
     }
 
     return json(200, {

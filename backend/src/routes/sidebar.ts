@@ -155,7 +155,7 @@ function fallbackSidebarReply(
   history: Message[],
 ): { reply: string; flaggedTopic: string | null } {
   const lowerMessage = message.toLowerCase();
-  const matchedTopic = topicFromMessage(topics, lowerMessage) ?? topics[0] ?? 'this topic';
+  const matchedTopic = topicFromMessage(topics, lowerMessage);
   const concept = CONCEPT_HINTS.find(({ topic }) => topic === matchedTopic);
   const seemsStuck = /\b(stuck|confused|don'?t (?:know|now|understand)|do not (?:know|understand)|help|explain|what is|what are)\b/i.test(message);
   const userTurns = history.filter(entry => entry.role === 'user').length;
@@ -168,10 +168,18 @@ function fallbackSidebarReply(
     };
   }
 
-  if (seemsStuck) {
+  if (matchedTopic && seemsStuck) {
     return {
       reply: `Let's make ${matchedTopic} smaller. What is one example, input, or rule you already know about it?`,
-      flaggedTopic: matchedTopic !== 'this topic' ? matchedTopic : null,
+      flaggedTopic: matchedTopic,
+    };
+  }
+
+  if (!matchedTopic) {
+    const fallbackTopic = topics[0] ?? null;
+    return {
+      reply: `I'd love to chat about that! What's on your mind or what would you like help with for your studies?`,
+      flaggedTopic: null,
     };
   }
 

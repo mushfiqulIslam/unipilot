@@ -174,7 +174,7 @@ describe('sidebar Route', () => {
     expect(result.statusCode).toBe(200);
     const body = JSON.parse(result.body!);
     expect(body.reply).toContain('Arrays');
-    expect(body.reply).toContain('numbered slots');
+    expect(body.reply).toContain('numbered lockers');
     expect(body.reply).not.toContain('Assignment Requirements');
     expect(body.flaggedTopic).toBe('Arrays');
   });

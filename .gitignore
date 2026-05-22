@@ -251,6 +251,12 @@ frontend/coverage/
 # TypeScript build info
 *.tsbuildinfo
 
+# IDE
+.idea/
+
+# CloudFormation packaged
+cloudformation/packaged.yaml
+
 # OS
 .DS_Store
 Thumbs.db

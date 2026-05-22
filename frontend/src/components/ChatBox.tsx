@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 export interface ChatMessage {
   role: 'user' | 'assistant';
@@ -14,6 +14,13 @@ interface ChatBoxProps {
 
 export function ChatBox({ messages, onSend, loading, placeholder = 'Type your message...' }: ChatBoxProps) {
   const [input, setInput] = useState('');
+  const bottomRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (typeof bottomRef.current?.scrollIntoView === 'function') {
+      bottomRef.current.scrollIntoView({ block: 'end' });
+    }
+  }, [messages, loading]);
 
   const send = () => {
     if (!input.trim() || loading) return;
@@ -55,6 +62,7 @@ export function ChatBox({ messages, onSend, loading, placeholder = 'Type your me
             UniPilot is thinking...
           </div>
         )}
+        <div ref={bottomRef} />
       </div>
       <div style={{ display: 'flex', gap: 8, padding: 12, borderTop: '1px solid #e2e8f0' }}>
         <input

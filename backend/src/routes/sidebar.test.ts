@@ -158,6 +158,44 @@ describe('sidebar Route', () => {
     expect(body.flaggedTopic).toBe('Recursion');
   });
 
+  it('answers fallback questions about programming concepts outside the study topics', async () => {
+    mockChatBedrock.mockRejectedValue(new Error('Bedrock unavailable'));
+
+    const result = await sidebarRoute(makeEvent({
+      courseName: 'Introduction to Programming',
+      topics: ['Assignment Requirements', 'Core Course Concepts'],
+      message: 'but explain me array in simpler way',
+      conversationHistory: [
+        { role: 'assistant', content: 'What would you like to explore first?' },
+        { role: 'user', content: 'array' },
+      ],
+    }));
+
+    expect(result.statusCode).toBe(200);
+    const body = JSON.parse(result.body!);
+    expect(body.reply).toContain('Arrays');
+    expect(body.reply).toContain('numbered slots');
+    expect(body.reply).not.toContain('Assignment Requirements');
+    expect(body.flaggedTopic).toBe('Arrays');
+  });
+
+  it('keeps fallback follow-up connected to the detected concept', async () => {
+    mockChatBedrock.mockRejectedValue(new Error('Bedrock unavailable'));
+
+    const result = await sidebarRoute(makeEvent({
+      courseName: 'Introduction to Programming',
+      topics: ['Assignment Requirements'],
+      message: 'strings and numbers i know',
+      conversationHistory: [],
+    }));
+
+    expect(result.statusCode).toBe(200);
+    const body = JSON.parse(result.body!);
+    expect(body.reply).toContain('Strings');
+    expect(body.reply).not.toContain('Assignment Requirements');
+    expect(body.flaggedTopic).toBeNull();
+  });
+
   it('passes correct system prompt context to Bedrock', async () => {
     mockChatBedrock.mockResolvedValue('Think about the time complexity of a loop.');
 

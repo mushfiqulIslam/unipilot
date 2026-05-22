@@ -116,6 +116,9 @@ export interface ReadinessResponse {
 export interface SidebarRequest {
   courseName: string;
   topics: string[];
+  assessmentType?: string;
+  teacherDescription?: string;
+  allTopics?: Array<{ topic: string; status: string; reason: string }>;
   message: string;
   conversationHistory: Array<{ role: 'user' | 'assistant'; content: string }>;
 }

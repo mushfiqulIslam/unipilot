@@ -66,7 +66,7 @@ describe('Dashboard', () => {
       createProgressData({ riskLevel: 'red', creditsNeededThisSemester: 20 })
     );
     render(<Dashboard />);
-    expect(await screen.findByText(/You need 20 credits this semester/)).toBeInTheDocument();
+    expect(await screen.findByText(/You need 20 credits this degree/)).toBeInTheDocument();
   });
 
   it('shows streak message when streakDays > 0', async () => {

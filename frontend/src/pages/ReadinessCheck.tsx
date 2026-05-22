@@ -23,7 +23,7 @@ export function ReadinessCheck() {
   const [chatHistory, setChatHistory] = useState<ChatMessage[]>([
     {
       role: 'assistant',
-      content: `Great work studying! Let's do a quick readiness check for ${state?.courseName ?? 'your assignment'}. Ready? I'll ask you a few questions — just answer in your own words.`,
+      content: `Great work preparing! Let's do a quick readiness check for ${state?.courseName ?? 'your assignment'} — this will show you exactly what you've mastered and what needs a quick review. Ready? Just answer in your own words — there are no wrong answers here.`,
     },
   ]);
   const [loading, setLoading] = useState(false);
@@ -117,17 +117,39 @@ export function ReadinessCheck() {
 
       {result && config ? (
         <div
-          className="card"
-          style={{
-            background: config.style.background,
-            border: config.style.border,
-          }}
+          className={`card ${result.readinessLevel === 'STRONG' ? 'readiness-strong-card' : ''}`}
+          style={
+            result.readinessLevel === 'STRONG'
+              ? { padding: '28px 32px' }
+              : { background: config.style.background, border: config.style.border }
+          }
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
-            <CheckCircle size={22} weight="fill" color={config.style.color} />
-            <h3 style={{ margin: 0, color: config.style.color }}>{config.title}</h3>
-          </div>
-          <p style={{ fontSize: '0.875rem', color: 'var(--text-primary)' }}>{result.message}</p>
+          {result.readinessLevel === 'STRONG' ? (
+            <>
+              <div style={{ fontSize: '2.25rem', lineHeight: 1, marginBottom: 8 }}>🎉</div>
+              <h2
+                style={{
+                  margin: '0 0 6px',
+                  fontSize: '1.75rem',
+                  color: '#065f46',
+                  letterSpacing: '-0.02em',
+                }}
+              >
+                You're ready, Matti.
+              </h2>
+              <p style={{ fontSize: '0.9375rem', color: '#065f46', marginBottom: 16, fontWeight: 500 }}>
+                {result.message}
+              </p>
+            </>
+          ) : (
+            <>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
+                <CheckCircle size={22} weight="fill" color={config.style.color} />
+                <h3 style={{ margin: 0, color: config.style.color }}>{config.title}</h3>
+              </div>
+              <p style={{ fontSize: '0.875rem', color: 'var(--text-primary)' }}>{result.message}</p>
+            </>
+          )}
           {result.topicsToReview.length > 0 && (
             <p
               style={{

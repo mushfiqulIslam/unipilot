@@ -17,9 +17,63 @@ export function Dashboard() {
 
   if (error)
     return (
-      <div className="card" style={{ color: 'var(--danger)' }}>
-        Error: {error}
-      </div>
+      <>
+        <div
+          style={{
+            marginBottom: 20,
+            display: 'flex',
+            alignItems: 'flex-start',
+            justifyContent: 'space-between',
+            gap: 16,
+            flexWrap: 'wrap',
+          }}
+        >
+          <div style={{ flex: '1 1 320px' }}>
+            <h1
+              className="hero-gradient-text"
+              style={{ fontSize: '1.75rem', fontWeight: 700, lineHeight: 1.15, margin: 0 }}
+            >
+              Your AI copilot to graduation
+            </h1>
+            <p
+              style={{
+                color: 'var(--text-secondary)',
+                fontSize: '0.875rem',
+                margin: '6px 0 0',
+                maxWidth: 520,
+              }}
+            >
+              Personalised study plans, a tutor in your pocket, and a readiness check before every
+              assignment — so no Finnish student gets left behind.
+            </p>
+          </div>
+          <span className="bedrock-badge" title="AI powered by Claude 3 Haiku on Amazon Bedrock">
+            Powered by Amazon Bedrock · Claude 3
+          </span>
+        </div>
+        <div className="card empty-state">
+          <Books size={32} color="var(--text-muted)" />
+          <h3 style={{ marginTop: 12 }}>Couldn't reach your progress data</h3>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.8125rem', marginTop: 6 }}>
+            You can still browse courses and try the AI tutor while we reconnect.
+          </p>
+          <Link to="/courses">
+            <button
+              className="btn-accent"
+              style={{
+                marginTop: 14,
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 8,
+                padding: '10px 24px',
+              }}
+            >
+              Browse My Courses
+              <ArrowRight size={16} weight="bold" />
+            </button>
+          </Link>
+        </div>
+      </>
     );
 
   if (!data)
@@ -32,6 +86,45 @@ export function Dashboard() {
 
   return (
     <>
+      <div
+        style={{
+          marginBottom: 20,
+          display: 'flex',
+          alignItems: 'flex-start',
+          justifyContent: 'space-between',
+          gap: 16,
+          flexWrap: 'wrap',
+        }}
+      >
+        <div style={{ flex: '1 1 320px' }}>
+          <h1
+            className="hero-gradient-text"
+            style={{
+              fontSize: '1.75rem',
+              fontWeight: 700,
+              lineHeight: 1.15,
+              margin: 0,
+            }}
+          >
+            Your AI copilot to graduation
+          </h1>
+          <p
+            style={{
+              color: 'var(--text-secondary)',
+              fontSize: '0.875rem',
+              margin: '6px 0 0',
+              maxWidth: 520,
+            }}
+          >
+            Personalised study plans, a tutor in your pocket, and a readiness check before every
+            assignment — so no Finnish student gets left behind.
+          </p>
+        </div>
+        <span className="bedrock-badge" title="AI powered by Claude 3 Haiku on Amazon Bedrock">
+          Powered by Amazon Bedrock · Claude 3
+        </span>
+      </div>
+
       <div className="card" style={{ padding: '28px 32px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 24 }}>
           <h2 style={{ margin: 0, fontSize: '1.3rem' }}>Welcome back, Matti</h2>
@@ -56,7 +149,7 @@ export function Dashboard() {
             }}
           >
             <strong style={{ color: 'var(--danger-text)', fontSize: '0.875rem' }}>
-              You need {data.creditsNeededThisSemester} credits this semester
+              You need {data.creditsNeededThisSemester} credits this degree
             </strong>
             <p style={{ margin: '6px 0 0', color: 'var(--text-secondary)', fontSize: '0.8125rem' }}>
               Your study right expires soon. Let's tackle one assignment at a time to get back on

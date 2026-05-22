@@ -214,6 +214,101 @@ pre {
   color: var(--text-secondary);
 }
 
+/* ── AI loading: three-dot pulse used in ChatBox + study-plan generator ── */
+.ai-dots {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.ai-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.35;
+  animation: ai-dot-pulse 1.2s ease-in-out infinite;
+}
+
+.ai-dots span:nth-child(2) { animation-delay: 0.15s; }
+.ai-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes ai-dot-pulse {
+  0%, 80%, 100% { opacity: 0.25; transform: scale(0.85); }
+  40% { opacity: 1; transform: scale(1); }
+}
+
+/* ── "Powered by AWS" pill ── */
+.bedrock-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  color: #78350f;
+  border: 1px solid #fbbf24;
+}
+
+.bedrock-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f59e0b;
+  box-shadow: 0 0 6px #f59e0b;
+}
+
+/* ── Hero gradient used on dashboard tagline ── */
+.hero-gradient-text {
+  background: linear-gradient(135deg, var(--accent) 0%, #6366f1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* ── STRONG readiness celebration card ── */
+.readiness-strong-card {
+  background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+  border: 1px solid #34d399;
+  position: relative;
+  overflow: hidden;
+}
+
+.readiness-strong-card::before {
+  content: '';
+  position: absolute;
+  top: -40%;
+  right: -10%;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(16,185,129,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ── Study view: two-column desktop, stacked mobile ── */
+.study-view-grid {
+  display: flex;
+  gap: 20px;
+  height: calc(100vh - 32px);
+}
+
+@media (max-width: 800px) {
+  .study-view-grid {
+    flex-direction: column;
+    height: auto;
+    min-height: calc(100vh - 32px);
+  }
+
+  .study-view-grid > div {
+    min-height: 360px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

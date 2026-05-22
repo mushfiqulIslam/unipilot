@@ -5,7 +5,11 @@ import { s3Client, DATA_BUCKET } from '../clients';
 
 // When LOCAL_DATA_PATH is set, read from local disk instead of S3.
 // Set automatically by local-server.ts — no manual config needed.
-const LOCAL_DATA_PATH = process.env.LOCAL_DATA_PATH;
+// Read at call-time (not module-load) so ESM import hoisting can't strand us
+// in S3 mode when a wrapper sets the env var before importing the handler.
+function getLocalDataPath(): string | undefined {
+  return process.env.LOCAL_DATA_PATH;
+}
 
 async function readJsonFromS3<T>(key: string): Promise<T> {
   const result = await s3Client.send(
@@ -24,11 +28,12 @@ async function listKeys(prefix: string): Promise<string[]> {
 
 async function loadAll<T>(prefix: string): Promise<T[]> {
   // ── Local mode: read from disk ─────────────────────────────
-  if (LOCAL_DATA_PATH) {
-    const files = fs.readdirSync(LOCAL_DATA_PATH)
+  const localDataPath = getLocalDataPath();
+  if (localDataPath) {
+    const files = fs.readdirSync(localDataPath)
       .filter(f => f.startsWith(prefix) && f.endsWith('.json'));
     return files.map(f =>
-      JSON.parse(fs.readFileSync(path.join(LOCAL_DATA_PATH, f), 'utf-8')) as T
+      JSON.parse(fs.readFileSync(path.join(localDataPath, f), 'utf-8')) as T
     );
   }
   // ── AWS mode: read from S3 ─────────────────────────────────

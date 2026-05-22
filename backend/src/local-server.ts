@@ -11,10 +11,13 @@ import * as path from 'path';
 import * as http from 'http';
 
 // ── Set env vars BEFORE any other imports load ────────────────────────────────
-// Points hedsLoader to local disk instead of S3
-process.env.LOCAL_DATA_PATH = path.resolve(__dirname, '../../../data/heds-data');
-process.env.TABLE_NAME = 'local-mock';
-process.env.DATA_BUCKET = 'local-mock';
+// Points hedsLoader to local disk instead of S3.
+// __dirname when running with `tsx src/local-server.ts` resolves to
+// backend/src — so `../../data/heds-data` walks up to the repo root.
+process.env.LOCAL_DATA_PATH = path.resolve(__dirname, '../../data/heds-data');
+process.env.TABLE_NAME = process.env.TABLE_NAME ?? 'local-mock';
+process.env.DATA_BUCKET = process.env.DATA_BUCKET ?? 'local-mock';
+process.env.AWS_REGION = process.env.AWS_REGION ?? 'eu-north-1';
 
 // ── Now safe to import the handler ───────────────────────────────────────────
 import { handler } from './index';

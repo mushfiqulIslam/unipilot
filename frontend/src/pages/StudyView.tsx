@@ -9,6 +9,7 @@ interface StudyState {
   assessmentType: string;
   topics: string[];
   allTopics: Array<{ topic: string; status: string; reason: string }>;
+  teacherDescription?: string;
 }
 
 export function StudyView() {
@@ -20,7 +21,7 @@ export function StudyView() {
   const [chatHistory, setChatHistory] = useState<ChatMessage[]>([
     {
       role: 'assistant',
-      content: `Hi! I'm here to help you understand the topics for ${state?.courseName ?? 'your assignment'}. What would you like to explore first?`,
+      content: `Hey! I'm your study guide for ${state?.courseName ?? 'this assignment'}. Think of me as a personal tutor — I can explain any topic, answer your questions, and help you feel ready. What would you like to start with?`,
     },
   ]);
   const [loading, setLoading] = useState(false);
@@ -45,6 +46,8 @@ export function StudyView() {
       const res = await api.sidebarChat({
         courseName: state.courseName,
         topics: state.topics,
+        assessmentType: state.assessmentType,
+        allTopics: allTopics,
         message,
         conversationHistory: chatHistory,
       });
@@ -71,8 +74,8 @@ export function StudyView() {
   const canProceed = doneCount >= minRequired;
 
   return (
-    <div style={{ display: 'flex', gap: 20, height: 'calc(100vh - 32px)' }}>
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 12 }}>
+    <div className="study-view-grid">
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 12, minWidth: 0 }}>
         <div
           style={{
             background: 'var(--surface)',
@@ -205,6 +208,7 @@ export function StudyView() {
       <div
         style={{
           flex: 1,
+          minWidth: 0,
           display: 'flex',
           flexDirection: 'column',
           background: 'var(--surface)',
@@ -219,13 +223,34 @@ export function StudyView() {
             borderBottom: '1px solid var(--border)',
             background: 'var(--text-primary)',
             color: '#fff',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 12,
           }}
         >
-          <strong style={{ fontFamily: 'var(--font-heading)', fontSize: '0.8125rem' }}>
-            UniPilot AI Guide
-          </strong>
-          <span style={{ fontSize: '0.6875rem', color: '#94a3b8', marginLeft: 8 }}>
-            Asks questions, doesn't give answers
+          <div>
+            <strong style={{ fontFamily: 'var(--font-heading)', fontSize: '0.8125rem' }}>
+              UniPilot AI Tutor
+            </strong>
+            <div style={{ fontSize: '0.6875rem', color: '#94a3b8', marginTop: 2 }}>
+              Your personal tutor — ask me anything
+            </div>
+          </div>
+          <span
+            style={{
+              fontSize: '0.625rem',
+              fontWeight: 600,
+              letterSpacing: '0.04em',
+              textTransform: 'uppercase',
+              color: '#fbbf24',
+              border: '1px solid #fbbf24',
+              padding: '3px 8px',
+              borderRadius: 999,
+            }}
+            title="Claude 3 Haiku on Amazon Bedrock"
+          >
+            Claude · Bedrock
           </span>
         </div>
         <ChatBox

@@ -51,7 +51,7 @@ export function ProgressBar({
         <strong style={{ color: 'var(--text-primary)' }}>{estimate}</strong>
         {needed > 0 && (
           <span style={{ marginLeft: 20, color: 'var(--warning-text)' }}>
-            Need <strong>{needed} cr</strong> this semester
+            Need <strong>{needed} cr</strong> this degree
           </span>
         )}
       </div>

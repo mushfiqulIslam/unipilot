@@ -64,8 +64,27 @@ export function ChatBox({
           </div>
         ))}
         {loading && (
-          <div style={{ alignSelf: 'flex-start', color: 'var(--text-muted)', fontSize: '0.75rem', fontStyle: 'italic' }}>
-            Thinking...
+          <div
+            style={{
+              alignSelf: 'flex-start',
+              background: '#f4f4f5',
+              color: 'var(--text-secondary)',
+              borderRadius: '10px 10px 10px 2px',
+              padding: '12px 16px',
+              fontSize: '0.75rem',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 8,
+            }}
+            aria-label="Claude is thinking"
+            role="status"
+          >
+            <span className="ai-dots" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
+            <span style={{ fontStyle: 'italic' }}>Claude is thinking…</span>
           </div>
         )}
         <div ref={bottomRef} />

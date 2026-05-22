@@ -108,6 +108,7 @@ aws cloudformation deploy \
   --parameter-overrides \
     TeamName="$TEAM_NAME" \
     Stage="$STAGE" \
+    FrontendDeploymentId="$(date +%s)" \
   --no-fail-on-empty-changeset &
 DEPLOY_PID=$!
 

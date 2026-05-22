@@ -76,7 +76,7 @@ export function ChatBox({
               alignItems: 'center',
               gap: 8,
             }}
-            aria-label="Claude is thinking"
+            aria-label="AI is thinking"
             role="status"
           >
             <span className="ai-dots" aria-hidden="true">
@@ -84,7 +84,7 @@ export function ChatBox({
               <span />
               <span />
             </span>
-            <span style={{ fontStyle: 'italic' }}>Claude is thinking…</span>
+            <span style={{ fontStyle: 'italic' }}>AI is thinking…</span>
           </div>
         )}
         <div ref={bottomRef} />

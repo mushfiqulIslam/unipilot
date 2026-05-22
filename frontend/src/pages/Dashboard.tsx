@@ -47,9 +47,6 @@ export function Dashboard() {
               assignment — so no Finnish student gets left behind.
             </p>
           </div>
-          <span className="bedrock-badge" title="AI powered by Claude 3 Haiku on Amazon Bedrock">
-            Powered by Amazon Bedrock · Claude 3
-          </span>
         </div>
         <div className="card empty-state">
           <Books size={32} color="var(--text-muted)" />
@@ -120,9 +117,6 @@ export function Dashboard() {
             assignment — so no Finnish student gets left behind.
           </p>
         </div>
-        <span className="bedrock-badge" title="AI powered by Claude 3 Haiku on Amazon Bedrock">
-          Powered by Amazon Bedrock · Claude 3
-        </span>
       </div>
 
       <div className="card" style={{ padding: '28px 32px' }}>

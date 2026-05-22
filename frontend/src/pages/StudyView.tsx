@@ -248,9 +248,9 @@ export function StudyView() {
               padding: '3px 8px',
               borderRadius: 999,
             }}
-            title="Claude 3 Haiku on Amazon Bedrock"
+            title="AI Tutor"
           >
-            Claude · Bedrock
+            AI Tutor
           </span>
         </div>
         <ChatBox

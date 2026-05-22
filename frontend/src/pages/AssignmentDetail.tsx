@@ -7,7 +7,7 @@ import { Sparkle, ArrowRight, ArrowLeft } from '@phosphor-icons/react';
 const LOADING_STAGES = [
   'Reading your teacher\'s description…',
   'Cross-referencing your completed credits…',
-  'Asking Claude to extract the topics that matter…',
+  'Extracting the topics that matter…',
   'Ranking topics by importance for your assignment…',
 ];
 
@@ -39,7 +39,7 @@ export function AssignmentDetail() {
     }
   }, [decodedCourseId]);
 
-  // Cycle through loading stages while waiting for Claude
+  // Cycle through loading stages while waiting for AI
   useEffect(() => {
     if (!loading) {
       setLoadingStage(0);
@@ -133,7 +133,7 @@ export function AssignmentDetail() {
           }}
         >
           <Sparkle size={18} weight={loading ? 'regular' : 'fill'} />
-          {loading ? 'Claude is analyzing…' : 'Generate Study Plan'}
+          {loading ? 'Analyzing…' : 'Generate Study Plan'}
         </button>
         {loading && (
           <div
@@ -159,9 +159,6 @@ export function AssignmentDetail() {
             </span>
             <div style={{ display: 'flex', flexDirection: 'column' }}>
               <strong style={{ fontSize: '0.8125rem' }}>{LOADING_STAGES[loadingStage]}</strong>
-              <span style={{ fontSize: '0.6875rem', color: 'var(--text-muted)' }}>
-                Claude 3 Haiku · Amazon Bedrock
-              </span>
             </div>
           </div>
         )}

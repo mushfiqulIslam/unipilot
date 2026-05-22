@@ -140,7 +140,7 @@ describe('sidebar Route', () => {
     expect(result.statusCode).toBe(200);
     const body = JSON.parse(result.body!);
     expect(body.reply).toContain('Big-O Notation');
-    expect(body.flaggedTopic).toBeNull();
+    expect(body.flaggedTopic).toBe('Big-O Notation');
     expect(body.updatedHistory).toHaveLength(2);
   });
 
@@ -194,6 +194,40 @@ describe('sidebar Route', () => {
     expect(body.reply).toContain('Strings');
     expect(body.reply).not.toContain('Assignment Requirements');
     expect(body.flaggedTopic).toBeNull();
+  });
+
+  it('explains stack questions in data structures fallback', async () => {
+    mockChatBedrock.mockRejectedValue(new Error('Bedrock unavailable'));
+
+    const result = await sidebarRoute(makeEvent({
+      courseName: 'Data Structures 02',
+      topics: ['Stacks and Queues', 'Linked Lists', 'Trees and Graphs'],
+      message: 'what is stack actually',
+      conversationHistory: [],
+    }));
+
+    expect(result.statusCode).toBe(200);
+    const body = JSON.parse(result.body!);
+    expect(body.reply).toContain('Stacks');
+    expect(body.reply).toContain('pile of plates');
+    expect(body.reply).not.toContain('stack actually');
+    expect(body.flaggedTopic).toBe('Stacks');
+  });
+
+  it('handles misspelled dont know stack fallback', async () => {
+    mockChatBedrock.mockRejectedValue(new Error('Bedrock unavailable'));
+
+    const result = await sidebarRoute(makeEvent({
+      courseName: 'Data Structures 02',
+      topics: ['Stacks and Queues'],
+      message: 'i dont now about stack',
+      conversationHistory: [],
+    }));
+
+    expect(result.statusCode).toBe(200);
+    const body = JSON.parse(result.body!);
+    expect(body.reply).toContain('Stacks');
+    expect(body.flaggedTopic).toBe('Stacks');
   });
 
   it('passes correct system prompt context to Bedrock', async () => {

@@ -43,6 +43,29 @@ const FILLER_TOPICS = [
   'Review Checklist',
 ];
 
+const COURSE_FALLBACK_TOPICS: Array<{ pattern: RegExp; topics: string[] }> = [
+  {
+    pattern: /\bintroduction to programming|ohjelmoinnin perusteet\b/i,
+    topics: ['Variables and Types', 'Control Flow', 'Functions', 'Arrays and Lists', 'Input Validation'],
+  },
+  {
+    pattern: /\bdata structures|tietorakenteet\b/i,
+    topics: ['Stacks and Queues', 'Linked Lists', 'Trees and Graphs', 'Hash Maps', 'Complexity Analysis'],
+  },
+  {
+    pattern: /\bdatabases|tietokannat\b/i,
+    topics: ['Database Tables', 'SQL Queries', 'Joins and Relationships', 'Data Constraints', 'Query Results'],
+  },
+  {
+    pattern: /\bweb development|verkkokehitys\b/i,
+    topics: ['HTML Structure', 'CSS Layout', 'React Components', 'API Integration', 'Form Handling'],
+  },
+  {
+    pattern: /\bsoftware testing|ohjelmistotestaus\b/i,
+    topics: ['Test Cases', 'Unit Tests', 'Integration Tests', 'Edge Cases', 'Bug Reporting'],
+  },
+];
+
 function statusForTopic(topic: string, completedCourseNames: string[]): StudyTopic['status'] {
   const completed = completedCourseNames.join(' ').toLowerCase();
   const words = topic.toLowerCase().split(/\s+/).filter(word => word.length > 3);
@@ -59,9 +82,18 @@ function fallbackStudyTopics(
 ): StudyTopic[] {
   const seen = new Set<string>();
   const topics: string[] = [];
+  const courseTopics = COURSE_FALLBACK_TOPICS.find(({ pattern }) => pattern.test(courseName))?.topics ?? [];
 
   for (const { topic, pattern } of FALLBACK_PATTERNS) {
     if (pattern.test(teacherDescription) && !seen.has(topic)) {
+      seen.add(topic);
+      topics.push(topic);
+    }
+  }
+
+  for (const topic of courseTopics) {
+    if (topics.length >= 5) break;
+    if (!seen.has(topic)) {
       seen.add(topic);
       topics.push(topic);
     }

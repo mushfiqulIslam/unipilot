@@ -45,6 +45,84 @@ const CONCEPT_HINTS: Array<{ topic: string; keywords: string[]; hint: string; qu
     hint: 'A variable is a name you attach to a value so your program can reuse or update it later.',
     question: 'What value would you want to name in this assignment so you can use it again?',
   },
+  {
+    topic: 'Stacks',
+    keywords: ['stack', 'stacks', 'push', 'pop', 'lifo'],
+    hint: 'A stack is like a pile of plates: you add to the top and remove from the top, so the last item added is the first one removed.',
+    question: 'If you push A, then B, then C, which value would pop out first?',
+  },
+  {
+    topic: 'Queues',
+    keywords: ['queue', 'queues', 'enqueue', 'dequeue', 'fifo'],
+    hint: 'A queue is like a line at a service desk: the first item that enters is the first item handled.',
+    question: 'Where would a new item join, and which item would leave first?',
+  },
+  {
+    topic: 'Linked Lists',
+    keywords: ['linked list', 'linked lists', 'node', 'nodes'],
+    hint: 'A linked list stores values in nodes where each node points to the next one instead of sitting in numbered slots.',
+    question: 'What would you need to change if you wanted to insert a new node between two existing nodes?',
+  },
+  {
+    topic: 'Trees',
+    keywords: ['tree', 'trees', 'binary tree', 'binary search tree', 'bst'],
+    hint: 'A tree starts from a root and branches into child nodes, which helps organize data by relationships or ordering rules.',
+    question: 'In a binary search tree, why does comparing with the current node tell you whether to go left or right?',
+  },
+  {
+    topic: 'Graphs',
+    keywords: ['graph', 'graphs', 'vertex', 'vertices', 'edge', 'edges'],
+    hint: 'A graph represents things as nodes and relationships as edges, so it is useful for networks and paths.',
+    question: 'What would the nodes and edges represent in your example?',
+  },
+  {
+    topic: 'Hash Maps',
+    keywords: ['hash map', 'hashmap', 'map', 'dictionary', 'key value', 'key-value'],
+    hint: 'A hash map stores values by key, so you can look up the value using the key instead of scanning every item.',
+    question: 'What would make a good key for the data in your assignment?',
+  },
+  {
+    topic: 'Sorting',
+    keywords: ['sort', 'sorting', 'sorted', 'merge sort', 'quick sort'],
+    hint: 'Sorting puts values into an order, usually so later searching or comparison becomes easier.',
+    question: 'What rule decides the order: number size, alphabetic order, date, or something else?',
+  },
+  {
+    topic: 'Big-O Notation',
+    keywords: ['big-o', 'big o', 'complexity', 'time complexity', 'runtime'],
+    hint: 'Big-O describes how the work grows as the input gets larger, not exactly how many seconds it takes.',
+    question: 'If your input doubles, does the work stay about the same, double, or grow much faster?',
+  },
+  {
+    topic: 'SQL Queries',
+    keywords: ['sql', 'query', 'queries', 'select', 'join'],
+    hint: 'A SQL query asks a database for specific rows and columns, often filtering or joining tables.',
+    question: 'Which table has the data you need first, and what condition would filter it?',
+  },
+  {
+    topic: 'Database Tables',
+    keywords: ['database', 'table', 'tables', 'schema', 'primary key'],
+    hint: 'A database table stores one kind of thing in rows, with columns describing each property.',
+    question: 'What is one entity in your assignment that deserves its own table?',
+  },
+  {
+    topic: 'Web APIs',
+    keywords: ['api', 'apis', 'endpoint', 'request', 'response', 'http'],
+    hint: 'An API endpoint is a URL your app calls to send or receive structured data.',
+    question: 'What data should the client send, and what response should it expect back?',
+  },
+  {
+    topic: 'React Components',
+    keywords: ['react', 'component', 'components', 'props', 'state'],
+    hint: 'A React component is a reusable piece of UI that renders from props and state.',
+    question: 'Which part of the screen changes, and should that value be props or state?',
+  },
+  {
+    topic: 'Software Tests',
+    keywords: ['test', 'tests', 'testing', 'unit test', 'integration test'],
+    hint: 'A test checks that one behavior still works after code changes.',
+    question: 'What input and expected output would prove this feature works?',
+  },
 ];
 
 function topicFromMessage(topics: string[], lowerMessage: string): string | null {
@@ -63,7 +141,12 @@ function topicFromMessage(topics: string[], lowerMessage: string): string | null
   if (matchedConcept) return matchedConcept.topic;
 
   const explicitTopic = lowerMessage.match(/\b(?:explain|understand|about|what is|what are)\s+([a-z][a-z0-9 -]{2,40})/i)?.[1];
-  return explicitTopic ? explicitTopic.trim().replace(/[?.!,]+$/, '') : null;
+  return explicitTopic
+    ? explicitTopic
+      .replace(/\b(actually|simply|simple|simpler|way|please|me)\b/g, '')
+      .trim()
+      .replace(/[?.!,]+$/, '')
+    : null;
 }
 
 function fallbackSidebarReply(
@@ -74,7 +157,7 @@ function fallbackSidebarReply(
   const lowerMessage = message.toLowerCase();
   const matchedTopic = topicFromMessage(topics, lowerMessage) ?? topics[0] ?? 'this topic';
   const concept = CONCEPT_HINTS.find(({ topic }) => topic === matchedTopic);
-  const seemsStuck = /\b(stuck|confused|don't understand|do not understand|help|explain)\b/i.test(message);
+  const seemsStuck = /\b(stuck|confused|don'?t (?:know|now|understand)|do not (?:know|understand)|help|explain|what is|what are)\b/i.test(message);
   const userTurns = history.filter(entry => entry.role === 'user').length;
 
   if (concept) {
